@@ -83,6 +83,48 @@ export async function sendStudentConfirmation(candidate, env = process.env) {
   await sendMailWithRetry(mail, { ...message, html: studentConfirmationHtml(message.text) });
 }
 
+export function fastPassReviewMessage(student, senderAddress) {
+  const greeting = student.firstName ? `Hello ${student.firstName},` : "Hello,";
+  const text = [
+    greeting,
+    "",
+    "Congratulations on completing your FastPass course and earning your course completion certificate.",
+    "",
+    "Thank you for choosing Real Estate FastPass, a Daniel Larson Training school, for your required real estate education.",
+    "",
+    "Your next step is the Florida state exam administered by Pearson (formerly Pearson VUE). We wish you the best as you prepare for it.",
+    "",
+    "Would you take a moment to share an honest review of your experience on Trustpilot? Your feedback helps future students choose a school and helps us improve our courses.",
+    "",
+    "Leave a review: https://www.trustpilot.com/evaluate/daniellarsontraining.com",
+    "",
+    FACEBOOK_REVIEW_REQUEST,
+    "",
+    `Facebook: ${FACEBOOK_PROFILE_URL}`,
+    "",
+    "Thank you for coming our way,",
+    "",
+    "Daniel Larson",
+    "Real Estate FastPass, a Daniel Larson Training school",
+    "239-471-8500",
+    "https://realestatefastpass.com"
+  ].join("\n");
+  return {
+    from: `Real Estate FastPass <${senderAddress}>`,
+    to: student.studentEmail,
+    replyTo: senderAddress,
+    subject: "Congratulations on completing your FastPass course",
+    text,
+    html: studentConfirmationHtml(text)
+  };
+}
+
+export async function sendFastPassReview(student, env = process.env) {
+  if (!student?.studentEmail || !student.studentEmail.includes("@")) throw new Error("Student email is missing.");
+  const mail = transporter(env);
+  await sendMailWithRetry(mail, fastPassReviewMessage(student, env.SMTP_USER));
+}
+
 export async function sendAdminNotice(subject, lines, env = process.env, attachments = []) {
   const mail = transporter(env);
   await sendMailWithRetry(mail, {

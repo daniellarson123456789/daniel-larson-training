@@ -68,6 +68,7 @@ jobs:
       LEDGER_HMAC_KEY: ${{ secrets.LEDGER_HMAC_KEY }}
       LEDGER_PATH: .state/processed.json
       LEDGER_REQUIRED: "true"
+      FASTPASS_REVIEW_ENABLED: ${{ vars.FASTPASS_REVIEW_ENABLED }}
       REPORTING_REQUESTED: ${{ github.event_name == 'schedule' || inputs.production == true }}
       REPORTING_ENABLED: ${{ (github.event_name == 'schedule' || inputs.production) && secrets.REPORTING_ENABLED || 'DRY_RUN' }}
     steps:

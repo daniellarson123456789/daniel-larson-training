@@ -9,11 +9,14 @@ import { notifyWithoutBlocking } from "./mail-delivery.js";
 import { dbprFailureAttachments } from "./dbpr-diagnostics.js";
 import { reconcileManualSubmissions } from "./manual-submissions.js";
 import { exceptionNotice } from "./exception-notice.js";
+import { sendFastPassReview } from "./email.js";
+import { markReviewEmail, runFastPassReview, thinkificRestClient } from "./fastpass-review.js";
 
 const ledgerPath = process.env.LEDGER_PATH || path.resolve(".state/processed.json");
 
 async function main() {
-  console.log(JSON.stringify({ reportingMode: reportingMode(process.env) }));
+  const mode = reportingMode(process.env);
+  console.log(JSON.stringify({ reportingMode: mode }));
   const ledger = await loadLedger(ledgerPath, { required: process.env.LEDGER_REQUIRED === "true" });
   pruneLedger(ledger);
   const data = await fetchThinkificData(process.env.THINKIFIC_API_TOKEN);
@@ -68,6 +71,7 @@ async function main() {
 
         try {
           await sendStudentConfirmation(candidate);
+          try { markReviewEmail(ledger, candidate.studentEmail, process.env.LEDGER_HMAC_KEY, "dbpr-confirmation"); } catch {}
           await sendAdminNotice("DBPR submission accepted", [
             `Course: ${candidate.thinkificCourseName}`,
             `DBPR course: ${candidate.dbprCourseNumber}`,
@@ -108,6 +112,21 @@ async function main() {
     }
   }
   await saveLedger(ledgerPath, ledger);
+
+  // Isolated FastPass review step: runs after DBPR reporting is saved and can
+  // never fail the reporting run. Logs counts only.
+  try {
+    await runFastPassReview({
+      ledger,
+      env: process.env,
+      mode,
+      request: thinkificRestClient(process.env.THINKIFIC_API_TOKEN),
+      send: (student) => sendFastPassReview(student),
+      save: () => saveLedger(ledgerPath, ledger)
+    });
+  } catch (error) {
+    console.error(JSON.stringify({ fastpassReview: { status: "skipped_after_error", code: error.code || "unexpected_error" } }));
+  }
 }
 
 main().catch(async (error) => {

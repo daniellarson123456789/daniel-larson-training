@@ -16,6 +16,18 @@ export const COURSE_MAP = Object.freeze({
   }
 });
 
+// FastPass licensing review email (sales FastPass and BROKER FastPass only).
+// Sending also requires the repository variable FASTPASS_REVIEW_ENABLED=true
+// and a LIVE scheduled run; otherwise the step only logs counts.
+export const FASTPASS_REVIEW = Object.freeze({
+  startAt: "2026-12-11T05:00:00.000Z", // Dec 11, 2026, midnight Eastern
+  enableVariable: "FASTPASS_REVIEW_ENABLED",
+  courses: Object.freeze([
+    Object.freeze({ slug: "fastpass", compactName: "fastpass", label: "Sales FastPass" }),
+    Object.freeze({ slug: "brokerfastpass", compactName: "brokerfastpass", label: "Broker FastPass" })
+  ])
+});
+
 export const DBPR = Object.freeze({
   loginUrl: "https://www.myfloridalicense.com/cereporting/security/login.jsp",
   providerPageUrl: "https://www.myfloridalicense.com/cereporting/pages/picklicense",
