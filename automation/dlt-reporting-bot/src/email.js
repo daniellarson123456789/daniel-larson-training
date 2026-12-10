@@ -8,8 +8,8 @@ const STUDENT_COURSE_NAMES = Object.freeze({
   "3313434": "Broker Post-Licensing"
 });
 
-const FACEBOOK_PROFILE_URL = "https://www.facebook.com/dan.larson.7169/";
-const FACEBOOK_REVIEW_REQUEST = "Please also share an honest review of your experience in a Facebook post and tag us.";
+const FACEBOOK_PROFILE_URL = "https://www.facebook.com/realestatefastpass/reviews";
+const FACEBOOK_REVIEW_REQUEST = "Please also leave a review on our Facebook page.";
 
 function studentConfirmationHtml(text) {
   return text.split("\n\n")
@@ -19,12 +19,12 @@ function studentConfirmationHtml(text) {
         .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;")
         .replaceAll("\n", "<br>");
       if (paragraph === FACEBOOK_REVIEW_REQUEST) {
-        content = content.replace("tag us.", `<a href="${FACEBOOK_PROFILE_URL}">tag us</a>.`);
+        content = content.replace("Facebook page.", `<a href="${FACEBOOK_PROFILE_URL}">Facebook page</a>.`);
       }
       for (const url of [
         "https://www.myfloridalicense.com",
-        "https://www.trustpilot.com/review/daniellarsontraining.com",
-        "https://daniellarsontraining.com"
+        "https://www.trustpilot.com/evaluate/daniellarsontraining.com",
+        "https://realestatefastpass.com"
       ]) {
         content = content.replaceAll(url, `<a href="${url}">${url}</a>`);
       }
@@ -47,14 +47,14 @@ export async function sendStudentConfirmation(candidate, env = process.env) {
   if (!courseName) throw new Error("Student confirmation course is not mapped.");
   const mail = transporter(env);
   const message = {
-    from: `Daniel Larson Training <${env.SMTP_USER}>`,
+    from: `Real Estate FastPass <${env.SMTP_USER}>`,
     to: candidate.studentEmail,
     replyTo: env.SMTP_USER,
     subject: "Your course completion was reported to Florida DBPR",
     text: [
       `Hello ${candidate.firstName},`,
       "",
-      "Thank you for choosing Daniel Larson Training for your required real estate education.",
+      "Thank you for choosing Real Estate FastPass, a Daniel Larson Training school, for your required real estate education.",
       "",
       `Your ${courseName} completion was reported to Florida DBPR.`,
       `Completion date: ${dbprDate(candidate.completedAt)}`,
@@ -66,7 +66,7 @@ export async function sendStudentConfirmation(candidate, env = process.env) {
       "",
       "Would you take a moment to share an honest review of your experience on Trustpilot? Your feedback helps future students choose a school and helps us improve our courses.",
       "",
-      "Leave a review: https://www.trustpilot.com/review/daniellarsontraining.com",
+      "Leave a review: https://www.trustpilot.com/evaluate/daniellarsontraining.com",
       "",
       FACEBOOK_REVIEW_REQUEST,
       "",
@@ -75,9 +75,9 @@ export async function sendStudentConfirmation(candidate, env = process.env) {
       "Thank you for coming our way,",
       "",
       "Daniel Larson",
-      "Daniel Larson Training",
+      "Real Estate FastPass, a Daniel Larson Training school",
       "239-471-8500",
-      "https://daniellarsontraining.com"
+      "https://realestatefastpass.com"
     ].join("\n")
   };
   await sendMailWithRetry(mail, { ...message, html: studentConfirmationHtml(message.text) });
