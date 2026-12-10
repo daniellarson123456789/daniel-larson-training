@@ -52,8 +52,11 @@ jobs:
       - run: npm run test:email
 
   report:
+    # ubuntu-latest is rolling onto 26.04. Playwright 1.63 still asks apt for
+    # font packages that image no longer ships, so the browser install fails
+    # before any reporting. 24.04 still has those packages.
     if: ${{ (github.event_name != 'schedule' || vars.DLT_REPORTING_BOT_ENABLED == 'true') && (github.event_name != 'workflow_dispatch' || !inputs.test_email) }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
       run:
@@ -79,16 +82,44 @@ jobs:
           cache: npm
           cache-dependency-path: automation/dlt-reporting-bot/package-lock.json
       - uses: actions/cache/restore@v4
+        id: ledger-cache
         with:
           path: automation/dlt-reporting-bot/.state
           key: dlt-reporting-ledger-${{ github.run_id }}
           restore-keys: dlt-reporting-ledger-
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm test
-      - run: mkdir -p .state
-      - run: npm run run
-      - if: always()
+      - name: Install npm dependencies
+        id: npm-ci
+        continue-on-error: true
+        run: npm ci
+      - name: Install Chromium and operating-system packages
+        id: browsers
+        if: steps.npm-ci.outcome == 'success'
+        continue-on-error: true
+        run: npm run install-browsers
+      - name: Run unit tests
+        id: tests
+        if: steps.browsers.outcome == 'success'
+        continue-on-error: true
+        run: npm test
+      - name: Report course completions
+        id: report-run
+        if: steps.tests.outcome == 'success'
+        continue-on-error: true
+        run: |
+          mkdir -p .state
+          npm run run
+      - name: Record consecutive failures
+        if: always()
+        env:
+          NPM_CI_OUTCOME: ${{ steps.npm-ci.outcome }}
+          BROWSERS_OUTCOME: ${{ steps.browsers.outcome }}
+          TESTS_OUTCOME: ${{ steps.tests.outcome }}
+          REPORT_OUTCOME: ${{ steps.report-run.outcome }}
+          CACHE_RESTORE_OUTCOME: ${{ steps.ledger-cache.outcome }}
+          FAILURE_STATE_PATH: .state/run-failures.json
+        run: node src/record-run-outcome.js
+      - name: Save reporting ledger
+        if: always() && steps.ledger-cache.outcome == 'success'
         uses: actions/cache/save@v4
         with:
           path: automation/dlt-reporting-bot/.state

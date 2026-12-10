@@ -57,7 +57,7 @@ export function thinkificRestClient(token, { fetchImpl = globalThis.fetch, wait 
         await wait(1000 * 2 ** attempt);
         continue;
       }
-      if ([429, 502, 503, 504].includes(response.status) && attempt < 3) {
+      if ([401, 408, 429, 500, 502, 503, 504].includes(response.status) && attempt < 3) {
         await wait(Math.min(65_000, 2000 * 2 ** attempt));
         continue;
       }
