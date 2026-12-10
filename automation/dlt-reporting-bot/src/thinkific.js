@@ -73,7 +73,7 @@ async function postGraphql(token, query, variables, label) {
       });
       payload = await response.json();
     } catch (error) {
-      const transient = !response || [429, 502, 503, 504].includes(response.status);
+      const transient = !response || [401, 408, 429, 500, 502, 503, 504].includes(response.status);
       if (!transient || attempt === 3) {
         throw new Error(`Thinkific ${label} request failed; reporting stopped.`, { cause: error });
       }
@@ -90,6 +90,18 @@ async function postGraphql(token, query, variables, label) {
       const delay = Math.min(65_000, Math.max(1000 * (2 ** attempt), resetDelay));
       console.warn(`Thinkific ${label}: ${rateLimited ? "rate limited" : "gateway timeout/unavailable"}; retry ${attempt + 1}/3, page size ${first}.`);
       await new Promise((resolve) => setTimeout(resolve, delay));
+      continue;
+    }
+    // A one-off 401 from Thinkific's GraphQL API is retried. The same request
+    // is sent again; nothing is marked reported until a later, successful read.
+    const unauthorized = response.status === 401 || payload?.errors?.some((error) => {
+      const code = error.extensions?.code;
+      return code === "UNAUTHORIZED" || code === "UNAUTHENTICATED";
+    });
+    const transientStatus = response.status === 408 || response.status === 500;
+    if ((unauthorized || transientStatus) && attempt < 3) {
+      console.warn(`Thinkific ${label}: ${unauthorized ? "unauthorized" : "temporary server error"}; retry ${attempt + 1}/3.`);
+      await new Promise((resolve) => setTimeout(resolve, 1000 * (2 ** attempt)));
       continue;
     }
     if (!response.ok || payload.errors?.length) {

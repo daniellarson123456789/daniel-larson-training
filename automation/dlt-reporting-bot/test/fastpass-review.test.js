@@ -147,8 +147,41 @@ test("review history is never pruned", () => {
 });
 
 test("REST client fails closed on HTTP errors without exposing the response", async () => {
-  const request = thinkificRestClient("synthetic-token", { fetchImpl: async () => ({ ok: false, status: 401, json: async () => ({ error: "secret detail" }) }), wait: async () => {} });
+  let calls = 0;
+  const request = thinkificRestClient("synthetic-token", {
+    fetchImpl: async () => {
+      calls += 1;
+      return { ok: false, status: 401, json: async () => ({ error: "secret detail" }) };
+    },
+    wait: async () => {}
+  });
   await assert.rejects(request("/courses"), (e) => e.code === "thinkific_http_401" && !e.message.includes("secret"));
+  assert.equal(calls, 4);
+});
+
+test("REST client retries one unauthorized response and does not retry a permanent rejection", async () => {
+  let calls = 0;
+  const recover = thinkificRestClient("synthetic-token", {
+    wait: async () => {},
+    fetchImpl: async () => {
+      calls += 1;
+      if (calls === 1) return { ok: false, status: 401, json: async () => ({ error: "secret detail" }) };
+      return { ok: true, status: 200, json: async () => ({ items: [] }) };
+    }
+  });
+  assert.deepEqual(await recover("/courses"), { items: [] });
+  assert.equal(calls, 2);
+
+  calls = 0;
+  const permanent = thinkificRestClient("synthetic-token", {
+    wait: async () => { throw new Error("permanent errors are not retried"); },
+    fetchImpl: async () => {
+      calls += 1;
+      return { ok: false, status: 400, json: async () => ({ error: "secret detail" }) };
+    }
+  });
+  await assert.rejects(permanent("/courses"), (error) => error.code === "thinkific_http_400" && !error.message.includes("secret"));
+  assert.equal(calls, 1);
 });
 
 test("FastPass review email copy, sender and links", () => {

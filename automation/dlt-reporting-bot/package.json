@@ -9,6 +9,7 @@
   "scripts": {
     "test": "node --test",
     "test:email": "node src/email-smoke.js",
+    "install-browsers": "node src/install-browsers.js",
     "run": "node src/index.js"
   },
   "dependencies": {

@@ -30,6 +30,10 @@ The initial state is guarded. `REPORTING_ENABLED` must equal the exact productio
 
 The scheduled job also requires the repository variable `DLT_REPORTING_BOT_ENABLED=true`. Leave it unset until the manual dry run is clean.
 
+GitHub emails when this workflow fails. A single failed run does not fail the job. Browser install is retried, and Thinkific network and authorization errors are retried, before the run is counted. If it still fails, the job stays green and records one consecutive failure in `.state/run-failures.json`, saved in the same Actions cache as the ledger. The job fails, which is what sends the email, only when two or more runs fail in a row. A successful run resets that count. If the counter file cannot be read, the job fails immediately instead of assuming the count is zero. The counter is not the completion ledger. A failed run still does not mark a student as reported.
+
+The report job is pinned to `ubuntu-24.04`. `ubuntu-latest` is rolling onto Ubuntu 26.04, which no longer ships the font packages Playwright 1.63 installs, so the browser install fails before any reporting. Successful runs were already on the 24.04 image.
+
 The workflow keeps its HMAC-only duplicate ledger in an Actions cache and requires that history on every run. Missing or corrupt history stops reporting; do not replace it with an empty file. Recent exams are polled for 48 hours, with preceding surveys available across the full 30-day matching window. A query reaching the current 100-record limit stops for review instead of silently ignoring records. DBPR's official upload and processing-result emails remain the authoritative receipts in the provider mailbox.
 
 Missing-information notices are sent once per exam and reason. Successfully delivered notices are recorded as HMAC fingerprints in the ledger. Delivery failures remain eligible for a later notification attempt.

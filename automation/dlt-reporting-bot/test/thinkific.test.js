@@ -122,14 +122,102 @@ test("persistent gateway failures exhaust four attempts without accepting partia
   assert.deepEqual(delays, [1000, 2000, 4000]);
 });
 
-test("authorization failures are not retried", async (t) => {
+test("a transient unauthorized response is retried without shrinking the page, then the directory is read", async (t) => {
+  const delays = [];
+  const warnings = [];
+  const sizes = [];
+  const token = "synthetic-token-do-not-log";
+  t.mock.method(globalThis, "setTimeout", (callback, delay) => { delays.push(delay); callback(); });
+  t.mock.method(console, "warn", (...args) => warnings.push(args.join(" ")));
   let calls = 0;
-  t.mock.method(globalThis, "fetch", async () => {
+  t.mock.method(globalThis, "fetch", async (_url, options) => {
     calls += 1;
+    const body = JSON.parse(options.body);
+    sizes.push(body.variables.first);
+    assert.equal(options.headers.authorization, `Bearer ${token}`);
+    if (calls === 1) return { ok: false, status: 401, json: async () => ({ errors: [{ extensions: { code: "UNAUTHORIZED" } }] }) };
+    const users = body.query.includes("query ReportingUsers(");
+    return response({ nodes: users ? [{ id: "1001" }] : [], pageInfo: { hasNextPage: false } }, Boolean(body.variables.surveyFilter), users);
+  });
+  const result = await fetchThinkificData(token);
+  assert.equal(result.userCount, 1);
+  assert.equal(calls, 6);
+  assert.deepEqual(delays, [1000]);
+  assert.deepEqual(sizes.slice(0, 2), [25, 25]);
+  assert.match(warnings[0], /user directory|surveys/);
+  assert.match(warnings[0], /unauthorized/);
+  assert.equal(warnings.join("\n").includes(token), false);
+});
+
+test("persistent unauthorized responses stop after four attempts and do not return partial data", async (t) => {
+  const delays = [];
+  const sizes = [];
+  const warnings = [];
+  const token = "synthetic-token-do-not-log";
+  t.mock.method(globalThis, "setTimeout", (callback, delay) => { delays.push(delay); callback(); });
+  t.mock.method(console, "warn", (...args) => warnings.push(args.join(" ")));
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async (_url, options) => {
+    calls += 1;
+    sizes.push(JSON.parse(options.body).variables.first);
     return { ok: false, status: 401, json: async () => ({ errors: [{ extensions: { code: "UNAUTHORIZED" } }] }) };
   });
-  await assert.rejects(fetchThinkificData("synthetic-token"), /UNAUTHORIZED/);
+  await assert.rejects(fetchThinkificData(token), (error) => {
+    assert.match(error.message, /UNAUTHORIZED; reporting stopped/);
+    assert.equal(`${error.message}\n${error.stack}`.includes(token), false);
+    return true;
+  });
+  assert.equal(calls, 4);
+  assert.deepEqual(sizes, [25, 25, 25, 25]);
+  assert.deepEqual(delays, [1000, 2000, 4000]);
+  assert.equal(warnings.join("\n").includes(token), false);
+});
+
+test("a dropped connection is retried and a permanent API error is not", async (t) => {
+  const delays = [];
+  t.mock.method(globalThis, "setTimeout", (callback, delay) => { delays.push(delay); callback(); });
+  t.mock.method(console, "warn", () => {});
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async (_url, options) => {
+    calls += 1;
+    if (calls === 1) throw new TypeError("network down");
+    const body = JSON.parse(options.body);
+    const users = body.query.includes("query ReportingUsers(");
+    return response({ nodes: users ? [{ id: "1001" }] : [], pageInfo: { hasNextPage: false } }, Boolean(body.variables.surveyFilter), users);
+  });
+  await fetchThinkificData("synthetic-token");
+  assert.equal(calls, 6);
+  assert.deepEqual(delays, [1000]);
+  t.mock.restoreAll();
+
+  calls = 0;
+  t.mock.method(globalThis, "fetch", async () => {
+    calls += 1;
+    return { ok: false, status: 400, json: async () => ({ errors: [{ extensions: { code: "BAD_USER_INPUT" } }] }) };
+  });
+  await assert.rejects(fetchThinkificData("synthetic-token"), /BAD_USER_INPUT; reporting stopped/);
   assert.equal(calls, 1);
+});
+
+test("a transient HTTP 500 is retried and then accepted", async (t) => {
+  const delays = [];
+  const sizes = [];
+  t.mock.method(globalThis, "setTimeout", (callback, delay) => { delays.push(delay); callback(); });
+  t.mock.method(console, "warn", () => {});
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async (_url, options) => {
+    calls += 1;
+    sizes.push(JSON.parse(options.body).variables.first);
+    if (calls === 1) return { ok: false, status: 500, json: async () => ({}) };
+    const body = JSON.parse(options.body);
+    const users = body.query.includes("query ReportingUsers(");
+    return response({ nodes: users ? [{ id: "1001" }] : [], pageInfo: { hasNextPage: false } }, Boolean(body.variables.surveyFilter), users);
+  });
+  const result = await fetchThinkificData("synthetic-token");
+  assert.equal(result.userCount, 1);
+  assert.equal(calls, 6);
+  assert.deepEqual(delays, [1000]);
+  assert.deepEqual(sizes.slice(0, 2), [25, 25]);
 });
 
 test("all directory pages and user batches are covered, including a passing student without a survey", async (t) => {
