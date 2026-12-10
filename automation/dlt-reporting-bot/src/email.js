@@ -21,12 +21,21 @@ function studentConfirmationHtml(text) {
       if (paragraph === FACEBOOK_REVIEW_REQUEST) {
         content = content.replace("Facebook page.", `<a href="${FACEBOOK_PROFILE_URL}">Facebook page</a>.`);
       }
+      // Longest URLs first so a shorter prefix never splits a longer link.
       for (const url of [
-        "https://www.myfloridalicense.com",
+        NEXT_STEP_LINKS.sales,
+        NEXT_STEP_LINKS.broker,
+        NEXT_STEP_LINKS.fingerprints,
+        NEXT_STEP_LINKS.pearson,
         "https://www.trustpilot.com/evaluate/daniellarsontraining.com",
-        "https://realestatefastpass.com"
+        "https://realestatefastpass.com",
+        "https://www.myfloridalicense.com"
       ]) {
-        content = content.replaceAll(url, `<a href="${url}">${url}</a>`);
+        const shown = url.replaceAll("&", "&amp;");
+        // Skip text already inside a link so a shorter URL never nests in a longer one.
+        content = content.split(/(<a [^>]*>[\s\S]*?<\/a>)/)
+          .map(part => part.startsWith("<a ") ? part : part.replaceAll(shown, `<a href="${shown}">${shown}</a>`))
+          .join("");
       }
       return `<p>${content}</p>`;
     }).join("\n");
@@ -64,7 +73,7 @@ export async function sendStudentConfirmation(candidate, env = process.env) {
       "",
       "Completing your education does not automatically renew your license, so be sure to complete the renewal process at https://www.myfloridalicense.com before your license expires.",
       "",
-      "Would you take a moment to share an honest review of your experience on Trustpilot? Your feedback helps future students choose a school and helps us improve our courses.",
+      "Would you take a moment to share a review of your experience on Trustpilot? Your feedback helps future students choose a school and helps us improve our courses.",
       "",
       "Leave a review: https://www.trustpilot.com/evaluate/daniellarsontraining.com",
       "",
@@ -83,6 +92,19 @@ export async function sendStudentConfirmation(candidate, env = process.env) {
   await sendMailWithRetry(mail, { ...message, html: studentConfirmationHtml(message.text) });
 }
 
+export const NEXT_STEP_LINKS = Object.freeze({
+  sales: "https://www.myfloridalicense.com/CheckListDetail.asp?SID=&XACT_DEFN_ID=744&clientCode=2501&xactCode=1010",
+  broker: "https://www.myfloridalicense.com/CheckListDetail.asp?SID=&XACT_DEFN_ID=806&clientCode=2501&xactCode=1014",
+  fingerprints: "https://www2.myfloridalicense.com/fingerprinting/",
+  pearson: "https://www.pearsonvue.com/us/en/fl/realestate.html"
+});
+
+// track: "broker" for BROKER FastPass completers, "sales" otherwise.
+function nextStepsParagraph(track) {
+  const application = track === "broker" ? NEXT_STEP_LINKS.broker : NEXT_STEP_LINKS.sales;
+  return "If you applied for your license at MyFloridaLicense.com (" + application + ") and turned in your fingerprints through an FDLE-approved Livescan provider (" + NEXT_STEP_LINKS.fingerprints + "), you will receive approval and permission to register for the test with Pearson (formerly Pearson VUE) at " + NEXT_STEP_LINKS.pearson + ". You'll need the candidate identification number the state provides. When you go to test, make sure to bring a printed copy of your course certificate of completion, as it will be required in order to sit for the exam.";
+}
+
 export function fastPassReviewMessage(student, senderAddress) {
   const greeting = student.firstName ? `Hello ${student.firstName},` : "Hello,";
   const text = [
@@ -92,9 +114,9 @@ export function fastPassReviewMessage(student, senderAddress) {
     "",
     "Thank you for choosing Real Estate FastPass, a Daniel Larson Training school, for your required real estate education.",
     "",
-    "Your next step is the Florida state exam administered by Pearson (formerly Pearson VUE). We wish you the best as you prepare for it.",
+    nextStepsParagraph(student.track),
     "",
-    "Would you take a moment to share an honest review of your experience on Trustpilot? Your feedback helps future students choose a school and helps us improve our courses.",
+    "Would you take a moment to share a review of your experience on Trustpilot? Your feedback helps future students choose a school and helps us improve our courses.",
     "",
     "Leave a review: https://www.trustpilot.com/evaluate/daniellarsontraining.com",
     "",

@@ -156,9 +156,40 @@ test("FastPass review email copy, sender and links", () => {
   assert.equal(m.from, "Real Estate FastPass <sender@example.invalid>");
   assert.equal(m.subject, "Congratulations on completing your FastPass course");
   assert.match(m.text, /^Hello Pat,/);
-  assert.match(m.text, /Pearson \(formerly Pearson VUE\)/);
+  assert.match(m.text, /with Pearson \(formerly Pearson VUE\) at https:\/\/www\.pearsonvue\.com\/us\/en\/fl\/realestate\.html/);
+  assert.match(m.text, /MyFloridaLicense\.com \(https:\/\/www\.myfloridalicense\.com\/CheckListDetail\.asp\?SID=&XACT_DEFN_ID=744&clientCode=2501&xactCode=1010\)/);
+  assert.doesNotMatch(m.text, /wish you the best/);
+  assert.doesNotMatch(m.text + m.html, /honest/i);
   assert.match(m.text, /https:\/\/www\.trustpilot\.com\/evaluate\/daniellarsontraining\.com/);
   assert.match(m.html, /<a href="https:\/\/www\.facebook\.com\/realestatefastpass\/reviews">Facebook page<\/a>/);
   assert.doesNotMatch(m.text, /licensed|reported to Florida DBPR/i);
   assert.match(fastPassReviewMessage({ firstName: "", studentEmail: "a@example.invalid" }, "s@x.invalid").text, /^Hello,/);
+});
+
+test("broker completers get the broker application link; sales and default get the sales link", async () => {
+  const { NEXT_STEP_LINKS } = await import("../src/email.js");
+  const broker = fastPassReviewMessage({ firstName: "Pat", studentEmail: "a@example.invalid", track: "broker" }, "s@x.invalid");
+  const sales = fastPassReviewMessage({ firstName: "Pat", studentEmail: "a@example.invalid", track: "sales" }, "s@x.invalid");
+  assert.ok(broker.text.includes(NEXT_STEP_LINKS.broker) && !broker.text.includes(NEXT_STEP_LINKS.sales));
+  assert.ok(sales.text.includes(NEXT_STEP_LINKS.sales) && !sales.text.includes(NEXT_STEP_LINKS.broker));
+  for (const url of Object.values(NEXT_STEP_LINKS)) {
+    const m = url === NEXT_STEP_LINKS.broker ? broker : sales;
+    const e = url.replaceAll("&", "&amp;");
+    assert.ok(m.html.includes(`<a href="${e}">${e}</a>`), "linked in full: " + url);
+  }
+});
+
+test("the step passes the completed course track to the email", async () => {
+  const api = fakeApi({ byCourse: {
+    111: [enr({ user_id: 1, user_email: "s@example.invalid" }), enr({ user_id: 3, user_email: "both@example.invalid" })],
+    222: [enr({ user_id: 2, user_email: "b@example.invalid", course_id: 222 }), enr({ user_id: 3, user_email: "both@example.invalid", course_id: 222 })]
+  } });
+  const { sent } = await run({ api });
+  const tracks = Object.fromEntries(sent.map((s) => [s.studentEmail, s.track]));
+  assert.deepEqual(tracks, { "s@example.invalid": "sales", "b@example.invalid": "broker", "both@example.invalid": "broker" });
+});
+
+test("the CE/Post confirmation email no longer says honest", async () => {
+  const src = await (await import("node:fs/promises")).readFile(new URL("../src/email.js", import.meta.url), "utf8");
+  assert.doesNotMatch(src, /honest/i);
 });

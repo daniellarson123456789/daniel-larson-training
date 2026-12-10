@@ -130,8 +130,15 @@ export async function runFastPassReview({ ledger, env, mode, request, send, save
       const email = normalizeEmail(row.user_email);
       if (row.is_free_trial === true || !email.includes("@") || !/^[1-9]\d*$/.test(String(row.user_id))) { report.ignoredTrialOrInvalid += 1; continue; }
       if (completedAt < startAt || completedAt > now.getTime() + 60_000) { report.ignoredBeforeStart += 1; continue; }
-      if (eligible.has(email)) { report.skippedDuplicateInRun += 1; continue; }
-      eligible.set(email, { email, userId: String(row.user_id) });
+      const track = course.slug.toLowerCase() === "brokerfastpass" ? "broker" : "sales";
+      const existing = eligible.get(email);
+      if (existing) {
+        report.skippedDuplicateInRun += 1;
+        // Completed both: the broker next steps apply.
+        if (track === "broker") existing.track = "broker";
+        continue;
+      }
+      eligible.set(email, { email, userId: String(row.user_id), track });
     }
   }
   report.eligibleStudents = eligible.size;
@@ -149,7 +156,7 @@ export async function runFastPassReview({ ledger, env, mode, request, send, save
     markReviewEmail(ledger, student.email, secret, "fastpass");
     await save();
     try {
-      await send({ firstName, studentEmail: student.email });
+      await send({ firstName, studentEmail: student.email, track: student.track });
       report.sent += 1;
     } catch {
       report.sendFailures += 1;
