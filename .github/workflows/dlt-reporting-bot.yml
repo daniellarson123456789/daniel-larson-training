@@ -69,8 +69,8 @@ jobs:
       LEDGER_PATH: .state/processed.json
       LEDGER_REQUIRED: "true"
       FASTPASS_REVIEW_ENABLED: ${{ vars.FASTPASS_REVIEW_ENABLED }}
-      REPORTING_REQUESTED: ${{ github.event_name == 'schedule' || inputs.production == true }}
-      REPORTING_ENABLED: ${{ (github.event_name == 'schedule' || inputs.production) && secrets.REPORTING_ENABLED || 'DRY_RUN' }}
+      REPORTING_REQUESTED: ${{ github.event_name == 'schedule' || inputs.production == true || inputs.production == 'true' }}
+      REPORTING_ENABLED: ${{ (github.event_name == 'schedule' || inputs.production == true || inputs.production == 'true') && secrets.REPORTING_ENABLED || 'DRY_RUN' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
