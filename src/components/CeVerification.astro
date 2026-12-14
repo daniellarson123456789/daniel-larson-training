@@ -1,0 +1,48 @@
+---
+import { ceRecord as record } from "../data/ceRecord";
+interface Props { comparison?: boolean }
+const { comparison = false } = Astro.props;
+---
+<section class="ce-check" aria-labelledby="verification-title" id="verify-course">
+  <div class="ce-check-grid">
+    <div class="ce-details">
+      <p class="ce-overline">Florida course verification</p>
+      <h2 id="verification-title">{comparison ? "Check the course before you pay" : "Find your 14-hour course in Florida’s records"}</h2>
+      <p>Florida lists Real Estate FastPass under <strong>{record.providerName}</strong>, the licensed school. Look for <strong>course #{record.course}</strong> under “(CORRESPONDENCE) CONTINUING EDUCATION.”</p>
+      <ol>
+        <li>Open the <a href={record.lookup} target="_blank" rel="noopener">DBPR course search</a>. Choose <strong>Real Estate</strong> and <strong>LAW – Core Law</strong>.</li>
+        <li>Enter <strong>{record.providerName}</strong> as the provider. Leave course name and type blank and select Search.</li>
+        <li>Find <strong>{record.course}</strong>. The LAW result shows 3 hours of Core Law and 14 total course hours. Select Info to check the provider.</li>
+      </ol>
+      <p class="ce-register">Provider #{record.provider} &nbsp;·&nbsp; <a href={record.licenseLookup} target="_blank" rel="noopener">School #{record.school}</a></p>
+      <a class="ce-pdf" href="/fastpass-ce-verification.pdf" target="_blank" rel="noopener">Open the one-page verification guide (PDF) <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure>
+      <video aria-label="How the 14-hour Florida CE course works, a 26-second visual guide without audio" width="960" height="540" preload="none" playsinline controls poster="/ce-overview.webp" src="/florida-ce-overview.mp4">
+        <a href="/florida-ce-overview.mp4">Watch the CE course overview</a>
+      </video>
+      <figcaption><strong>How the course works</strong> · 26 seconds · No audio</figcaption>
+      <details>
+        <summary>Read the video transcript</summary>
+        <p>The course covers 3 hours of Core Law, 3 hours of Ethics and Business Practices and 8 specialty hours. Read the PDFs, play the audio and use the practice questions at your pace. No page timers.</p>
+        <p>Use your separate FastPass exam login, check your name and license number, and score at least 80% to pass. Save your certificate. We report completion to DBPR within one business day of passing. Check your credits, renew your license and pay the state fee separately.</p>
+      </details>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .ce-check { background: #fff; color: #102843; scroll-margin-top: 7rem; padding: clamp(30px, 4vw, 56px) 0; }
+  .ce-check-grid { width: min(1160px, 90%); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(26px, 5vw, 66px); }
+  .ce-check .ce-overline { font-weight: 800; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: #1355ae; margin: 0 0 .6rem; }
+  .ce-check h2 { font-size: clamp(1.55rem, 2.8vw, 2.3rem); line-height: 1.1; letter-spacing: -.03em; color: #0b203b; margin: 0 0 1rem; }
+  .ce-check p, .ce-check li, .ce-check figcaption, .ce-check summary { color: #273f59; font-size: 1rem; line-height: 1.55; margin: .5rem 0; }
+  .ce-check ol { padding-inline-start: 1.35rem; margin: 1rem 0; }
+  .ce-check li::marker { color: #175db8; font-weight: 800; }
+  .ce-check a { color: #0b54ae; text-underline-offset: .18em; text-decoration: underline; font-weight: 700; }
+  .ce-check .ce-register, .ce-check .ce-pdf, .ce-check figcaption { font-size: .92rem; }
+  .ce-check figure { min-width: 0; margin: 0; }
+  .ce-check video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; border: 1px solid #d8e2f0; background: #0a1e3b; }
+  .ce-check summary { cursor: pointer; color: #0b54ae; font-size: .92rem; font-weight: 700; }
+  @media (max-width: 800px) { .ce-check-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

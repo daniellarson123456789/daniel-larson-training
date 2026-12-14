@@ -101,7 +101,7 @@ const structuredData = {
             window.dataLayer = window.dataLayer || [];
             window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
             window.gtag('set', 'linker', {
-              domains: ['realestatefastpass.com', 'portal.daniellarsontraining.com'],
+              domains: ['realestatefastpass.com', 'cheapestfloridarealestatecourse.com', 'portal.daniellarsontraining.com'],
               accept_incoming: true
             });
             window.gtag('js', new Date());
@@ -110,6 +110,17 @@ const structuredData = {
             script.async = true;
             script.src = 'https://www.googletagmanager.com/gtag/js?id=G-2DMNXG3KHZ';
             document.head.appendChild(script);
+            document.addEventListener('click', (event) => {
+              const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+              if (!link) return;
+              const target = new URL(link.href, location.href);
+              if (target.hostname !== 'portal.daniellarsontraining.com' || target.pathname !== '/enroll/2621207') return;
+              window.gtag('event', 'ce_checkout_click', {
+                course_code: '0028050',
+                offer_type: target.searchParams.has('coupon') ? 'comparison' : 'standard',
+                placement: link.dataset.placement || 'other'
+              });
+            });
           })();
         </script>
       </>
