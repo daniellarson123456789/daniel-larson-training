@@ -8,19 +8,12 @@ const STUDENT_COURSE_NAMES = Object.freeze({
   "3313434": "Broker Post-Licensing"
 });
 
-const FACEBOOK_PROFILE_URL = "https://www.facebook.com/realestatefastpass/reviews";
-const FACEBOOK_REVIEW_REQUEST = "Please also leave a review on our Facebook page.";
-
 function studentConfirmationHtml(text) {
   return text.split("\n\n")
-    .filter(paragraph => paragraph !== `Facebook: ${FACEBOOK_PROFILE_URL}`)
     .map(paragraph => {
       let content = paragraph.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;")
         .replaceAll("\n", "<br>");
-      if (paragraph === FACEBOOK_REVIEW_REQUEST) {
-        content = content.replace("Facebook page.", `<a href="${FACEBOOK_PROFILE_URL}">Facebook page</a>.`);
-      }
       // Longest URLs first so a shorter prefix never splits a longer link.
       for (const url of [
         NEXT_STEP_LINKS.sales,
@@ -77,10 +70,6 @@ export async function sendStudentConfirmation(candidate, env = process.env) {
       "",
       "Leave a review: https://www.trustpilot.com/evaluate/daniellarsontraining.com",
       "",
-      FACEBOOK_REVIEW_REQUEST,
-      "",
-      `Facebook: ${FACEBOOK_PROFILE_URL}`,
-      "",
       "Thank you for coming our way,",
       "",
       "Daniel Larson",
@@ -119,10 +108,6 @@ export function fastPassReviewMessage(student, senderAddress) {
     "Would you take a moment to share a review of your experience on Trustpilot? Your feedback helps future students choose a school and helps us improve our courses.",
     "",
     "Leave a review: https://www.trustpilot.com/evaluate/daniellarsontraining.com",
-    "",
-    FACEBOOK_REVIEW_REQUEST,
-    "",
-    `Facebook: ${FACEBOOK_PROFILE_URL}`,
     "",
     "Thank you for coming our way,",
     "",

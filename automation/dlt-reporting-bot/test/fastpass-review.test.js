@@ -194,7 +194,7 @@ test("FastPass review email copy, sender and links", () => {
   assert.doesNotMatch(m.text, /wish you the best/);
   assert.doesNotMatch(m.text + m.html, /honest/i);
   assert.match(m.text, /https:\/\/www\.trustpilot\.com\/evaluate\/daniellarsontraining\.com/);
-  assert.match(m.html, /<a href="https:\/\/www\.facebook\.com\/realestatefastpass\/reviews">Facebook page<\/a>/);
+  assert.doesNotMatch(m.text + m.html, /facebook/i);
   assert.doesNotMatch(m.text, /licensed|reported to Florida DBPR/i);
   assert.match(fastPassReviewMessage({ firstName: "", studentEmail: "a@example.invalid" }, "s@x.invalid").text, /^Hello,/);
 });
