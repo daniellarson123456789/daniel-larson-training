@@ -230,32 +230,51 @@ test("the CE/Post confirmation email no longer says honest", async () => {
 });
 
 const REVIEW_LINK_LINE = "Leave a review: https://www.trustpilot.com/evaluate/daniellarsontraining.com";
-const FASTPASS_SHARE_ASK = "When you pass your state exam, reply to this email and let us know. We love hearing it, and it helps future students see the course works.";
-const FASTPASS_SHARE = "Then let your broker know we can get their new recruits licensed fast and ready to pass the state exam: https://realestatefastpass.com/";
+const REVIEW_PARAGRAPH = "Would you take a moment to share a review of your experience on Trustpilot? Your feedback helps future students choose a school and helps us improve our courses.";
+const TRUSTPILOT_URL = "https://www.trustpilot.com/evaluate/daniellarsontraining.com";
+const ARROW = "Forward \u2192 ";
+const FASTPASS_SHARE_ASK = "PLEASE let us know when you pass your state exam, and where you put your license!";
+const FASTPASS_SHARE = "And we can help your friends' and broker's new agents pass as fast and painlessly as possible. Licensing course referrals help us grow our business! " + ARROW + "https://realestatefastpass.com/";
 const SHARE_BY_COURSE = {
-  "2436207": ["Know an agent who needs their 14 hours done fast and with an easy-to-pass exam? Here's the link: https://realestatefastpass.com/14ce/", "https://realestatefastpass.com/14ce/"],
-  "2436300": ["Know a new agent who still needs their post-licensing done fast, and with an easy-to-pass exam? Here's the link: https://realestatefastpass.com/post-licensing/", "https://realestatefastpass.com/post-licensing/"],
-  "3313434": ["Know a broker who needs their post-licensing done fast, and with an easy-to-pass final exam? Here's the link: https://realestatefastpass.com/post-licensing/", "https://realestatefastpass.com/post-licensing/"]
+  "2436207": ["Know an agent who needs their 14 hours done fast and with an easy-to-pass exam? " + ARROW + "https://realestatefastpass.com/14ce/", "https://realestatefastpass.com/14ce/", "realestatefastpass.com"],
+  "2436300": ["Know a new agent who still needs their post-licensing done fast, and with an easy-to-pass exam? " + ARROW + "https://realestatefastpass.com/post-licensing/", "https://realestatefastpass.com/post-licensing/", "realestatefastpass.com/post-licensing"],
+  "3313434": ["Know a broker who needs their post-licensing done fast, and with an easy-to-pass final exam? " + ARROW + "https://realestatefastpass.com/post-licensing/", "https://realestatefastpass.com/post-licensing/", "realestatefastpass.com/post-licensing"]
 };
 
-function assertShareBlock(message, line, url) {
-  const block = REVIEW_LINK_LINE + "\n\n" + line + "\n\nThank you for coming our way,";
-  assert.ok(message.text.includes(block), "share line sits between the Trustpilot link and the sign-off");
-  assert.ok(message.html.includes("<p>" + line.replaceAll("'", "&#39;").replace(url, '<a href="' + url + '">' + url + "</a>") + "</p>"), "share link is clickable in HTML: " + url);
-  assert.doesNotMatch(message.html, /<a [^>]*><a /, "links are not nested");
-  assert.doesNotMatch(message.text + message.html, /facebook|cheapestfloridarealestatecourse|!/i);
+const esc = (s) => s.replaceAll("'", "&#39;");
+// HTML share line: same words, but the link shows the short label and points at the full URL.
+const htmlShare = (line, url, label) => esc(line).replace(ARROW + url, ARROW + '<a href="' + url + '">' + label + "</a>");
+
+function assertReviewUnchanged(message) {
+  assert.ok(message.text.includes(REVIEW_PARAGRAPH + "\n\n" + REVIEW_LINK_LINE + "\n\n"), "Trustpilot paragraph and link are unchanged in text");
+  assert.ok(message.html.includes("<p>" + REVIEW_PARAGRAPH + "</p>"), "Trustpilot paragraph is unchanged in HTML");
+  assert.ok(message.html.includes('<p>Leave a review: <a href="' + TRUSTPILOT_URL + '">' + TRUSTPILOT_URL + "</a></p>"), "Trustpilot link is unchanged in HTML");
+  assert.doesNotMatch(message.text + message.html, /Here's the link|Then let your broker know|When you pass your state exam, reply|Foward|friend's|\*\*/, "old wording, typos and markdown asterisks are gone");
 }
 
-test("FastPass review email asks graduates to share the main-site link with their broker", () => {
+function assertShareBlock(message, line, url, label) {
+  const block = REVIEW_LINK_LINE + "\n\n" + line + "\n\nThank you for coming our way,";
+  assert.ok(message.text.includes(block), "share line sits between the Trustpilot link and the sign-off");
+  assert.ok(message.html.includes("<p>" + htmlShare(line, url, label) + "</p>"), "HTML share link shows the short label and is clickable: " + url);
+  assert.ok(!message.html.includes(">" + url + "</a>"), "HTML share link does not show the full URL");
+  assert.doesNotMatch(message.html, /<a [^>]*><a /, "links are not nested");
+  assert.doesNotMatch(message.text + message.html, /facebook|cheapestfloridarealestatecourse/i);
+  assertReviewUnchanged(message);
+}
+
+test("FastPass review email asks graduates to reply when they pass and to forward the main-site link", () => {
   for (const track of ["sales", "broker", undefined]) {
     const m = fastPassReviewMessage({ firstName: "Pat", studentEmail: "a@example.invalid", track }, "sender@example.invalid");
     const url = "https://realestatefastpass.com/";
-    assert.ok(m.html.includes("<p>" + FASTPASS_SHARE.replace(url, '<a href="' + url + '">' + url + "</a>") + "</p>"), "share link is clickable in HTML");
+    assert.ok(m.text.includes(REVIEW_LINK_LINE + "\n\n" + FASTPASS_SHARE_ASK + "\n\n" + FASTPASS_SHARE + "\n\nThank you for coming our way,"), "both new paragraphs sit between the Trustpilot link and the sign-off");
+    assert.ok(m.html.includes("<p><strong>PLEASE</strong> let us know when you pass your state exam, and where you put your license!</p>"), "PLEASE is bold in HTML");
+    assert.ok(!m.text.includes("**"), "plain text has no markdown asterisks");
+    assert.ok(m.html.includes("<p>" + htmlShare(FASTPASS_SHARE, url, "realestatefastpass.com") + "</p>"), "HTML share link shows realestatefastpass.com and points at the home page");
+    assert.ok(m.html.includes("<strong>PLEASE</strong>"), "bold PLEASE present");
     assert.doesNotMatch(m.html, /<a [^>]*><a /, "links are not nested");
-    assert.doesNotMatch(m.text + m.html, /facebook|cheapestfloridarealestatecourse|!/i);
-    assert.ok(m.text.includes(REVIEW_LINK_LINE + "\n\n" + FASTPASS_SHARE_ASK + "\n\n" + FASTPASS_SHARE + "\n\nThank you for coming our way,"), "both share paragraphs sit between the Trustpilot link and the sign-off");
-    assert.ok(m.html.includes("<p>" + FASTPASS_SHARE_ASK + "</p>"), "exam-pass request is its own paragraph");
+    assert.doesNotMatch(m.text + m.html, /facebook|cheapestfloridarealestatecourse/i);
     assert.equal(m.replyTo, "sender@example.invalid", "replies go back to the sending address");
+    assertReviewUnchanged(m);
   }
 });
 
@@ -276,8 +295,9 @@ test("CE/Post confirmation email asks students to forward the link for the cours
     nodemailer.createTransport = original;
   }
   assert.equal(captured.length, 3);
-  Object.values(SHARE_BY_COURSE).forEach(([line, url], i) => {
-    assertShareBlock(captured[i], line, url);
-    assert.equal(captured[i].text.split("Here's the link:").length, 2, "one share line per email");
+  Object.values(SHARE_BY_COURSE).forEach(([line, url, label], i) => {
+    assertShareBlock(captured[i], line, url, label);
+    assert.equal(captured[i].text.split(ARROW).length, 2, "one share line per email");
+    assert.doesNotMatch(captured[i].text + captured[i].html, /PLEASE/, "CE/Post emails have no FastPass PLEASE line");
   });
 });

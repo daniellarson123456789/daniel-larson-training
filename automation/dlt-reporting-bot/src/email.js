@@ -15,16 +15,25 @@ const SHARE_LINKS = Object.freeze({
 });
 
 // Share-the-link line, matched to the course the student finished.
+// Plain text writes the full URL after the arrow so the link works everywhere;
+// the HTML version shows the short label instead (see SHARE_HTML_LABELS).
 const SHARE_LINES = Object.freeze({
-  "2436207": "Know an agent who needs their 14 hours done fast and with an easy-to-pass exam? Here's the link: " + SHARE_LINKS.ce,
-  "2436300": "Know a new agent who still needs their post-licensing done fast, and with an easy-to-pass exam? Here's the link: " + SHARE_LINKS.post,
-  "3313434": "Know a broker who needs their post-licensing done fast, and with an easy-to-pass final exam? Here's the link: " + SHARE_LINKS.post
+  "2436207": "Know an agent who needs their 14 hours done fast and with an easy-to-pass exam? Forward \u2192 " + SHARE_LINKS.ce,
+  "2436300": "Know a new agent who still needs their post-licensing done fast, and with an easy-to-pass exam? Forward \u2192 " + SHARE_LINKS.post,
+  "3313434": "Know a broker who needs their post-licensing done fast, and with an easy-to-pass final exam? Forward \u2192 " + SHARE_LINKS.post
 });
 
 const FASTPASS_SHARE_LINES = Object.freeze([
-  "When you pass your state exam, reply to this email and let us know. We love hearing it, and it helps future students see the course works.",
-  "Then let your broker know we can get their new recruits licensed fast and ready to pass the state exam: " + SHARE_LINKS.home
+  "PLEASE let us know when you pass your state exam, and where you put your license!",
+  "And we can help your friends' and broker's new agents pass as fast and painlessly as possible. Licensing course referrals help us grow our business! Forward \u2192 " + SHARE_LINKS.home
 ]);
+
+// Visible link text in the HTML part of the share lines.
+const SHARE_HTML_LABELS = Object.freeze({
+  [SHARE_LINKS.ce]: "realestatefastpass.com",
+  [SHARE_LINKS.post]: "realestatefastpass.com/post-licensing",
+  [SHARE_LINKS.home]: "realestatefastpass.com"
+});
 
 function studentConfirmationHtml(text) {
   return text.split("\n\n")
@@ -50,6 +59,17 @@ function studentConfirmationHtml(text) {
         content = content.split(/(<a [^>]*>[\s\S]*?<\/a>)/)
           .map(part => part.startsWith("<a ") ? part : part.replaceAll(shown, `<a href="${shown}">${shown}</a>`))
           .join("");
+      }
+      // Share lines: show the short label, linked to the full URL.
+      for (const [url, label] of Object.entries(SHARE_HTML_LABELS)) {
+        content = content.replaceAll(
+          "Forward \u2192 " + '<a href="' + url + '">' + url + "</a>",
+          "Forward \u2192 " + '<a href="' + url + '">' + label + "</a>"
+        );
+      }
+      // FastPass exam-pass request: PLEASE in bold.
+      if (paragraph.startsWith("PLEASE let us know when you pass")) {
+        content = content.replace("PLEASE", "<strong>PLEASE</strong>");
       }
       return `<p>${content}</p>`;
     }).join("\n");
