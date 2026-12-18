@@ -24,8 +24,8 @@ const SHARE_LINES = Object.freeze({
 });
 
 const FASTPASS_SHARE_LINES = Object.freeze([
-  "PLEASE let us know when you pass your state exam, and where you put your license!",
-  "And we can help your friends' and broker's new agents pass as fast and painlessly as possible. Licensing course referrals help us grow our business! Forward \u2192 " + SHARE_LINKS.home
+  "When you pass your state exam, please let us know, and tell us which brokerage you joined. We love hearing it.",
+  "Know someone who needs to get licensed as fast and painlessly as possible? Forward \u2192 " + SHARE_LINKS.home
 ]);
 
 // Visible link text in the HTML part of the share lines.
@@ -67,9 +67,11 @@ function studentConfirmationHtml(text) {
           "Forward \u2192 " + '<a href="' + url + '">' + label + "</a>"
         );
       }
-      // FastPass exam-pass request: PLEASE in bold.
-      if (paragraph.startsWith("PLEASE let us know when you pass")) {
-        content = content.replace("PLEASE", "<strong>PLEASE</strong>");
+      // Share lines: italicize the emphasized words in HTML only (plain text stays plain).
+      if (content.includes("Forward \u2192 <a ")) {
+        content = content.replace("done fast", "done <em>fast</em>")
+          .replace("easy-to-pass", "<em>easy-to-pass</em>")
+          .replace("as fast and painlessly as possible", "as <em>fast and painlessly</em> as possible");
       }
       return `<p>${content}</p>`;
     }).join("\n");
