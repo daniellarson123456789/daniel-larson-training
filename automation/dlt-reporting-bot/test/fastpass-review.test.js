@@ -230,7 +230,7 @@ test("the CE/Post confirmation email no longer says honest", async () => {
 });
 
 const REVIEW_LINK_LINE = "Leave a review: https://www.trustpilot.com/evaluate/daniellarsontraining.com";
-const REVIEW_PARAGRAPH = "Would you take a moment to share a review of your experience on Trustpilot? Your feedback helps future students choose a school and helps us improve our courses.";
+const REVIEW_PARAGRAPH = "Would you review us on Trustpilot? Your feedback helps future students choose the right school for their life-schedule and educational needs.";
 const TRUSTPILOT_URL = "https://www.trustpilot.com/evaluate/daniellarsontraining.com";
 const ARROW = "Forward \u2192 ";
 const FASTPASS_SHARE_ASK = "When you pass your state exam, please let us know, and tell us which brokerage you joined. We love hearing it.";
