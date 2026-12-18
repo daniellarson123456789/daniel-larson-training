@@ -16,12 +16,15 @@ const SHARE_LINKS = Object.freeze({
 
 // Share-the-link line, matched to the course the student finished.
 const SHARE_LINES = Object.freeze({
-  "2436207": "Know an agent who still needs their 14 hours before their renewal deadline? Forward them this link. It's the same course you just finished: " + SHARE_LINKS.ce,
-  "2436300": "Know a new agent who still needs their 45-hour post-licensing? Forward them this link. It's the same course you just finished: " + SHARE_LINKS.post,
-  "3313434": "Know a broker who still needs their 60-hour broker post-licensing? Forward them this link. It's the same course you just finished: " + SHARE_LINKS.post
+  "2436207": "Know an agent who needs their 14 hours done fast and with an easy-to-pass exam? Here's the link: " + SHARE_LINKS.ce,
+  "2436300": "Know a new agent who still needs their post-licensing done fast, and with an easy-to-pass exam? Here's the link: " + SHARE_LINKS.post,
+  "3313434": "Know a broker who needs their post-licensing done fast, and with an easy-to-pass final exam? Here's the link: " + SHARE_LINKS.post
 });
 
-const FASTPASS_SHARE_LINE = "When you meet with your broker, let them know where you got licensed. Brokers get asked by recruits all the time, and we'd love to be their answer. Here's the link to pass along: " + SHARE_LINKS.home;
+const FASTPASS_SHARE_LINES = Object.freeze([
+  "When you pass your state exam, reply to this email and let us know. We love hearing it, and it helps future students see the course works.",
+  "Then let your broker know we can get their new recruits licensed fast and ready to pass the state exam: " + SHARE_LINKS.home
+]);
 
 function studentConfirmationHtml(text) {
   return text.split("\n\n")
@@ -129,7 +132,9 @@ export function fastPassReviewMessage(student, senderAddress) {
     "",
     "Leave a review: https://www.trustpilot.com/evaluate/daniellarsontraining.com",
     "",
-    FASTPASS_SHARE_LINE,
+    FASTPASS_SHARE_LINES[0],
+    "",
+    FASTPASS_SHARE_LINES[1],
     "",
     "Thank you for coming our way,",
     "",
