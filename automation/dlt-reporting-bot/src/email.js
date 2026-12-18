@@ -8,6 +8,21 @@ const STUDENT_COURSE_NAMES = Object.freeze({
   "3313434": "Broker Post-Licensing"
 });
 
+const SHARE_LINKS = Object.freeze({
+  ce: "https://realestatefastpass.com/14ce/",
+  post: "https://realestatefastpass.com/post-licensing/",
+  home: "https://realestatefastpass.com/"
+});
+
+// Share-the-link line, matched to the course the student finished.
+const SHARE_LINES = Object.freeze({
+  "2436207": "Know an agent who still needs their 14 hours before their renewal deadline? Forward them this link. It's the same course you just finished: " + SHARE_LINKS.ce,
+  "2436300": "Know a new agent who still needs their 45-hour post-licensing? Forward them this link. It's the same course you just finished: " + SHARE_LINKS.post,
+  "3313434": "Know a broker who still needs their 60-hour broker post-licensing? Forward them this link. It's the same course you just finished: " + SHARE_LINKS.post
+});
+
+const FASTPASS_SHARE_LINE = "When you meet with your broker, let them know where you got licensed. Brokers get asked by recruits all the time, and we'd love to be their answer. Here's the link to pass along: " + SHARE_LINKS.home;
+
 function studentConfirmationHtml(text) {
   return text.split("\n\n")
     .map(paragraph => {
@@ -21,6 +36,9 @@ function studentConfirmationHtml(text) {
         NEXT_STEP_LINKS.fingerprints,
         NEXT_STEP_LINKS.pearson,
         "https://www.trustpilot.com/evaluate/daniellarsontraining.com",
+        SHARE_LINKS.ce,
+        SHARE_LINKS.post,
+        SHARE_LINKS.home,
         "https://realestatefastpass.com",
         "https://www.myfloridalicense.com"
       ]) {
@@ -70,6 +88,8 @@ export async function sendStudentConfirmation(candidate, env = process.env) {
       "",
       "Leave a review: https://www.trustpilot.com/evaluate/daniellarsontraining.com",
       "",
+      SHARE_LINES[String(candidate.thinkificCourseId)],
+      "",
       "Thank you for coming our way,",
       "",
       "Daniel Larson",
@@ -108,6 +128,8 @@ export function fastPassReviewMessage(student, senderAddress) {
     "Would you take a moment to share a review of your experience on Trustpilot? Your feedback helps future students choose a school and helps us improve our courses.",
     "",
     "Leave a review: https://www.trustpilot.com/evaluate/daniellarsontraining.com",
+    "",
+    FASTPASS_SHARE_LINE,
     "",
     "Thank you for coming our way,",
     "",

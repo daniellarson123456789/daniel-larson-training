@@ -195,7 +195,9 @@ test("FastPass review email copy, sender and links", () => {
   assert.doesNotMatch(m.text + m.html, /honest/i);
   assert.match(m.text, /https:\/\/www\.trustpilot\.com\/evaluate\/daniellarsontraining\.com/);
   assert.doesNotMatch(m.text + m.html, /facebook/i);
-  assert.doesNotMatch(m.text, /licensed|reported to Florida DBPR/i);
+  assert.doesNotMatch(m.text, /reported to Florida DBPR/i);
+  // The share line may say "where you got licensed"; no other "licensed" wording.
+  assert.doesNotMatch(m.text.replace("let them know where you got licensed.", ""), /licensed/i);
   assert.match(fastPassReviewMessage({ firstName: "", studentEmail: "a@example.invalid" }, "s@x.invalid").text, /^Hello,/);
 });
 
@@ -225,4 +227,50 @@ test("the step passes the completed course track to the email", async () => {
 test("the CE/Post confirmation email no longer says honest", async () => {
   const src = await (await import("node:fs/promises")).readFile(new URL("../src/email.js", import.meta.url), "utf8");
   assert.doesNotMatch(src, /honest/i);
+});
+
+const REVIEW_LINK_LINE = "Leave a review: https://www.trustpilot.com/evaluate/daniellarsontraining.com";
+const FASTPASS_SHARE = "When you meet with your broker, let them know where you got licensed. Brokers get asked by recruits all the time, and we'd love to be their answer. Here's the link to pass along: https://realestatefastpass.com/";
+const SHARE_BY_COURSE = {
+  "2436207": ["Know an agent who still needs their 14 hours before their renewal deadline? Forward them this link. It's the same course you just finished: https://realestatefastpass.com/14ce/", "https://realestatefastpass.com/14ce/"],
+  "2436300": ["Know a new agent who still needs their 45-hour post-licensing? Forward them this link. It's the same course you just finished: https://realestatefastpass.com/post-licensing/", "https://realestatefastpass.com/post-licensing/"],
+  "3313434": ["Know a broker who still needs their 60-hour broker post-licensing? Forward them this link. It's the same course you just finished: https://realestatefastpass.com/post-licensing/", "https://realestatefastpass.com/post-licensing/"]
+};
+
+function assertShareBlock(message, line, url) {
+  const block = REVIEW_LINK_LINE + "\n\n" + line + "\n\nThank you for coming our way,";
+  assert.ok(message.text.includes(block), "share line sits between the Trustpilot link and the sign-off");
+  assert.ok(message.html.includes("<p>" + line.replaceAll("'", "&#39;").replace(url, '<a href="' + url + '">' + url + "</a>") + "</p>"), "share link is clickable in HTML: " + url);
+  assert.doesNotMatch(message.html, /<a [^>]*><a /, "links are not nested");
+  assert.doesNotMatch(message.text + message.html, /facebook|cheapestfloridarealestatecourse|!/i);
+}
+
+test("FastPass review email asks graduates to share the main-site link with their broker", () => {
+  for (const track of ["sales", "broker", undefined]) {
+    const m = fastPassReviewMessage({ firstName: "Pat", studentEmail: "a@example.invalid", track }, "sender@example.invalid");
+    assertShareBlock(m, FASTPASS_SHARE, "https://realestatefastpass.com/");
+  }
+});
+
+test("CE/Post confirmation email asks students to forward the link for the course they finished", async () => {
+  const { sendStudentConfirmation } = await import("../src/email.js");
+  const nodemailer = (await import("nodemailer")).default;
+  const original = nodemailer.createTransport;
+  const captured = [];
+  nodemailer.createTransport = () => ({ sendMail: async (message) => { captured.push(message); } });
+  try {
+    for (const thinkificCourseId of Object.keys(SHARE_BY_COURSE)) {
+      await sendStudentConfirmation(
+        { thinkificCourseId, firstName: "Pat", completedAt: "2026-12-17T15:00:00Z", license: { full: "SL0000000" }, studentEmail: "a@example.invalid" },
+        { SMTP_USER: "sender@example.invalid", SMTP_APP_PASSWORD: "not-a-real-password" }
+      );
+    }
+  } finally {
+    nodemailer.createTransport = original;
+  }
+  assert.equal(captured.length, 3);
+  Object.values(SHARE_BY_COURSE).forEach(([line, url], i) => {
+    assertShareBlock(captured[i], line, url);
+    assert.equal(captured[i].text.split("Forward them this link.").length, 2, "one share line per email");
+  });
 });
