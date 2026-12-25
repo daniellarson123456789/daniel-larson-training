@@ -50,3 +50,14 @@ If the bot clicks **Submit** but cannot verify DBPR's response, it marks the rec
 4. Verify that `test test / SL123` is rejected.
 5. Add `REPORTING_ENABLED` only after a real, verified completion is available for the first controlled production run.
 6. Set `DLT_REPORTING_BOT_ENABLED=true` only when the scheduled production run is ready to go live.
+
+## License prefix recovery (proposed, not live)
+
+Some students type only the digits of their license in the license-information survey. When a passing exam fails only because the license lacks the SL, BK, or BL prefix, the bot now tries to recover it:
+
+- Letter O typed where a zero belongs (in the digits part only), and dash variants, are cleaned up.
+- A digits-only answer is completed only when DBPR's public real-estate license file (REALESTATE2501LICENSE_1.csv) contains exactly one license with those digits, that license's last name and first name match the names the student entered, and the license type fits the course (broker post-licensing: BK or BL; sales post-licensing: SL; CE: any).
+- If the file cannot be read, the digits are not found, the name differs, or the type does not fit, the record stays an exception and Daniel still gets the existing FAILED notice.
+- Prefix-only answers ("SL", "BK") and answers with extra text cannot be recovered and stay exceptions.
+
+The run log adds `licenseRecovery` counts only, never student data. No email is sent to students about a bad license entry.

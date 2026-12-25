@@ -2,6 +2,7 @@ import path from "node:path";
 import { COURSE_MAP, reportingMode } from "./config.js";
 import { fetchThinkificData } from "./thinkific.js";
 import { candidateKey, matchCandidates } from "./records.js";
+import { recoverLicenseExceptions } from "./license-recovery.js";
 import { loadLedger, markProcessed, pruneLedger, saveLedger, unnotifiedExceptions, markExceptionsNotified } from "./ledger.js";
 import { reportToDbpr } from "./dbpr.js";
 import { sendAdminNotice, sendStudentConfirmation } from "./email.js";
@@ -25,7 +26,10 @@ async function main() {
     .filter((quiz) => COURSE_MAP[String(quiz.courseId)])
     .filter((quiz) => /exam|final/i.test(String(quiz.quiz?.name ?? "")));
 
-  const { matches, exceptions } = matchCandidates(quizzes, data.surveys);
+  const matched = matchCandidates(quizzes, data.surveys);
+  // Rescue license answers that only lack the SL/BK/BL prefix, and only when
+  // DBPR's public license file confirms the digits belong to the named student.
+  const { matches, exceptions, stats: licenseRecovery } = await recoverLicenseExceptions(matched, quizzes, data.surveys);
   // Persist verified manual submissions before constructing the reporting queue.
   // These candidates must not trigger another DBPR filing or student email.
   const manuallyReconciled = reconcileManualSubmissions(ledger, matches, process.env.LEDGER_HMAC_KEY);
@@ -44,6 +48,7 @@ async function main() {
     manuallyReconciled,
     exceptions: exceptions.length,
     exceptionReasons,
+    licenseRecovery,
     exceptionDiagnostics: exceptions
       .filter((item) => item.diagnostics)
       .map((item) => item.diagnostics)
