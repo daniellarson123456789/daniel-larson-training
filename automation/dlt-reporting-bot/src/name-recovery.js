@@ -2,8 +2,12 @@ import { buildCandidate } from "./records.js";
 import {
   digitsOnlyLicense,
   loadDbprLicenses,
-  tidyLicense
+  tidyLicense,
+  confirmedByEarlierRecovery,
+  unresolvedAccountNames
 } from "./license-recovery.js";
+
+export { unresolvedAccountNames };
 
 // Safe recovery when the NAME a student typed in the license-information survey
 // is invalid (unsupported characters such as a comma, missing, too long).
@@ -200,6 +204,7 @@ export async function recoverNameExceptions({ matches, exceptions }, quizzes, su
     let account = null;
     try { account = await lookup(email); } catch { account = null; }
     if (!account) { stats.accountLookupFailed += 1; continue; }
+    unresolvedAccountNames.set(exception, account);
     plans.push({ exception, quiz, survey, answers: surveyAnswers(survey), account });
   }
   if (!plans.length) return { matches, exceptions, stats };
@@ -230,7 +235,9 @@ export async function recoverNameExceptions({ matches, exceptions }, quizzes, su
       license: result.license
     });
     try {
-      recovered.set(plan.exception, buildCandidate(plan.quiz, fixed));
+      const candidate = buildCandidate(plan.quiz, fixed);
+      recovered.set(plan.exception, candidate);
+      confirmedByEarlierRecovery.add(candidate);
       stats.recovered += 1;
     } catch {
       // Blocked test license or student: stays an exception.

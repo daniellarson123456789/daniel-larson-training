@@ -12,7 +12,7 @@ export const DBPR_LICENSE_FILE_URL =
 
 // Course rules: broker post-licensing is for brokers, sales post-licensing is
 // for sales associates. CE accepts any real-estate license.
-const COURSE_PREFIXES = Object.freeze({
+export const COURSE_PREFIXES = Object.freeze({
   "0031262": new Set(["BK", "BL"]),
   "0025288": new Set(["SL"]),
   "0028050": new Set(["SL", "BK", "BL"])
@@ -25,6 +25,10 @@ function cleanText(value) {
     .replace(/\s+/g, " ")
     .trim();
 }
+
+// In-memory handoff between recovery steps; never logged or persisted.
+export const confirmedByEarlierRecovery = new WeakSet();
+export const unresolvedAccountNames = new WeakMap();
 
 // Same cleanup the strict validator already does (case, spaces, dashes, one
 // leading #), plus a letter O typed where a zero belongs, but only in the
@@ -77,10 +81,11 @@ export function parseCsvLine(line) {
 // Streams the public DBPR extract once and keeps only rows whose digits are in
 // `wanted`. Columns: 1 name "LAST, FIRST MIDDLE", 12 primary status,
 // 13 secondary status, 17 license "BK3640645".
-export async function loadDbprLicenses(wanted, { fetchImpl = fetch, url = DBPR_LICENSE_FILE_URL } = {}) {
+export async function loadDbprLicenses(wanted, { fetchImpl = fetch, url = DBPR_LICENSE_FILE_URL, wantedNames = null, byName = null, requireLicenses = false } = {}) {
   const response = await fetchImpl(url, { signal: AbortSignal.timeout(120_000) });
   if (!response.ok || !response.body) throw new Error(`DBPR license file request failed (${response.status}).`);
   const index = new Map();
+  let recognized = 0;
   const decoder = new TextDecoder("latin1");
   let buffer = "";
   const handle = (line) => {
@@ -90,9 +95,26 @@ export async function loadDbprLicenses(wanted, { fetchImpl = fetch, url = DBPR_L
     const license = cols[17].trim().toUpperCase();
     const match = license.match(/^(SL|BK|BL)(\d+)$/);
     if (!match) return;
+    recognized += 1;
     const digits = match[2].replace(/^0+/, "") || "0";
-    if (!wanted.has(digits)) return;
     const [last = "", given = ""] = cols[1].split(",");
+    if (wantedNames && byName) {
+      const lastKey = nameKey(last);
+      const firstKey = firstNameKey(given);
+      const key = lastKey + "|" + firstKey;
+      if (wantedNames.has(key)) {
+        const list = byName.get(key) ?? [];
+        list.push({
+          license,
+          prefix: match[1],
+          lastName: lastKey,
+          firstName: firstKey,
+          middleName: cleanText(given).split(/\s+/).slice(1).map(nameKey).filter(Boolean)[0] ?? ""
+        });
+        byName.set(key, list);
+      }
+    }
+    if (!wanted.has(digits)) return;
     const list = index.get(digits) ?? [];
     list.push({
       license,
@@ -114,6 +136,7 @@ export async function loadDbprLicenses(wanted, { fetchImpl = fetch, url = DBPR_L
   }
   buffer += decoder.decode();
   handle(buffer.replace(/\r$/, ""));
+  if (requireLicenses && recognized === 0) throw new Error("DBPR license file contained no readable licenses.");
   return index;
 }
 
@@ -219,8 +242,10 @@ export async function recoverLicenseExceptions({ matches, exceptions }, quizzes,
     }
     if (!license) continue;
     try {
-      recovered.set(plan.exception, buildCandidate(plan.quiz, withLicense(plan.survey, license)));
+      const candidate = buildCandidate(plan.quiz, withLicense(plan.survey, license));
+      recovered.set(plan.exception, candidate);
       if (byCleanup) stats.recoveredByCleanup += 1;
+      else confirmedByEarlierRecovery.add(candidate);
     } catch {
       if (!byCleanup) stats.recoveredByDbprLookup -= 1;
     }
