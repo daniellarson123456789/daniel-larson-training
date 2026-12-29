@@ -58,7 +58,7 @@ Some students type only the digits of their license in the license-information s
 - Letter O typed where a zero belongs (in the digits part only), and dash variants, are cleaned up.
 - A digits-only answer is completed only when DBPR's public real-estate license file (REALESTATE2501LICENSE_1.csv) contains exactly one license with those digits, that license's last name and first name match the names the student entered, and the license type fits the course (broker post-licensing: BK or BL; sales post-licensing: SL; CE: any).
 - If the file cannot be read, the digits are not found, the name differs, or the type does not fit, the record stays an exception and Daniel still gets the existing FAILED notice.
-- Prefix-only answers ("SL", "BK") and answers with extra text cannot be recovered and stay exceptions.
+- Prefix-only answers ("SL", "BK") and answers with extra text cannot be recovered by this step; they continue to the license lookup by student name below.
 
 The run log adds `licenseRecovery` counts only, never student data. No email is sent to students about a bad license entry.
 
@@ -72,3 +72,20 @@ Some students type their name wrong in the license-information survey, for examp
 - Correctly entered names never trigger this step, so they cause no new lookups.
 
 Recovered records join the normal queue, so the completion ledger, manual-submission reconciliation and duplicate checks apply unchanged. The run log adds `nameRecovery` counts only, never student data.
+
+## License lookup by student name (proposed, not live)
+
+After license prefix recovery and Thinkific name recovery, the bot makes one final attempt when the supplied license is missing, malformed, absent from DBPR's public license file, or listed under a different name.
+
+- Digits-only licenses resolved by prefix recovery, and records already resolved by Thinkific name recovery, are left as they are.
+- All other pending records with a well-formed license are checked against the same free public DBPR license file before reporting, because a typo can still look like a valid license number. A correct license is reported exactly as entered and never triggers a name search or a Thinkific account lookup. This verification read is shared by all pending records in the run and is skipped when there is nothing to check.
+- If the license fails, the bot searches for the survey first and last name. If the survey name was invalid, it uses the Thinkific account name already read by the name-recovery step. DBPR names are stored as "LAST, FIRST MIDDLE"; the search compares the last name and first given name.
+- The license is used only when exactly one license matches that name and has a type that fits the course (broker post-licensing: BK or BL; sales post-licensing: SL; CE: any).
+- If several licenses match and the student supplied a middle initial or middle name, the bot narrows the results to licenses with that middle name. It uses the result only if exactly one remains. A supplied middle name that conflicts with the state's record also prevents recovery.
+- If there is no match, several matches, or only a license of the wrong type, the record stays or becomes an exception, is not submitted, and Daniel gets the existing FAILED notice.
+- If the public file cannot be read or contains no readable licenses, nothing is recovered by this step. Existing exceptions remain exceptions, and well-formed licenses follow the previous reporting path.
+- Already processed records and records reconciled as manual submissions are skipped. Manual submissions are reconciled again after recovery. Records still pass through the same completion ledger and duplicate checks.
+
+This step adds no service, secret or cost. The run log adds `licenseNameLookup` counts only, never student data. Tests run with `npm test`, and DBPR reporting remains a dry run unless `REPORTING_ENABLED` is set.
+
+All recovery steps in one run share a single in-memory download of the public license file.

@@ -2,8 +2,10 @@ import path from "node:path";
 import { COURSE_MAP, reportingMode } from "./config.js";
 import { fetchThinkificData } from "./thinkific.js";
 import { candidateKey, matchCandidates } from "./records.js";
-import { recoverLicenseExceptions } from "./license-recovery.js";
+import { loadDbprLicenses, recoverLicenseExceptions } from "./license-recovery.js";
+import { createSharedLicenseFileFetch } from "./license-file-cache.js";
 import { recoverNameExceptions } from "./name-recovery.js";
+import { recoverLicensesByName } from "./license-name-lookup.js";
 import { loadLedger, markProcessed, pruneLedger, saveLedger, unnotifiedExceptions, markExceptionsNotified } from "./ledger.js";
 import { reportToDbpr } from "./dbpr.js";
 import { sendAdminNotice, sendStudentConfirmation } from "./email.js";
@@ -30,16 +32,47 @@ async function main() {
   const matched = matchCandidates(quizzes, data.surveys);
   // Rescue license answers that only lack the SL/BK/BL prefix, and only when
   // DBPR's public license file confirms the digits belong to the named student.
-  const licenseResult = await recoverLicenseExceptions(matched, quizzes, data.surveys);
+  const sharedLicenseFetch = createSharedLicenseFileFetch();
+  const loadLicenses = (wanted) => loadDbprLicenses(wanted, { fetchImpl: sharedLicenseFetch });
+  const licenseResult = await recoverLicenseExceptions(matched, quizzes, data.surveys, { loadLicenses });
   const licenseRecovery = licenseResult.stats;
   // Rescue records whose supplied NAME is invalid, and only then: use the
   // Thinkific account name, and only when DBPR's public license file confirms
   // the supplied license belongs to that account name.
-  const { matches, exceptions, stats: nameRecovery } = await recoverNameExceptions(licenseResult, quizzes, data.surveys);
+  const nameResult = await recoverNameExceptions(licenseResult, quizzes, data.surveys, { loadLicenses });
+  const { stats: nameRecovery } = nameResult;
+  let { matches, exceptions } = nameResult;
   // Persist verified manual submissions before constructing the reporting queue.
   // These candidates must not trigger another DBPR filing or student email.
-  const manuallyReconciled = reconcileManualSubmissions(ledger, matches, process.env.LEDGER_HMAC_KEY);
+  let manuallyReconciled = reconcileManualSubmissions(ledger, matches, process.env.LEDGER_HMAC_KEY);
   if (manuallyReconciled) await saveLedger(ledgerPath, ledger);
+  // Final fallback: search the same public DBPR file by the student's name.
+  // Already reported and manually reconciled records are skipped.
+  const licenseNameLookupResult = await recoverLicensesByName(
+    { matches, exceptions }, quizzes, data.surveys,
+    {
+      fetchImpl: sharedLicenseFetch,
+      isProcessed: (quiz, survey) => {
+        if (!process.env.LEDGER_HMAC_KEY) return false;
+        const key = candidateKey({
+          thinkificCourseId: String(survey.course?.id ?? ""),
+          quizSubmissionId: String(quiz.id),
+          userId: String(quiz.user?.gid ?? survey.user?.gid ?? "")
+        }, process.env.LEDGER_HMAC_KEY);
+        return Boolean(ledger.processed[key]);
+      }
+    }
+  );
+  matches = licenseNameLookupResult.matches;
+  exceptions = licenseNameLookupResult.exceptions;
+  const licenseNameLookup = licenseNameLookupResult.stats;
+  if (licenseNameLookup.recovered) {
+    const recoveredManual = reconcileManualSubmissions(ledger, matches, process.env.LEDGER_HMAC_KEY);
+    if (recoveredManual) {
+      manuallyReconciled += recoveredManual;
+      await saveLedger(ledgerPath, ledger);
+    }
+  }
   const pending = matches.filter((candidate) => !ledger.processed[candidateKey(candidate, process.env.LEDGER_HMAC_KEY)]);
   const exceptionReasons = exceptions.reduce((counts, item) => {
     counts[item.reason] = (counts[item.reason] ?? 0) + 1;
@@ -56,6 +89,7 @@ async function main() {
     exceptionReasons,
     licenseRecovery,
     nameRecovery,
+    licenseNameLookup,
     exceptionDiagnostics: exceptions
       .filter((item) => item.diagnostics)
       .map((item) => item.diagnostics)
