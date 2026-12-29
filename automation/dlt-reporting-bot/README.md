@@ -61,3 +61,14 @@ Some students type only the digits of their license in the license-information s
 - Prefix-only answers ("SL", "BK") and answers with extra text cannot be recovered and stay exceptions.
 
 The run log adds `licenseRecovery` counts only, never student data. No email is sent to students about a bad license entry.
+
+## Bad name recovery (proposed, not live)
+
+Some students type their name wrong in the license-information survey, for example their full name "LAST, FIRST M" in both name fields. When a passing exam fails only because the supplied first or last name is invalid (unsupported characters, missing, or too long), the bot now tries to recover it:
+
+- It reads the first and last name on the student's Thinkific account by student email, using the existing Thinkific token and a read-only lookup. No new service or secret is needed.
+- Those account names are used only when DBPR's public real-estate license file shows exactly one license for the license number the student supplied, that license's last name and first given name match the Thinkific account name, and the license type fits the course.
+- If the account cannot be read, the license is not found or ambiguous, the name differs, or the type does not fit, the record stays an exception and Daniel still gets the existing FAILED notice.
+- Correctly entered names never trigger this step, so they cause no new lookups.
+
+Recovered records join the normal queue, so the completion ledger, manual-submission reconciliation and duplicate checks apply unchanged. The run log adds `nameRecovery` counts only, never student data.
