@@ -8,11 +8,12 @@ const isActive = (href: string) =>
 
 <header class="site-header">
   <div class="header-brand-row shell">
-    <a class="brand-lockup" href="/" aria-label={`${site.name} home`}>
-      <img class="brand-logo" src="/fastpass-icon-192.png" alt="Florida FastPass logo" width="192" height="192" />
+    <a class="brand-lockup" href="/" aria-label={`${site.name}, a ${site.schoolName} school`}>
+      <img class="brand-logo" src="/fastpass-icon-192.png" alt="Real Estate FastPass logo" width="192" height="192" />
       <span class="brand-copy">
         <span class="brand-name">{site.name}</span>
-        <span class="brand-sub">{site.tagline}</span>
+        <span class="brand-sub">A {site.schoolName} school</span>
+        <span class="brand-lic">Florida-licensed school #{site.schoolLicense}</span>
       </span>
     </a>
 
@@ -56,3 +57,35 @@ const isActive = (href: string) =>
     </div>
   </div>
 </header>
+
+<script is:inline>
+  /* Header: square the right edge of the three brand lines (preview, Dec 16, 2026) */
+  (function () {
+    function squareHeaderLines() {
+      var copy = document.querySelector('.brand-copy');
+      if (!copy) return;
+      var lines = Array.prototype.slice.call(copy.children, 0, 2); /* only the brand and school lines */
+      lines.forEach(function (el) { el.style.letterSpacing = ''; });
+      var m = lines.map(function (el) {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        return {
+          el: el,
+          w: range.getBoundingClientRect().width,
+          n: el.textContent.trim().length,
+          ls: parseFloat(getComputedStyle(el).letterSpacing) || 0
+        };
+      });
+      var target = Math.max.apply(null, m.map(function (x) { return x.w; }));
+      m.forEach(function (x) {
+        if (target - x.w > 0.3 && x.n > 1) {
+          x.el.style.letterSpacing = (x.ls + (target - x.w) / (x.n - 1)).toFixed(3) + 'px';
+        }
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', squareHeaderLines);
+    else squareHeaderLines();
+    window.addEventListener('resize', squareHeaderLines);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(squareHeaderLines);
+  })();
+</script>

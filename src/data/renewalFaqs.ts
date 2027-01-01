@@ -56,15 +56,11 @@ export const postFaqs: RenewalFaq[] = [
   },
   {
     q: "How is completion reported to DBPR?",
-    a: "Your licensed name and license number are collected before the final exam. After you pass, completion reporting to DBPR is automated and handled within 1 business day, guaranteed. You complete and pay for your separate license renewal through MyFloridaLicense.com.",
+    a: "Your licensed name and license number are collected before the final exam. After you pass, your completion goes to DBPR automatically within minutes, nights and weekends included. DBPR can take up to 48 hours to post it. You complete and pay for your separate license renewal through MyFloridaLicense.com.",
   },
 ];
 
 export const ceFaqs: RenewalFaq[] = [
-  {
-    q: "What is the DBPR course number for Real Estate FastPass 14-hour CE?",
-    a: "The Florida course number is 0028050. In DBPR’s course search, select Real Estate and LAW – Core Law, then enter Daniel Larson Training as the provider. The record shows 3 Core Law hours and 14 total hours. The education provider number is 0008759 and the school license is ZH1002860.",
-  },
   {
     q: "What’s the fastest way to finish Florida 14-hour CE?",
     a: `Take it online with FastPass. It’s self-paced with no page timers, so if you already know the material you can move fast, then take the final exam when you’re ready. The course covers all 14 hours Florida requires (3 hours Core Law, 3 hours Ethics and Business Practices, and 8 hours specialty education) for $${ce}, and after you pass, we report your completion to DBPR within 1 business day.`,
@@ -103,6 +99,10 @@ export const ceFaqs: RenewalFaq[] = [
   },
   {
     q: "How is completion reported to DBPR?",
-    a: "Your licensed name and license number are collected before the final exam. After you pass, Real Estate FastPass reports your completion to DBPR automatically within 1 business day, guaranteed. You still complete your separate license renewal and pay the state renewal fee through MyFloridaLicense.com.",
+    a: "Your licensed name and license number are collected before the final exam. After you pass, Real Estate FastPass reports your completion to DBPR automatically within minutes, nights and weekends included. DBPR can take up to 48 hours to post it. You still complete your separate license renewal and pay the state renewal fee through MyFloridaLicense.com.",
+  },
+  {
+    q: "What is the DBPR course number for FastPass 14-Hour CE?",
+    a: "The Florida DBPR course number is 0028050, listed under Daniel Larson Training as \"(CORRESPONDENCE) CONTINUING EDUCATION\" with 14 course hours. Our education provider number is 0008759 and our school license is ZH1002860.",
   },
 ];

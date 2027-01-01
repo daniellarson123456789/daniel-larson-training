@@ -1,6 +1,4 @@
 ---
-import CeVerification from "../components/CeVerification.astro";
-import { ceRecord, ceIdentification, providerId } from "../data/ceRecord";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import TrustpilotReviews from "../components/TrustpilotReviews.astro";
 import CheckoutNote from "../components/CheckoutNote.astro";
@@ -9,12 +7,16 @@ import { products, salePrice } from "../data/products";
 import { courseOffer } from "../lib/courseOffer";
 import { faqPage } from "../lib/seo";
 import { ceFaqs } from "../data/renewalFaqs";
+import { ceRecord, ceIdentification, dbprLine, dbprTitle } from "../data/ceRecord";
 import "../styles/draft-sales.css";
+import "../styles/home-compact.css";
+import "../styles/wide-packages.css";
+import "../styles/course-pages-compact.css";
 
 const ce = products.ce14;
 const offerPrice = salePrice(ce);
-const pageTitle = "Florida 14-Hour Real Estate Continuing Education | Real Estate FastPass";
-const pageDescription = `Self-paced Florida real estate CE for $${offerPrice}. Course #${ceRecord.course} includes PDFs and audio with no page timers. We report to DBPR within one business day of passing.`;
+const pageTitle = "Fastest Florida 14-Hour CE Online: Final Exam When Ready | Real Estate FastPass";
+const pageDescription = `Florida 14-hour real estate CE online for $${offerPrice}: a self-paced correspondence course (DBPR course #0028050) with section PDFs, audio lessons and no page timers. Take the FastPass final exam when you’re ready, and your completion goes to DBPR automatically within minutes, nights and weekends included.`;
 
 const schema = [
   {
@@ -23,9 +25,12 @@ const schema = [
     url: `${site.url}/14ce/`,
     name: "Florida 14-Hour Real Estate Continuing Education with FastPass final exam",
     description: `${pageDescription} Covers 3 hours Core Law, 3 hours Ethics and Business Practices, and 8 hours specialty education.`,
-    ...ceIdentification,
-    provider: { "@id": `${site.url}/#organization`, name: site.name, legalName: ceRecord.providerName, identifier: providerId },
+    provider: { "@id": `${site.url}/#organization` },
     inLanguage: "en-US",
+    educationalLevel: "Florida real estate continuing education (renewals after the first)",
+    ...ceIdentification,
+    alternateName: dbprTitle("0028050"),
+    hasCourseInstance: { "@type": "CourseInstance", courseMode: "Correspondence", offers: courseOffer(ce) },
     offers: courseOffer(ce),
   },
   {
@@ -34,7 +39,7 @@ const schema = [
     url: `${site.url}/14ce/`,
     name: pageTitle,
     description: pageDescription,
-    dateModified: ceRecord.revised,
+    dateModified: "2026-12-14",
     isPartOf: { "@id": `${site.url}/#website` },
     about: { "@id": `${site.url}/14ce/#course` },
     mainEntity: { "@id": `${site.url}/14ce/#course` },
@@ -51,35 +56,35 @@ const schema = [
   canonicalPath="/14ce/"
   schema={schema}
 >
-  <div class="draft-sales lic-style">
+  <div class="draft-sales lic-style home-compact course-pages-compact">
     <section class="draft-hero">
-      <div class="wrap draft-hero-grid">
+      <div class="wrap draft-hero-grid ce-hero-grid">
         <div class="draft-hero-intro">
-          <h1>Florida real estate <em class="fast">14‑hour CE</em> online</h1>
-          <p class="lic-q">Renewing after your first license renewal?</p>
-          <p class="lead">Real Estate FastPass by Daniel Larson Training offers one self-paced correspondence course online. Read the section PDFs or listen to the audio with no page timers. Take the final exam when you’re ready. We report your completion to DBPR within one business day of passing.</p>
+          <h1>The fastest way to finish Florida <em class="fast">14‑hour CE</em> online.</h1>
+          <p class="lic-q">What’s the fastest way to finish Florida <em class="lic-em">14‑hour CE?</em></p>
+          <p class="lead">Take it online with <em class="lic-em">FastPass</em>, a self-paced correspondence course (DBPR course #{ceRecord.course}) with section PDFs, audio lessons, no page timers and 1 year of access, for ${offerPrice}. If you already know the material you can move fast, take the final exam when you’re ready, and your completion goes to DBPR automatically within minutes, nights and weekends included.</p>
           <a class="draft-link-more" href="#ce-deadline">Find my renewal date <span aria-hidden="true">→</span></a>
         </div>
-        <aside class="draft-hero-panel">
-          <div class="draft-hero-price">${offerPrice}<span>One-time enrollment · Sales and Brokers after Post-Licensing</span></div>
-          <h2>All 14 hours in one course.</h2>
-          <div class="draft-hero-includes">
-            <p class="draft-hero-includes-label">Includes</p>
-            <ul>
-              <li>3 hours Core Law</li>
-              <li>3 hours Ethics and Business Practices</li>
-              <li>8 hours specialty education</li>
-            </ul>
-            <p class="draft-hero-includes-extra">Online and self-paced, with the FastPass final exam</p>
-          </div>
-          <a class="draft-btn primary" data-plan={ce.id} data-placement="hero_panel" href={ce.checkoutUrl} target="_top">Start 14-Hour CE — ${offerPrice}</a>
-          <CheckoutNote />
-          <p class="ce-evidence">DBPR course <strong>#{ceRecord.course}</strong> · Daniel Larson Training<br /><a href={ceRecord.lookup} target="_blank" rel="noopener">Verify with Florida DBPR ↗</a> · <a href="#verify-course">Search steps</a></p>
-        </aside>
+        <div class="price-grid broker-rows ce-hero-card">
+<article class="price-card sx-card bk-row">
+<div class="bk-buy">
+<div class="bk-head"><h2 class="ce-card-title">All 14 hours in one course.</h2></div>
+<div class="bk-price-row"><div class="price">${offerPrice}</div></div>
+<div class="bk-cta-row"><a class="draft-btn sx-btn primary" data-plan={ce.id} data-placement="hero_panel" href={ce.checkoutUrl} target="_top">Start 14-Hour CE — ${offerPrice}</a></div>
+<CheckoutNote />
+<p class="ce-evidence"><Fragment set:html={dbprLine(["0028050"])} /></p>
+</div>
+<ul class="sx-list bk-list" aria-label="Includes">
+<li>3 hours Core Law</li>
+<li>3 hours Ethics and Business Practices</li>
+<li>8 hours specialty education</li>
+<li>Online and self-paced, with the FastPass final exam</li>
+<li>One-time enrollment · Sales and Brokers after Post-Licensing</li>
+<li>1 year of access</li>
+</ul></article></div>
       </div>
     </section>
 
-    <CeVerification />
     <section class="draft-section soft" id="ce-deadline">
       <div class="wrap">
         <p class="draft-eyebrow">Renewal deadline</p>
@@ -113,11 +118,12 @@ const schema = [
       </div>
     </section>
 
+
     <section class="draft-section soft" id="faq">
       <div class="wrap">
         <p class="draft-eyebrow">Questions</p>
         <h2>Your 14‑hour CE and renewal questions, answered</h2>
-        <div class="faq-list">
+        <div class="faq-list faq-two">
           {ceFaqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
         </div>
       </div>
@@ -129,15 +135,8 @@ const schema = [
         <span class="checkout-cta">
           <a class="draft-btn primary" data-plan={ce.id} data-placement="final_cta" href={ce.checkoutUrl} target="_top">Start 14-Hour CE — ${offerPrice}</a>
           <CheckoutNote />
-          <a class="ce-bottom-link" href="#verify-course">Verify DBPR course #{ceRecord.course}</a>
         </span>
       </div>
     </section>
   </div>
 </SiteLayout>
-
-<style>
-  .draft-hero-panel .ce-evidence { margin: .8rem 0 0; font-size: .89rem; line-height: 1.55; color: inherit; text-align: center; }
-  .ce-evidence a, .ce-bottom-link { color: inherit; text-decoration: underline; text-underline-offset: .16em; font-weight: 700; }
-  .ce-bottom-link { display: block; margin-top: .55rem; font-size: .92rem; color: white; }
-</style>

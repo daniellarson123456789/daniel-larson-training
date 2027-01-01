@@ -1,88 +1,61 @@
 // Selected, verbatim excerpts from individual Trustpilot reviews.
-// Dates are publication dates. Topic labels describe only what the reviewer confirms.
-// Maintain this list manually; it is not a live TrustScore or review-count feed.
+// Dates are the dates Trustpilot shows (publication date, Eastern time).
+// Refreshed automatically every Monday with the deals-site price check (price-check/refresh-reviews.mjs in the deals repo).
 export const trustpilotProfileUrl = "https://www.trustpilot.com/review/daniellarsontraining.com";
 
 export const reviews = {
-  alejandro: {
-    name: "Alejandro Hinostroza",
-    excerpt: "This was a very effective coursework that allowed me to pass the Florida State Exam.",
-    topic: "Florida state-exam preparation",
-    url: "https://www.trustpilot.com/reviews/6ad7fd76b7e46dd0d32d3776",
-    date: "2026-10-21",
-    dateLabel: "October 21, 2026",
+  tp6b31a97c8a944738fa3312a3: {
+    name: "Tara",
+    excerpt: "This post licensing course literally bought me back my time!! I originally signed up for a post 45 course with another company, and it was taking me so long to complete, it actually expired. I found Real Estate Fast Pass on a Google search for fastest post licensing course, and I signed up immediately. I completed the course in two days with minimal effort. It offered options to suit different learning styles and had engaging content and real-world tips for succeeding in real estate. Daniel was incredibly responsive and personable, replying to my email within minutes, even though it was after hours on a holiday week. I will definitely check it out for future CE courses, and I recommend it to anyone who wants to spend less time on CE and more time closing deals!",
+    topic: "Quick and painless post licensing",
+    url: "https://www.trustpilot.com/reviews/6b31a97c8a944738fa3312a3",
+    date: "2026-12-27",
+    dateLabel: "December 27, 2026",
     rating: 5,
   },
-  mike: {
-    name: "Mike",
-    excerpt: "He made it so easy to learn the material through the written version then the video.",
-    topic: "Written + video instruction",
-    url: "https://www.trustpilot.com/reviews/6ad7e1566804a4ff30dc43db",
-    date: "2026-10-20",
-    dateLabel: "October 20, 2026",
+  tp6b31a4d413c8d1eeb33f3898: {
+    name: "Emil Ghobrial",
+    excerpt: "I completed my 45-hour Florida post-licensing course through Daniel Larson Training's FastPass program. The course was straightforward, well organized, and let me move at my own pace without wasting time. What impressed me most was Daniel himself. He is very responsive — when I couldn't locate the final exam in the portal, I emailed him and he personally checked my account and replied quickly, even over the Christmas holiday. That kind of support makes a real difference. If you need your Florida post-licensing done efficiently with someone who actually answers when you reach out, I highly recommend Daniel Larson Training.",
+    topic: "Fast, straightforward post-licensing — and Daniel actually responds",
+    url: "https://www.trustpilot.com/reviews/6b31a4d413c8d1eeb33f3898",
+    date: "2026-12-27",
+    dateLabel: "December 27, 2026",
     rating: 5,
   },
-  catalina: {
-    name: "Catalina Grisalez",
-    excerpt: "His method of teaching, explaining, thorough examples to assist his students to understand this industry is outstanding.",
-    topic: "Broker licensing student",
-    url: "https://www.trustpilot.com/reviews/6ad7c261dd53c1f686bf0f8e",
-    date: "2026-10-20",
-    dateLabel: "October 20, 2026",
+  tp6b21a70e04bc109e3e734f2a: {
+    name: "Anne Lauer",
+    excerpt: "Loved the class structure.",
+    topic: "Loved the class structure.",
+    url: "https://www.trustpilot.com/reviews/6b21a70e04bc109e3e734f2a",
+    date: "2026-12-15",
+    dateLabel: "December 15, 2026",
     rating: 5,
   },
-  john: {
-    name: "John Colin Simoneau",
-    excerpt: "great information and quick replies.",
-    topic: "Course information + support",
-    url: "https://www.trustpilot.com/reviews/6ad7b5da844c403076fb3a7c",
-    date: "2026-10-20",
-    dateLabel: "October 20, 2026",
+  tp6b08a29ab571d8f2c42fe8fe: {
+    name: "Shlomo Albert",
+    excerpt: "LIFE CHANGING!!!!!!! HIGHLY RECOMMEND!! 40 minutes and I finished the entire Course and Test! Invaluable! Do you want to save time and studying? Use your Resources*** while you take the test, which guides you easily to complete your liscense, Maximizing your effort and time in less than an hour vs 65 hours!",
+    topic: "LIFE CHANGING!!!!!! 40 minutes and I finished The Course and Test!",
+    url: "https://www.trustpilot.com/reviews/6b08a29ab571d8f2c42fe8fe",
+    date: "2026-11-26",
+    dateLabel: "November 26, 2026",
     rating: 5,
   },
-  cheryl: {
-    name: "Cheryl V",
-    excerpt: "I could do a little bit at a time during my lunch breaks when I had time.",
-    topic: "Flexible study",
-    url: "https://www.trustpilot.com/reviews/6ad7b1ceb64b7c7d04ab8e08",
-    date: "2026-10-20",
-    dateLabel: "October 20, 2026",
+  tp6b0094df6f38a4cf4d5e005e: {
+    name: "Mike Milano",
+    excerpt: "Exceptional customer service. Plus course material that is easy to follow and understand. The final exam questions are also easy to follow and understand. Overall, I had an excellent experience and highly recommend this course to others.",
+    topic: "Exceptional customer service",
+    url: "https://www.trustpilot.com/reviews/6b0094df6f38a4cf4d5e005e",
+    date: "2026-11-20",
+    dateLabel: "November 20, 2026",
     rating: 5,
   },
-  jessica: {
-    name: "Jessica Ann Linville",
-    excerpt: "The course was so easy to navigate, follow along and quick to get to the finish line!",
-    topic: "Course navigation",
-    url: "https://www.trustpilot.com/reviews/6ad7b0511aa85a375c2daba4",
-    date: "2026-10-20",
-    dateLabel: "October 20, 2026",
-    rating: 5,
-  },
-  gabrielle: {
-    name: "Gabrielle Jene",
-    excerpt: "This real estate school has been truly amazing. I graduated in 2024 and was able to renew my license today.",
-    topic: "45-hour Sales Post-Licensing",
-    url: "https://www.trustpilot.com/reviews/6ad8227726d13ed6589c9fd0",
-    date: "2026-10-21",
-    dateLabel: "October 21, 2026",
-    rating: 5,
-  },
-  tim: {
-    name: "Tim Kennedy, PA",
-    excerpt: "Very user-friendly and I was able to accomplish my continuing education requirements efficiently and quickly.",
-    topic: "Continuing education",
-    url: "https://www.trustpilot.com/reviews/6ad8d8bf194ff1689b3b3fcc",
-    date: "2026-10-21",
-    dateLabel: "October 21, 2026",
-    rating: 5,
-  },
-  cassidy: {
-    name: "cassidyy m",
-    excerpt: "Daniel is the best and always answers if you need any help or have questions!",
-    topic: "Direct instructor support",
-    url: "https://www.trustpilot.com/reviews/6ada24c1bc8d5fac051b9dae",
-    date: "2026-10-22",
-    dateLabel: "October 22, 2026",
+  tp6af4e20899ebec396600bb78: {
+    name: "Nick Tyler",
+    excerpt: "Great Help and Awesome experience",
+    topic: "Great Help and Awesome experience",
+    url: "https://www.trustpilot.com/reviews/6af4e20899ebec396600bb78",
+    date: "2026-11-11",
+    dateLabel: "November 11, 2026",
     rating: 5,
   },
 } as const;
@@ -91,22 +64,22 @@ export const reviewSelections = {
   school: {
     title: "Student experiences on Trustpilot",
     intro: "Selected customer reviews about licensing, renewal education, and instructor support. Read the full reviews on Trustpilot.",
-    ids: ["alejandro", "mike", "cassidy", "catalina", "gabrielle", "tim"],
+    ids: ["tp6b31a97c8a944738fa3312a3","tp6b31a4d413c8d1eeb33f3898","tp6b21a70e04bc109e3e734f2a","tp6b08a29ab571d8f2c42fe8fe","tp6b0094df6f38a4cf4d5e005e","tp6af4e20899ebec396600bb78"],
   },
   broker: {
     title: "Broker licensing feedback + student experiences",
     intro: "Feedback from a current broker licensing student, plus reviews of teaching, study materials, and support across the school.",
-    ids: ["catalina", "mike", "cassidy", "cheryl", "alejandro", "john"],
+    ids: ["tp6b31a97c8a944738fa3312a3","tp6b31a4d413c8d1eeb33f3898","tp6b21a70e04bc109e3e734f2a","tp6b08a29ab571d8f2c42fe8fe","tp6b0094df6f38a4cf4d5e005e","tp6af4e20899ebec396600bb78"],
   },
   post: {
     title: "Post-Licensing feedback + student experiences",
     intro: "Feedback from a 45-hour Sales Post-Licensing student, plus reviews of flexible study, course navigation, and school support.",
-    ids: ["gabrielle", "cassidy", "cheryl", "mike", "jessica", "john"],
+    ids: ["tp6b31a97c8a944738fa3312a3","tp6b31a4d413c8d1eeb33f3898","tp6b21a70e04bc109e3e734f2a","tp6b08a29ab571d8f2c42fe8fe","tp6b0094df6f38a4cf4d5e005e","tp6af4e20899ebec396600bb78"],
   },
   ce: {
     title: "CE feedback + student experiences",
     intro: "Feedback on completing continuing education, plus reviews of flexible study, course navigation, and school support.",
-    ids: ["tim", "cassidy", "cheryl", "mike", "jessica", "john"],
+    ids: ["tp6b31a97c8a944738fa3312a3","tp6b31a4d413c8d1eeb33f3898","tp6b21a70e04bc109e3e734f2a","tp6b08a29ab571d8f2c42fe8fe","tp6b0094df6f38a4cf4d5e005e","tp6af4e20899ebec396600bb78"],
   },
 } as const;
 

@@ -53,3 +53,14 @@ npm run preview
 - `/exam-prep/`
 - `/about/`
 - `/course-portal/`
+
+## Sitemap lastmod
+
+Every build updates \`dist/sitemap.xml\` from \`sitemap-lastmod.json\` through
+\`scripts/sitemap-lastmod.mjs\`. Each page's date changes only when its rendered
+main content, title, description or included media changes. CSS-only changes
+do not change the date. Dates use America/New_York.
+
+Run \`npm run build\` locally and include the updated \`sitemap-lastmod.json\`
+when deploying, including \`middleware.js\`. Vercel's build filesystem is temporary,
+so the local manifest is the persistent record.

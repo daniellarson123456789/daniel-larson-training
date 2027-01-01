@@ -1,4 +1,5 @@
 ---
+import "../styles/compact-reviews.css";
 import { reviews, reviewSelections, trustpilotProfileUrl, type ReviewContext } from "../data/reviews";
 
 type Props = { context?: ReviewContext };
@@ -7,7 +8,7 @@ const selection = reviewSelections[context];
 const selectedReviews = selection.ids.map((id) => reviews[id]);
 ---
 
-<section class="tp-section" id="trustpilot-reviews" aria-labelledby="trustpilot-heading">
+<section class="tp-section tp-compact" id="trustpilot-reviews" aria-labelledby="trustpilot-heading">
   <div class="tp-container" id="reviews">
     <header class="tp-heading">
       <p class="tp-eyebrow">DANIEL LARSON TRAINING</p>
@@ -41,6 +42,90 @@ const selectedReviews = selection.ids.map((id) => reviews[id]);
     </div>
   </div>
 </section>
+
+
+<script is:inline data-home-review-toggle>
+      (function () {
+        var root = document.querySelector("#trustpilot-reviews");
+        if (!root) return;
+        var cards = [].slice.call(root.querySelectorAll(".tp-card"));
+        cards.forEach(function (card, index) {
+          var quote = card.querySelector("blockquote");
+          var p = quote && quote.querySelector("p");
+          if (!p) return;
+          if (!quote.id) quote.id = "home-review-quote-" + (index + 1);
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "tp-toggle";
+          button.setAttribute("aria-controls", quote.id);
+          button.hidden = true;
+          quote.insertAdjacentElement("afterend", button);
+
+          var sync = function () {
+            var expanded = card.classList.contains("tp-expanded");
+            var name = card.querySelector(".tp-attribution strong");
+            var wasCollapsed = card.classList.contains("tp-collapsible");
+            card.classList.add("tp-collapsible");
+            card.classList.remove("tp-expanded");
+            var overflow = p.scrollHeight > p.clientHeight + 1;
+            if (!overflow) card.classList.remove("tp-collapsible");
+            if (expanded && overflow) card.classList.add("tp-expanded");
+            else if (expanded && !overflow) card.classList.remove("tp-expanded");
+            expanded = card.classList.contains("tp-expanded");
+            button.hidden = !overflow;
+            button.textContent = expanded ? "Show less" : "Read more";
+            button.setAttribute("aria-expanded", expanded ? "true" : "false");
+            if (name && name.textContent) {
+              button.setAttribute("aria-label", (expanded ? "Show less of " : "Read more of ") + name.textContent + "’s review");
+            }
+          };
+          card._syncReview = sync;
+          button.addEventListener("click", function () {
+            card.classList.toggle("tp-expanded");
+            sync();
+          });
+          new MutationObserver(function () {
+            card.classList.remove("tp-expanded");
+            sync();
+          }).observe(p, { childList: true, characterData: true, subtree: true });
+          sync();
+        });
+        var resync = function () { cards.forEach(function (card) { if (card._syncReview) card._syncReview(); }); };
+        var timer;
+        window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(resync, 100); });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(resync);
+      })();
+    </script>
+
+<script is:inline data-tp-feed>
+  /* Monday Trustpilot refresh (Dec 27, 2026): realestatefastpass.com is published by hand, so the review cards
+     read the weekly feed written by the deals site's Monday price check. If the feed can't be read, the cards
+     built into the page stay exactly as they are. Review text is shown verbatim. */
+  (function () {
+    var FEED = "https://cheapestfloridarealestatecourse.com/trustpilot-reviews.json";
+    var cards = [].slice.call(document.querySelectorAll("#trustpilot-reviews .tp-card"));
+    if (!cards.length || !window.fetch) return;
+    fetch(FEED, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !Array.isArray(d.reviews)) return;
+      var good = d.reviews.filter(function (r) { return r && r.id && r.name && r.text && r.rating >= 4; });
+      if (good.length < cards.length) return;
+      var broker = /broker/i.test(location.pathname);
+      if (broker) good = good.filter(function (r) { return r.id !== "6ad7fd76b7e46dd0d32d3776"; });
+      if (good.length < cards.length) return;
+      cards.forEach(function (card, i) {
+        var r = good[i];
+        var topic = card.querySelector(".tp-topic"); if (topic && r.topic) topic.textContent = r.topic;
+        var stars = card.querySelector(".tp-stars");
+        if (stars) { stars.setAttribute("aria-label", r.rating + " out of 5 stars"); var s = stars.querySelector("span"); if (s) s.textContent = new Array(r.rating + 1).join("\u2605"); }
+        var bq = card.querySelector("blockquote"); if (bq) { bq.setAttribute("cite", r.url); var p = bq.querySelector("p"); if (p) p.textContent = "\u201c" + r.text + "\u201d"; }
+        var nm = card.querySelector(".tp-attribution strong"); if (nm) nm.textContent = r.name;
+        var tm = card.querySelector(".tp-attribution time"); if (tm) { tm.setAttribute("datetime", r.date); tm.textContent = r.dateLong; }
+        var a = card.querySelector(".tp-attribution a"); if (a) { a.setAttribute("href", r.url); a.setAttribute("aria-label", "Read " + r.name + "'s review on Trustpilot"); }
+        card.setAttribute("data-review-id", r.id);
+      });
+    }).catch(function () {});
+  })();
+</script>
 
 <style>
   .tp-section {

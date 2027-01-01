@@ -1,0 +1,662 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import CheckoutNote from "../components/CheckoutNote.astro";
+import { dbprLine } from "../data/ceRecord";
+import TrustpilotReviews from "../components/TrustpilotReviews.astro";
+import { products, salePrice } from "../data/products";
+import { site } from "../data/site";
+import { salesBuyerFaqs, brokerBuyerFaqs } from "../data/buyerFaqs";
+import { postFaqs, ceFaqs } from "../data/renewalFaqs";
+import "../styles/draft-sales.css";
+import "../styles/fastpass-v6.css";
+import "../styles/home-compact.css";
+import "../styles/wide-packages.css";
+import "../styles/course-pages-compact.css";
+
+const pageTitle = "Courses recommended by Shlomo Albert | Real Estate FastPass";
+const pageDescription =
+  "Florida real estate courses from Real Estate FastPass, recommended by Shlomo Albert. Course 1, FastPass, FastPass PLUS Post, Broker FastPass, Broker FastPass PLUS Post, 14-hour CE, and Post-Licensing.";
+
+const postSavings = products.brokerCareerLaunch.price - products.brokerFastPass.price;
+const withRef = (url: string) => `${url}?ref=014118`;
+const enroll = {
+  salesCourse1: withRef(products.salesCourse1.checkoutUrl),
+  salesFastPass: withRef(products.salesFastPass.checkoutUrl),
+  salesFastPassPost: withRef(products.salesFastPassPost.checkoutUrl),
+  brokerFastPass: withRef(products.brokerFastPass.checkoutUrl),
+  brokerFastPassPost: withRef(products.brokerCareerLaunch.checkoutUrl),
+  ce14: withRef(products.ce14.checkoutUrl),
+  salesPost: withRef(products.salesPost.checkoutUrl),
+  brokerPost: withRef(products.brokerPost.checkoutUrl),
+};
+
+const booksAnswer = "You don't need one. All course content is included online, and FastPass and FastPass PLUS Post include the FastPass Workbook as a PDF. Want printed copies? Just ask and we'll send them free through Amazon.";
+
+const salesExtraFaqs = [
+  { q: "What is included in the FastPass package?", a: `FastPass is $${salePrice(products.salesFastPass)}. The package includes the DBPR-approved 63-hour Course 1, three FastPass certification exams, Exam Math Basics, sample questions and answers with explanations, audio ebook review, the FastPass Workbook online and as a PDF, one year of access, and direct support.` },
+  { q: "How is FastPass different?", a: "FastPass for the Florida Sales Associate license is three certification exams built to closely match the content on the Pearson state exam, used in place of the traditional Course 1 final. Pass all three and you’re certified to take the Florida state exam, so course certification and state-exam prep happen at the same time. Course 1 with the traditional final uses a standard course final instead. FastPass is self-paced, so you take the exams when you’re ready, and you still take the Florida state licensing exam separately." },
+  { q: "What is the 63-hour pre-license course?", a: "It’s Course 1, the Florida Sales Associate pre-license course approved by DBPR. Earning your Course 1 certificate is what qualifies you to take the Florida state exam. FastPass is the complete path most students choose: Course 1 with exam prep and three FastPass certification exams built in. Course 1 is also offered with the traditional final, or as FastPass + Post." },
+  { q: "What’s the fastest way to get my Florida real estate license?", a: "The fastest way to get your Florida real estate license with Real Estate FastPass is to work through FastPass at your own pace instead of on a lesson clock. FastPass pairs the self-paced 63-hour Course 1 with three certification exams built to closely match the content on the Pearson state exam, and once you pass all three, you’re certified to take the Florida state exam. There are no page timers or forced lesson stops, so students who already know the material can go straight to the FastPass exams, and the course, workbook, and audio review are there for anything they want to brush up on." },
+  { q: "Do I have to sit through 63 hours of timed videos?", a: "No. FastPass for the Florida Sales Associate license is self-paced, with no timed videos, lesson clock, or page timers. Take the three FastPass exams, built to closely match the content on the Pearson state exam, when you’re ready, and once you pass all three, you’re certified to take the Florida state exam. Course 1, the audio review, and the workbook are there for anything you want to review." },
+  { q: "Can I just take the FastPass exams when I’m ready?", a: "Yes. FastPass for the Florida Sales Associate license is self-paced, with no lesson clock or page timers, so you can take the three FastPass exams whenever you’re ready. Many students go straight into the exams and use Course 1, the workbook, and the audio review to fill in whatever they still need. Passing all three certifies you to take the Florida state exam, which you still take separately." },
+  { q: "How long do I have access?", a: "Course bundles include one year of online access." },
+  { q: "Can I contact the school directly?", a: "Yes. Text or email us at 239.471.8500 or daniel@daniellarsontraining.com about the course, exam preparation, or your licensing steps." },
+  { q: "Can I get a printed workbook?", a: booksAnswer },
+];
+
+const brokerExtraFaqs = [
+  { q: "What is included in the Broker FastPass package?", a: `Broker FastPass is $${salePrice(products.brokerFastPass)} and comes in four parts, in order. Start Here gets you set up with the book—the PDF right away, the printed FastPass Workbook shipped free. Broker Exam Prep is your main study tool. Three FastPass certification exams get you certified to take the state exam. Bonus extras—the complete 72-hour Course 2 lessons, Audio Ebook Review, 500 sample questions with answers and Exam Math Basics—support FastPass. One year of access and direct support are included.` },
+  { q: "How is Broker FastPass different?", a: "Broker FastPass for the Florida broker license is three certification exams built to closely match the content on the Pearson broker exam, used in place of the traditional Course 2 final. Pass all three and you’re certified to take the Florida broker exam, so course certification and state-exam prep happen at the same time. Broker FastPass is self-paced, so you take the exams when you’re ready, and you still take the Florida broker licensing exam separately." },
+  { q: "What is the 72-hour broker pre-license course?", a: "It’s Course 2, the Florida Broker pre-license course approved by DBPR. Earning your Course 2 certificate is what qualifies you to take the Florida broker exam. Broker FastPass is how we offer it: Course 2 with Broker Exam Prep and three Broker FastPass certification exams built in. Broker FastPass PLUS Post adds the required 60-hour Broker Post-Licensing course." },
+  { q: "What’s the fastest way to get my Florida broker license?", a: "The fastest way to get your Florida broker license with Real Estate FastPass is to work through Broker FastPass at your own pace instead of on a lesson clock. Broker FastPass pairs the self-paced 72-hour Course 2 with three certification exams built to closely match the content on the Pearson broker exam, and once you pass all three, you’re certified to take the Florida broker exam. There are no page timers or forced lesson stops, so students who already know the material can go straight to Broker Exam Prep and the Broker FastPass exams, and the Course 2 lessons and the workbook are there for anything they want to brush up on." },
+  { q: "Do I have to sit through 72 hours of timed videos?", a: "No. Broker FastPass for the Florida broker license is self-paced, with no timed videos, lesson clock, or page timers. Take the three Broker FastPass exams, built to closely match the content on the Pearson broker exam, when you’re ready, and once you pass all three, you’re certified to take the Florida broker exam. The Course 2 lessons, the audio review and the workbook are there for anything you want to review." },
+  { q: "Can I go straight to the Broker FastPass exams?", a: "Yes. Broker FastPass for the Florida broker license is self-paced, with no lesson clock or page timers, so you can take the three Broker FastPass exams whenever you’re ready. Broker Exam Prep, the Course 2 lessons and the workbook are there for whatever you want to review. Passing all three certifies you to take the Florida broker exam, which you still take separately." },
+  { q: "Do broker students get the books?", a: "Yes. You get the book as a PDF right away. After you enroll, send us your name, course and mailing address—the course walks you through it—and we ship your printed books free." },
+  { q: "What is Broker FastPass PLUS Post?", a: `Broker FastPass PLUS Post is $${salePrice(products.brokerCareerLaunch)}. It includes everything in Broker FastPass, bonus included, plus the 60-hour Broker Post-Licensing course required before your first renewal—enrolled at the same checkout. Post is $${postSavings} here and $${salePrice(products.brokerPost)} on its own. Printed books ship free.` },
+];
+---
+
+<SiteLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/shlomo/"
+  robots="noindex,nofollow"
+>
+  <div class="draft-sales lic-style shlomo-page home-compact course-pages-compact">
+    <section class="draft-hero">
+      <div class="wrap draft-hero-grid hero-dual">
+        <div class="draft-hero-intro">
+          <p class="shlomo-rec">Recommended by Shlomo Albert</p>
+          <h1>Get your Florida real estate license <em class="fast">Fast</em> with FastPass.</h1>
+          <p class="lic-q">What’s the best way to get a Florida real estate license?</p>
+          <p class="lead">Take the state-required <em class="lic-em">63-hour pre-license course</em> with exam prep built in. That’s FastPass: pass <em class="lic-em">three FastPass exams</em> and you’re <em class="lic-em">certified to take the state exam.</em></p>
+          <a class="draft-link-more" href="#sales">See how it works <span aria-hidden="true">→</span></a>
+        </div>
+        <aside class="draft-hero-panel">
+          <h2>The complete <em>licensing path.</em></h2>
+          <p>The workbook, <em>FastPass Start</em>, and three <em>FastPass</em> exams that certify you to take the state exam. Add <em>PLUS Post</em> to include your 45-hour Sales Post-Licensing.</p>
+          <div class="hero-panel-actions">
+            <a class="draft-btn outline" data-plan={products.salesFastPass.id} data-placement="shlomo_hero" href={enroll.salesFastPass} target="_top">FastPass — ${salePrice(products.salesFastPass)}</a>
+            <a class="draft-btn primary" data-plan={products.salesFastPassPost.id} data-placement="shlomo_hero" href={enroll.salesFastPassPost} target="_top">FastPass PLUS Post — ${salePrice(products.salesFastPassPost)}</a>
+          </div>
+          <CheckoutNote />
+          <p class="ce-evidence"><Fragment set:html={dbprLine(["0025287", "0025288"])} /></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="draft-section soft shlomo-quick-enroll" id="enroll">
+      <div class="wrap">
+        <p class="draft-eyebrow">Enroll</p>
+        <h2>Choose the course that matches where you are</h2>
+        <p class="intro">If you already know which course you need, enroll here. More detail for each career step is below.</p>
+        <div class="shlomo-enroll-groups">
+          <div class="shlomo-enroll-group">
+            <h3>Get your license</h3>
+            <a class="draft-btn navy" data-plan={products.salesCourse1.id} data-placement="shlomo_top" href={enroll.salesCourse1} target="_top">Course 1 + Traditional Final — ${salePrice(products.salesCourse1)}</a>
+            <a class="draft-btn primary" data-plan={products.salesFastPass.id} data-placement="shlomo_top" href={enroll.salesFastPass} target="_top">FastPass — ${salePrice(products.salesFastPass)}</a>
+            <a class="draft-btn navy" data-plan={products.salesFastPassPost.id} data-placement="shlomo_top" href={enroll.salesFastPassPost} target="_top">FastPass PLUS Post — ${salePrice(products.salesFastPassPost)}</a>
+            <a class="shlomo-enroll-more" href="#sales">More about Sales licensing <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="shlomo-enroll-group">
+            <h3>After you’re licensed</h3>
+            <a class="draft-btn primary" data-plan={products.salesPost.id} data-placement="shlomo_top" href={enroll.salesPost} target="_top">Sales Post — ${salePrice(products.salesPost)}</a>
+            <a class="draft-btn navy" data-plan={products.brokerPost.id} data-placement="shlomo_top" href={enroll.brokerPost} target="_top">Broker Post — ${salePrice(products.brokerPost)}</a>
+            <a class="draft-btn navy" data-plan={products.ce14.id} data-placement="shlomo_top" href={enroll.ce14} target="_top">14-Hour CE — ${salePrice(products.ce14)}</a>
+            <a class="shlomo-enroll-more" href="#after-licensed">More about Post-Licensing and CE <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="shlomo-enroll-group">
+            <h3>Get your broker license</h3>
+            <a class="draft-btn navy" data-plan={products.brokerFastPass.id} data-placement="shlomo_top" href={enroll.brokerFastPass} target="_top">Broker FastPass — ${salePrice(products.brokerFastPass)}</a>
+            <a class="draft-btn primary" data-plan={products.brokerCareerLaunch.id} data-placement="shlomo_top" href={enroll.brokerFastPassPost} target="_top">Broker FastPass PLUS Post — ${salePrice(products.brokerCareerLaunch)}</a>
+            <a class="shlomo-enroll-more" href="#broker">More about broker licensing <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="draft-section" id="sales">
+      <div class="wrap">
+        <p class="draft-eyebrow">Sales Associate</p>
+        <h2>Choose your <em>Sales licensing</em> package</h2>
+        <p class="intro"><em class="lic-em">FastPass</em> is the complete path most students choose.</p>
+        <div class="price-grid broker-rows">
+          <article class="price-card sx-card bk-row">
+          <div class="bk-buy">
+          <div class="bk-head">
+          <h3>Course 1 + Traditional Final</h3>
+          </div>
+          <div class="bk-price-row"><div class="price">${salePrice(products.salesCourse1)}</div></div>
+          <div class="bk-cta-row"><a class="draft-btn sx-btn navy" data-plan={products.salesCourse1.id} data-placement="shlomo" href={enroll.salesCourse1} target="_top">Enroll — ${salePrice(products.salesCourse1)}</a></div>
+          <CheckoutNote />
+          <p class="ce-evidence"><Fragment set:html={dbprLine(["0025287"])} /></p>
+          </div>
+          <ul class="sx-list bk-list">
+          <li>The state-required 63-hour <em class="lic-em">Course 1</em></li>
+          <li>Self-paced online</li>
+          <li>Finished with the traditional course final exam</li>
+          <li>1 year of access</li>
+          </ul>
+          </article>
+          <article class="price-card popular sx-card bk-row best">
+          <span class="price-badge sx-flag bk-flag">MOST POPULAR</span>
+          <div class="bk-buy">
+          <div class="bk-head">
+          <h3><em class="lic-em">FastPass</em></h3>
+          <p class="v6-lead bk-name">Get certified and ready for the state exam.</p>
+          </div>
+          <div class="bk-price-row"><div class="price">${salePrice(products.salesFastPass)}</div><p class="v6-one">One-time · one year of access</p></div>
+          <div class="bk-cta-row"><a class="draft-btn sx-btn primary" data-plan={products.salesFastPass.id} data-placement="shlomo" href={enroll.salesFastPass} target="_top">Start FastPass — ${salePrice(products.salesFastPass)}</a></div>
+          <CheckoutNote />
+          <p class="ce-evidence"><Fragment set:html={dbprLine(["0025287"])} /></p>
+          </div>
+          <ul class="sx-list bk-list">
+          <li><em class="lic-em">FastPass Workbook</em>—online and PDF, printed free on request</li>
+          <li><em class="lic-em">FastPass Start</em>—your starting point</li>
+          <li><em class="lic-em">FastPass</em>—three certification exams</li>
+          <li>Bonus extras and 1,350+ practice questions</li>
+          </ul>
+          </article>
+          <article class="price-card sx-card bk-row">
+          <span class="price-badge sx-flag bk-flag">BEST VALUE</span>
+          <div class="bk-buy">
+          <div class="bk-head">
+          <h3><em class="lic-em">FastPass PLUS Post</em></h3>
+          <p class="v6-lead bk-name">Everything through your first renewal.</p>
+          </div>
+          <div class="bk-price-row"><div class="price">${salePrice(products.salesFastPassPost)}</div><p class="v6-one">One-time · one checkout</p></div>
+          <div class="bk-cta-row"><a class="draft-btn sx-btn navy" data-plan={products.salesFastPassPost.id} data-placement="shlomo" href={enroll.salesFastPassPost} target="_top">Start PLUS Post — ${salePrice(products.salesFastPassPost)}</a></div>
+          <CheckoutNote />
+          <p class="ce-evidence"><Fragment set:html={dbprLine(["0025287", "0025288"])} /></p>
+          </div>
+          <ul class="sx-list bk-list">
+          <li>Everything in <em class="lic-em">FastPass</em>, bonus included</li>
+          <li>45-hour <em class="lic-em">Sales Post-Licensing</em>—required before your first renewal</li>
+          <li>Enrolled at the same checkout—Post is ${products.salesFastPassPost.price - products.salesFastPass.price} here, ${salePrice(products.salesPost)} on its own</li>
+          </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="draft-section soft" id="whats-included">
+      <div class="wrap">
+        <p class="draft-eyebrow">How FastPass works</p>
+        <h2>What’s in your <em>Sales</em> bundle</h2>
+        <p class="intro">These are the same tiles you’ll see in your student portal after you enroll in <em class="lic-em">FastPass</em> or <em class="lic-em">FastPass PLUS Post</em>. Start with 1.</p>
+        <div class="v6-tiles v6-tiles-buy">
+          <article class="v6-tile" id="include-workbook">
+            <img src="/course-tiles/sales-workbook.jpg" alt="FastPass Workbook" width="600" height="328" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>1 · Study here</h3><p>The <em class="lic-em">FastPass Workbook</em> is your book—read it online or download the PDF. Want it printed? Just ask and we’ll send one free.</p></div>
+          </article>
+          <article class="v6-tile" id="include-fastpass-start">
+            <img src="/course-tiles/sales-start.jpg" alt="Start Here — FastPass Start" width="600" height="330" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>2 · Get set up</h3><p><em class="lic-em">FastPass Start</em> walks you through it: apply for your license at MyFloridaLicense.com, book fingerprints at IdentoGO, and see how to move through the course and the certification path.</p></div>
+          </article>
+          <article class="v6-tile" id="include-certification">
+            <img src="/course-tiles/sales-fastpass.jpg" alt="FastPass Certification" width="600" height="330" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>3 · State Exam Certification</h3><p>Three <em class="lic-em">FastPass</em> exams built to closely match the content on the Pearson state exam, with explanations. Pass all three and you’re certified to take the state exam.</p></div>
+          </article>
+        </div>
+        <p class="v6-combo wide v6-combo-buy"><span><strong>The fast track: the workbook, then right to <em class="lic-em">FastPass</em>.</strong> Read the <em class="lic-em">FastPass Workbook</em>, then pass the three <em class="lic-em">FastPass</em> exams—that gets you ready and certified. Then take the state exam with Pearson (formerly Pearson VUE).</span><a class="v6-xbuy v6-tbuy" data-plan={products.salesFastPass.id} data-placement="shlomo" href={enroll.salesFastPass} target="_top">Get FastPass — ${salePrice(products.salesFastPass)} <span aria-hidden="true">→</span></a></p>
+        <div class="v6-bonus wide" id="include-bonus">
+          <strong>Bonus</strong>
+          <p>Optional courses included in every <em class="lic-em">FastPass</em> bundle—there when a question sends you back for more.</p>
+          <div class="v6-xtiles">
+            <div><img src="/course-tiles/sales-course1.jpg" alt="Course 1 Sales Licensing" width="600" height="330" loading="lazy" decoding="async" /><span><em class="lic-em">Course 1</em>—the complete 63-hour lessons</span></div>
+            <div><img src="/course-tiles/sales-audio.jpg" alt="Audio Review" width="600" height="331" loading="lazy" decoding="async" /><span><em class="lic-em">Audio Ebook Review</em></span></div>
+            <div><img src="/course-tiles/sales-math.jpg" alt="Exam Math" width="600" height="330" loading="lazy" decoding="async" /><span><em class="lic-em">Exam Math Basics</em></span></div>
+            <div><img src="/course-tiles/sales-sample.jpg" alt="500 Sample Q&amp;A" width="600" height="330" loading="lazy" decoding="async" /><span>500 Sample Q+A, with answers</span></div>
+            <div><img src="/course-tiles/sales-post.jpg" alt="Sales Post-Licensing" width="600" height="330" loading="lazy" decoding="async" /><span><em class="lic-em">Sales Post-Licensing</em> — <strong>PLUS Post only</strong></span><a class="v6-xbuy" data-plan={products.salesFastPassPost.id} data-placement="shlomo" href={enroll.salesFastPassPost} target="_top">Get PLUS Post — ${salePrice(products.salesFastPassPost)} <span aria-hidden="true">→</span></a></div>
+          </div>
+        </div>
+        <p class="v6-ship"><strong>Printed books:</strong> everything is included online. Prefer print? <a href="sms:+12394718500">Text</a> or <a href="mailto:daniel@daniellarsontraining.com">email</a> your name, shipping address and course, and we’ll send your books free.</p>
+      </div>
+    </section>
+
+    <section class="draft-section lic-answer" id="how-to-get-licensed">
+      <div class="wrap">
+        <p class="draft-eyebrow">How you get licensed</p>
+        <h2>Your steps to a <em>Florida real estate license</em></h2>
+        <p class="intro">Here’s how you get licensed, and which course in your bundle covers each step.</p>
+        <p class="scroll-hint v6-scroll-hint">Swipe to see every step <span aria-hidden="true">→</span></p>
+        <div class="compare-wrap v6-matrix-wrap" tabindex="0" role="region" aria-label="Sales licensing steps and the course that covers each, scrolls sideways on small screens">
+          <table class="compare-table v6-matrix">
+            <caption class="compare-sr">Sales licensing steps and the course that covers each</caption>
+            <thead><tr><th scope="col">Course in your bundle</th><th scope="col">Apply</th><th scope="col">Fingerprints</th><th scope="col">Study</th><th scope="col" class="best">State Exam Certification</th><th scope="col" class="renew">License Renewal<small>Post-Licensing</small></th></tr></thead>
+            <tbody>
+            <tr class="core"><th scope="row"><span class="v6-nm">1&nbsp;·&nbsp;<em class="lic-em">FastPass Workbook</em></span><span class="v6-ft">Fast Track</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="core"><th scope="row"><span class="v6-nm">2&nbsp;·&nbsp;<em class="lic-em">FastPass Start</em></span></th><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="core"><th scope="row"><span class="v6-nm">3&nbsp;·&nbsp;<em class="lic-em">FastPass</em></span><span class="v6-ft">Fast Track</span><a class="v6-rowbuy" data-plan={products.salesFastPass.id} data-placement="shlomo" href={enroll.salesFastPass} target="_top">Get FastPass — ${salePrice(products.salesFastPass)} <span aria-hidden="true">→</span></a></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="yes best"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="group"><th scope="rowgroup" colspan="6"><span>All other content is bonus</span></th></tr>
+            <tr class="bonus"><th scope="row"><em class="lic-em">Course 1</em><span class="v6-lf">Long-Form</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="bonus"><th scope="row"><em class="lic-em">Audio Review</em><span class="v6-lf">Long-Form</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="bonus"><th scope="row"><em class="lic-em">Exam Math</em><span class="v6-lf">Long-Form</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="bonus"><th scope="row">500 Sample Q&amp;A<span class="v6-lf">Long-Form</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="group post"><th scope="rowgroup" colspan="6"><span>Included with PLUS Post</span></th></tr>
+            <tr class="post"><th scope="row"><em class="lic-em">Sales Post-Licensing (45 hours)</em><span class="v6-pp">PLUS Post</span><small class="v6-pp-note">Only if you bought PLUS Post</small><a class="v6-rowbuy pp" data-plan={products.salesFastPassPost.id} data-placement="shlomo" href={enroll.salesFastPassPost} target="_top">Get PLUS Post — ${salePrice(products.salesFastPassPost)} <span aria-hidden="true">→</span></a></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered with PLUS Post</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lic-fine">DBPR’s standard requirements include being at least 18, holding a high school diploma or equivalent, and having a U.S. Social Security number.</p>
+      </div>
+    </section>
+
+
+    <section class="draft-section" id="broker">
+      <div class="wrap">
+        <p class="draft-eyebrow">Broker</p>
+        <h2>Choose your <em>broker licensing</em> package</h2>
+        <p class="intro">Both packages include the full <em class="lic-em">Broker FastPass</em> course. One adds Post-Licensing.</p>
+        <div class="price-grid three-quiet broker-rows">
+          <article class="price-card sx-card bk-row">
+          <div class="bk-buy">
+          <div class="bk-head">
+          <h3><em class="lic-em">Broker FastPass</em></h3>
+          <p class="v6-lead bk-name">Get certified and ready for the state exam.</p>
+          </div>
+          <div class="bk-price-row"><div class="price">${salePrice(products.brokerFastPass)}</div><p class="v6-one">One-time · one year of access</p></div>
+          <div class="bk-cta-row"><a class="draft-btn sx-btn navy" data-plan={products.brokerFastPass.id} data-placement="shlomo" href={enroll.brokerFastPass} target="_top">Start Broker FastPass — ${salePrice(products.brokerFastPass)}</a></div>
+          <CheckoutNote />
+          <p class="ce-evidence"><Fragment set:html={dbprLine(["0028960"])} /></p>
+          </div>
+          <ul class="sx-list bk-list">
+          <li>Start here—setup steps and the book, printed copy shipped free</li>
+          <li><em class="lic-em">Broker Exam Prep</em>—Daniel’s walk-through</li>
+          <li><em class="lic-em">FastPass</em>—three certification exams</li>
+          <li>Bonus extras and 1,350+ practice questions</li>
+          </ul>
+          </article>
+          <article class="price-card popular sx-card bk-row best">
+          <span class="price-badge sx-flag bk-flag">BEST VALUE</span>
+          <div class="bk-buy">
+          <div class="bk-head">
+          <h3><em class="lic-em">Broker FastPass PLUS Post</em></h3>
+          <p class="v6-lead bk-name">Everything through your first renewal.</p>
+          </div>
+          <div class="bk-price-row"><div class="price">${salePrice(products.brokerCareerLaunch)}</div><p class="v6-one">One-time · one checkout</p></div>
+          <div class="bk-cta-row"><a class="draft-btn sx-btn primary" data-plan={products.brokerCareerLaunch.id} data-placement="shlomo" href={enroll.brokerFastPassPost} target="_top">Start PLUS Post — ${salePrice(products.brokerCareerLaunch)}</a></div>
+          <CheckoutNote />
+          <p class="ce-evidence"><Fragment set:html={dbprLine(["0028960", "0031262"])} /></p>
+          </div>
+          <ul class="sx-list bk-list">
+          <li>Everything in <em class="lic-em">Broker FastPass</em>, bonus included</li>
+          <li>60-hour <em class="lic-em">Broker Post-Licensing</em>—required before your first renewal</li>
+          <li>Enrolled at the same checkout—Post is ${postSavings} here, ${salePrice(products.brokerPost)} on its own</li>
+          <li>Printed books, shipped free</li>
+          </ul>
+          </article>
+          <article class="price-card quiet sx-card bk-row" id="broker-requirements">
+          <div class="bk-buy">
+          <div class="bk-head">
+          <h3>Florida broker requirements</h3>
+          </div>
+          </div>
+          <ul class="sx-list bk-list">
+          <li>The usual path is an active sales associate license for at least 24 months within the preceding five years. DBPR makes the eligibility decision.</li>
+          <li>If you held a Florida sales associate license in the preceding five years, finish the applicable sales Post-Licensing before broker licensure.</li>
+          <li>Complete the state-required 72-hour broker pre-license course and the school’s course final.</li>
+          <li>Apply for your broker license at MyFloridaLicense.com and book fingerprints at IdentoGO.</li>
+          <li>After DBPR approves your application, take the broker state exam with Pearson.</li>
+          </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="draft-section soft" id="broker-included">
+      <div class="wrap">
+        <p class="draft-eyebrow">Broker FastPass</p>
+        <h2>What’s in your <em>broker</em> bundle</h2>
+        <p class="intro">These are the same tiles you’ll see in your student portal. Start with 1.</p>
+        <div class="v6-tiles v6-tiles-buy">
+          <article class="v6-tile">
+            <img src="/course-tiles/1-start.png" alt="Start Here — 1 Get set up" width="600" height="331" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>1 · Get set up</h3><p>Apply for your broker license at MyFloridaLicense.com, book fingerprints at IdentoGO, and get your book—the PDF right away, the printed <em class="lic-em">FastPass Workbook</em> shipped free.</p></div>
+          </article>
+          <article class="v6-tile">
+            <img src="/course-tiles/2-prep.png" alt="State Exam Prep — 2 Study here" width="600" height="331" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>2 · Study here</h3><p><em class="lic-em">Broker Exam Prep</em> is your main study tool—Daniel walks you through the broker exam and the <em class="lic-em">FastPass</em> exams.</p></div>
+          </article>
+          <article class="v6-tile">
+            <img src="/course-tiles/3-fastpass.png" alt="FastPass Broker Licensing — 3 State Exam Certification" width="600" height="332" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>3 · State Exam Certification</h3><p>Three <em class="lic-em">FastPass</em> exams built to match the Pearson broker exam, with explanations. Pass all three and you’re certified to take the state exam.</p></div>
+          </article>
+        </div>
+        <p class="v6-combo wide v6-combo-buy"><span><strong>The fast track:</strong> study with <em class="lic-em">Broker Exam Prep</em>, then pass <em class="lic-em">FastPass</em>—that gets you ready and certified. Then take the state exam with Pearson.</span><a class="v6-xbuy v6-tbuy" data-plan={products.brokerFastPass.id} data-placement="shlomo" href={enroll.brokerFastPass} target="_top">Get Broker FastPass — ${salePrice(products.brokerFastPass)} <span aria-hidden="true">→</span></a></p>
+        <div class="v6-bonus wide">
+          <strong>Bonus</strong>
+          <p>Optional courses included in every <em class="lic-em">FastPass</em> bundle—there when a question sends you back for more.</p>
+          <div class="v6-xtiles">
+            <div><img src="/course-tiles/x-course2.png" alt="Course 2 Broker Licensing" width="400" height="220" loading="lazy" decoding="async" /><span>The complete 72-hour lessons</span></div>
+            <div><img src="/course-tiles/x-audio.png" alt="Audio Review" width="400" height="221" loading="lazy" decoding="async" /><span><em class="lic-em">Audio Ebook Review</em></span></div>
+            <div><img src="/course-tiles/x-sample.png" alt="500 Sample Q&amp;A" width="400" height="220" loading="lazy" decoding="async" /><span>500 sample questions with answers</span></div>
+            <div><img src="/course-tiles/x-math.png" alt="Exam Math" width="400" height="220" loading="lazy" decoding="async" /><span><em class="lic-em">Exam Math Basics</em></span></div>
+            <div><img src="/course-tiles/x-post.png" alt="Broker Post-Licensing" width="400" height="220" loading="lazy" decoding="async" /><span><em class="lic-em">Broker Post-Licensing</em> — <strong>PLUS Post only</strong></span><a class="v6-xbuy" data-plan={products.brokerCareerLaunch.id} data-placement="shlomo" href={enroll.brokerFastPassPost} target="_top">Get PLUS Post — ${salePrice(products.brokerCareerLaunch)} <span aria-hidden="true">→</span></a></div>
+          </div>
+        </div>
+        <p class="v6-ship"><strong>Printed books:</strong> after you enroll, send us your name, course and mailing address—the course walks you through it—and we ship your books free.</p>
+      </div>
+    </section>
+
+    <section class="draft-section" id="after-licensed">
+      <div class="wrap">
+        <p class="draft-eyebrow">After you’re licensed</p>
+        <h2>Sales Post, Broker Post, and 14-Hour CE</h2>
+        <p class="intro">These are the courses you take after you have your license. Choose the one that matches where you are.</p>
+        <div class="price-grid broker-rows">
+          <article class="price-card sx-card bk-row" id="sales-post">
+          <div class="bk-buy">
+          <div class="bk-head">
+          <p class="quiet-eyebrow">Sales Associate · First Renewal</p>
+          <h3>45-Hour Post-Licensing</h3>
+          </div>
+          <div class="bk-price-row"><div class="price">${salePrice(products.salesPost)}</div></div>
+          <div class="bk-cta-row"><a class="draft-btn sx-btn primary" data-plan={products.salesPost.id} data-placement="shlomo" href={enroll.salesPost} target="_top">Enroll in Sales Post — ${salePrice(products.salesPost)}</a></div>
+          <CheckoutNote />
+          <p class="ce-evidence"><Fragment set:html={dbprLine(["0025288"])} /></p>
+          </div>
+          <ul class="sx-list bk-list">
+          <li>For Florida sales associates</li>
+          <li>First-renewal Post-Licensing</li>
+          <li>1 year of access</li>
+          </ul>
+          </article>
+          <article class="price-card sx-card bk-row" id="broker-post">
+          <div class="bk-buy">
+          <div class="bk-head">
+          <p class="quiet-eyebrow">Broker or Broker Associate</p>
+          <h3>60-Hour Broker Post-Licensing</h3>
+          </div>
+          <div class="bk-price-row"><div class="price">${salePrice(products.brokerPost)}</div></div>
+          <div class="bk-cta-row"><a class="draft-btn sx-btn navy" data-plan={products.brokerPost.id} data-placement="shlomo" href={enroll.brokerPost} target="_top">Enroll in Broker Post — ${salePrice(products.brokerPost)}</a></div>
+          <CheckoutNote />
+          <p class="ce-evidence"><Fragment set:html={dbprLine(["0031262"])} /></p>
+          </div>
+          <ul class="sx-list bk-list">
+          <li>For Florida brokers and broker associates</li>
+          <li>First-renewal Post-Licensing</li>
+          <li>1 year of access</li>
+          </ul>
+          </article>
+          <article class="price-card sx-card bk-row" id="ce-enroll">
+          <div class="bk-buy">
+          <div class="bk-head">
+          <p class="quiet-eyebrow">Sales and Brokers after Post-Licensing</p>
+          <h3>14-Hour CE</h3>
+          </div>
+          <div class="bk-price-row"><div class="price">${salePrice(products.ce14)}</div></div>
+          <div class="bk-cta-row"><a class="draft-btn sx-btn navy" data-plan={products.ce14.id} data-placement="shlomo" href={enroll.ce14} target="_top">Start 14-Hour CE — ${salePrice(products.ce14)}</a></div>
+          <CheckoutNote />
+          <p class="ce-evidence"><Fragment set:html={dbprLine(["0028050"])} /></p>
+          </div>
+          <ul class="sx-list bk-list">
+          <li>One-time enrollment</li>
+          <li>Sales and Brokers after Post-Licensing</li>
+          <li>1 year of access</li>
+          </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="draft-section soft" id="post">
+      <div class="wrap">
+        <p class="draft-eyebrow">Your first renewal</p>
+        <h2>Your first renewal needs <em>Post‑Licensing</em></h2>
+        <p class="intro">To renew your license the first time, you complete Post‑Licensing before your first expiration date. Florida licenses expire on March 31 or September 30, and your first one comes 18 to 24 months after you’re licensed.</p>
+        <div class="draft-feature-grid">
+          <article class="draft-feature"><h3>Find your date</h3><p>Your expiration date is in your <a href="https://www2.myfloridalicense.com/" rel="noopener" target="_blank">DBPR account at MyFloridaLicense.com</a>.</p></article>
+          <article class="draft-feature"><h3>If you miss it</h3><p>The license becomes null and void, and a later course can’t fix it.</p></article>
+          <article class="draft-feature"><h3>After your first renewal</h3><p>You switch to <a href="#ce">14-hour CE</a> every two years: Core Law, Ethics, and specialty hours.</p></article>
+          <article class="draft-feature"><h3>Not sure what you need?</h3><p><a href="sms:+12394718500">Text Daniel at {site.phoneDisplay}</a> with your question and he’ll tell you exactly what you need.</p></article>
+        </div>
+        <h2 style="margin-top:2.2rem">Read it. Listen to it. Review what matters.</h2>
+        <p class="intro">Each Post course includes clear, downloadable section PDFs, narrated lessons, and review questions. Work through the material at your own pace, go straight to a topic you want to brush up on. Take the FastPass final exam when you’re ready.</p>
+        <div class="draft-feature-grid">
+          <article class="draft-feature"><h3>Section PDFs</h3><p>Downloadable course material you can read in the course or keep for later.</p></article>
+          <article class="draft-feature"><h3>Narrated lessons</h3><p>Podcast-style audio you can listen to anywhere.</p></article>
+          <article class="draft-feature"><h3>Review questions</h3><p>Florida practice material to check what you want to reinforce.</p></article>
+          <article class="draft-feature"><h3>FastPass final exam</h3><p>Test out when you’re ready, with no lesson clock in the way.</p></article>
+        </div>
+        <div class="draft-hero-actions" style="margin-top:1.6rem;justify-content:flex-start;flex-wrap:wrap;gap:12px;">
+          <span class="checkout-cta">
+            <a class="draft-btn primary" data-plan={products.salesPost.id} data-placement="shlomo" href={enroll.salesPost} target="_top">Sales Post — ${salePrice(products.salesPost)}</a>
+            <CheckoutNote />
+          </span>
+          <span class="checkout-cta">
+            <a class="draft-btn navy" data-plan={products.brokerPost.id} data-placement="shlomo" href={enroll.brokerPost} target="_top">Broker Post — ${salePrice(products.brokerPost)}</a>
+            <CheckoutNote />
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="draft-section" id="ce">
+      <div class="wrap">
+        <p class="draft-eyebrow">After Post-Licensing</p>
+        <h2>Good material. No forced march.</h2>
+        <p class="intro">Take it online with <em class="lic-em">FastPass.</em> It’s self-paced with no page timers, so if you already know the material you can move fast, then take the final exam when you’re ready.</p>
+        <div class="draft-feature-grid">
+          <article class="draft-feature"><h3>The complete 14-hour course</h3><p>Read, listen, and review the full CE course at your own pace. No page timers or forced lesson stops.</p></article>
+          <article class="draft-feature"><h3>Downloadable section PDFs</h3><p>Clear material to read inside the course and keep for later reference.</p></article>
+          <article class="draft-feature"><h3>Audio-guided lessons</h3><p>Listen podcast-style or follow along with the section PDF.</p></article>
+          <article class="draft-feature"><h3>Section review questions</h3><p>Check the concepts you want to reinforce before FastPass.</p></article>
+          <article class="draft-feature"><h3>FastPass final exam</h3><p>Test out when you’re ready.</p></article>
+          <article class="draft-feature"><h3>DBPR reporting</h3><p>After you pass, we report your completion to DBPR.</p></article>
+        </div>
+        <div class="draft-hero-actions" style="margin-top:1.6rem;justify-content:flex-start;">
+          <span class="checkout-cta">
+            <a class="draft-btn primary" data-plan={products.ce14.id} data-placement="shlomo" href={enroll.ce14} target="_top">Start 14-Hour CE — ${salePrice(products.ce14)}</a>
+            <CheckoutNote />
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="draft-section navy" id="why-daniel">
+      <div class="wrap why-grid">
+        <img class="why-photo" src="/daniel-larson-teaching.webp" alt="Daniel Larson teaching a Florida real estate class" width="1200" height="800" loading="lazy" decoding="async" />
+        <div>
+          <p class="draft-eyebrow">Why this school</p>
+          <h2>Why Daniel Larson Training</h2>
+          <p class="intro">Text or email us when you get stuck. There is no call center and no sales staff in between.</p>
+          <ul class="why-list">
+            <li><strong>You can reach Daniel directly</strong><span>Questions? Text Daniel at 239.471.8500. No call center.</span></li>
+            <li><strong>Florida-focused, not a national brand</strong><span>Built for Florida licensing, Florida law, and the Florida state exam.</span></li>
+            <li><strong>Learn the way that works for you</strong><span>Audio, video, PDF, workbook, and review questions. Use what helps you pass.</span></li>
+          </ul>
+          <p class="intro" style="margin-top:1.2rem">Daniel Larson owns Daniel Larson Training (Est. 2020), is a licensed Florida broker, wrote the course books and holds the school license. He built the <em class="lic-em">FastPass</em> system, and students text or email him directly.</p>
+        </div>
+      </div>
+    </section>
+
+    <TrustpilotReviews context="school" />
+
+    <section class="draft-section soft" id="faq">
+      <div class="wrap">
+        <p class="draft-eyebrow">Questions</p>
+        <h2>Florida Real Estate Licensing FAQ</h2>
+        <div class="faq-list faq-two">
+          {salesBuyerFaqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+          {salesExtraFaqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+          <details>
+            <summary>Does FastPass replace the Florida state licensing exam?</summary>
+            <p>No. The Florida state licensing exam is a separate exam administered by <a href="https://www.pearsonvue.com/us/en/fl/dbpr.html" rel="noopener" target="_blank">Pearson Professional Assessments</a>. FastPass is preparation and part of the course-certification path; you still take the state exam separately.</p>
+          </details>
+          {brokerBuyerFaqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+          {brokerExtraFaqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+          <details>
+            <summary>Does FastPass replace the Florida broker licensing exam?</summary>
+            <p>No. The Florida broker licensing exam is a separate exam administered through <a href="https://www.pearsonvue.com/us/en/fl/dbpr.html" rel="noopener" target="_blank">Pearson Professional Assessments</a>. FastPass is preparation and part of the Course 2 certification path—you still take the state exam separately.</p>
+          </details>
+          {postFaqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+          {ceFaqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+        </div>
+        <p class="shlomo-refund">A full refund is available within seven calendar days of purchase, as long as no books have shipped and no final exam has been taken.</p>
+      </div>
+    </section>
+
+    <section class="draft-section navy final-cta">
+      <div class="wrap">
+        <h2>Ready to get your <em>Florida real estate license?</em></h2>
+        <div class="draft-hero-actions" style="justify-content:center;">
+          <span class="checkout-cta">
+            <a class="draft-btn primary" data-plan={products.salesFastPass.id} data-placement="shlomo_final" href={enroll.salesFastPass} target="_top">FastPass — ${salePrice(products.salesFastPass)}</a>
+            <CheckoutNote />
+          </span>
+          <span class="checkout-cta">
+            <a class="draft-btn primary" style="background:#fff;color:#0a1236;" data-plan={products.salesFastPassPost.id} data-placement="shlomo_final" href={enroll.salesFastPassPost} target="_top">FastPass PLUS Post — ${salePrice(products.salesFastPassPost)}</a>
+            <CheckoutNote />
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+
+<script>
+  document.querySelectorAll("a.brand-lockup").forEach((el) => {
+    el.setAttribute("href", "/shlomo/");
+  });
+</script>
+
+<style>
+  .shlomo-rec {
+    margin: 0 0 14px;
+    color: #edf4ff;
+    font-size: 1.08rem;
+    font-weight: 600;
+  }
+
+  .shlomo-page .draft-hero h1 {
+    margin-bottom: 14px;
+  }
+
+  .shlomo-refund {
+    margin: 28px 0 0;
+    color: #53667d;
+    font-size: 0.95rem;
+    max-width: 46rem;
+  }
+
+  .shlomo-page .shlomo-req {
+    margin: 12px 0 0;
+    padding: 0 0 0 1.15rem;
+    color: #3d5068;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .shlomo-page .shlomo-req li + li {
+    margin-top: 0.55rem;
+  }
+
+  .shlomo-quick-enroll {
+    padding: 36px 0 40px;
+  }
+
+  .shlomo-quick-enroll h2 {
+    max-width: none;
+  }
+
+  .shlomo-quick-enroll .intro {
+    margin-bottom: 22px;
+  }
+
+  .shlomo-enroll-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .shlomo-enroll-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid #dfe7f0;
+    border-radius: 18px;
+    padding: 18px 16px 16px;
+  }
+
+  .shlomo-enroll-group h3 {
+    margin: 0 0 6px;
+    color: #0a1236;
+    font-size: 1.08rem;
+    letter-spacing: -0.02em;
+  }
+
+  .shlomo-enroll-group .draft-btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+
+  .shlomo-enroll-more {
+    margin: auto 2px 0;
+    padding-top: 6px;
+    color: #1784d6;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .shlomo-enroll-more:hover,
+  .shlomo-enroll-more:focus-visible {
+    text-decoration: underline;
+  }
+
+  .shlomo-page #enroll,
+  .shlomo-page #sales,
+  .shlomo-page #broker,
+  .shlomo-page #after-licensed,
+  .shlomo-page #post,
+  .shlomo-page #ce,
+  .shlomo-page #sales-post,
+  .shlomo-page #broker-post,
+  .shlomo-page #ce-enroll,
+  .shlomo-page #faq,
+  .shlomo-page #why-daniel {
+    scroll-margin-top: 96px;
+  }
+
+  @media (max-width: 900px) {
+    .shlomo-enroll-groups {
+      grid-template-columns: 1fr;
+    }
+
+    .shlomo-enroll-group .draft-btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<style is:global>
+  /* This page only: no site menu or footer links to other pages. Other pages are unchanged. */
+  body:has(.shlomo-page) .nav-row {
+    display: none;
+  }
+  body:has(.shlomo-page) .desktop-portal {
+    display: inline-flex;
+  }
+  @media (max-width: 900px) {
+    body:has(.shlomo-page) .header-brand-row {
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+    body:has(.shlomo-page) .desktop-portal {
+      margin-left: auto;
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+  }
+  body:has(.shlomo-page) .footer-links:not(.footer-contact),
+  body:has(.shlomo-page) .footer-courses,
+  body:has(.shlomo-page) .footer-legal a[href="/refund-policy/"] {
+    display: none;
+  }
+</style>

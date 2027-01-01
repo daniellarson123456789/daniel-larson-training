@@ -305,3 +305,83 @@
 .license-guides .guide-signup .form-help { margin: 14px 0 0; }
 @media (max-width: 760px) { .license-guides .guide-signup { grid-template-columns: 1fr; gap: 18px; padding: 22px; } }
 @media print { .license-guides .guide-signup { display: none !important; } }
+
+/* How-to-choose comparison by need (Dec 31, 2026), modeled on the deals-site compare tables. */
+.license-guides .need-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 18px 0 12px; border: 2px solid #0a1236; border-radius: 12px; }
+.license-guides .need-table { width: 100%; min-width: 640px; border-collapse: collapse; font-family: Inter, sans-serif; font-size: .95rem; line-height: 1.5; background: #fff; }
+.license-guides .need-table caption.need-caption { caption-side: top; text-align: left; padding: 10px 14px; font-size: .85rem; font-weight: 700; color: #0a1236; background: #fff; }
+.license-guides .need-table thead th { background: #0a1236; color: #fff; text-align: left; padding: 12px 14px; font-weight: 800; vertical-align: bottom; }
+.license-guides .need-table thead th:last-child { box-shadow: inset 0 4px 0 #f3c64a; }
+.license-guides .need-table tbody th, .license-guides .need-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-top: 1px solid #c9d3e3; color: #0a1236; }
+.license-guides .need-table tbody th { width: 20%; font-weight: 800; }
+.license-guides .need-table td { width: 40%; }
+.license-guides .need-table tbody td:last-child { background: #0a1236; color: #fff; box-shadow: inset 4px 0 0 #f3c64a; border-top-color: #f3c64a; font-weight: 600; }
+.license-guides .need-table tbody td:last-child * { color: #fff; }
+.license-guides .need-table tbody td:last-child a,
+.license-guides .need-table tbody td:last-child a:visited,
+.license-guides .need-table tbody td:last-child a:hover { color: #f3c64a; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.license-guides .need-table thead th:last-child { box-shadow: inset 4px 0 0 #f3c64a, inset 0 -3px 0 #f3c64a; }
+.license-guides .need-table td a { color: #0b4fa0; font-weight: 800; }
+.license-guides .need-cue { display: none; margin: 0; font-size: .9rem; font-weight: 700; color: #0a1236; }
+.license-guides .need-note { font-size: .92rem; color: #0a1236; font-weight: 600; }
+@media (max-width: 760px) { .license-guides .need-cue { display: block; } }
+@media (max-width: 760px) {
+  .license-guides .need-cue { display: none; }
+  .license-guides .need-scroll { overflow-x: visible; border: 0; border-radius: 0; }
+  .license-guides .need-table { min-width: 0; display: block; background: transparent; }
+  .license-guides .need-table caption.need-caption { display: block; padding: 0 0 10px; }
+  .license-guides .need-table thead { display: none; }
+  .license-guides .need-table tbody { display: block; }
+  .license-guides .need-table tbody tr { display: block; margin: 0 0 14px; border: 2px solid #0a1236; border-radius: 12px; overflow: hidden; background: #fff; }
+  .license-guides .need-table tbody th { display: block; width: auto; background: #0a1236; color: #fff; padding: 10px 14px; font-size: 1.02rem; }
+  .license-guides .need-table td { display: block; width: auto; border-top: 1px solid #c9d3e3; padding: 10px 14px 12px; }
+  .license-guides .need-table td::before { content: attr(data-label); display: block; margin-bottom: 3px; font-size: .74rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #0a1236; }
+  .license-guides .need-table tbody td:last-child { box-shadow: inset 4px 0 0 #f3c64a; border-top: 3px solid #f3c64a; }
+  .license-guides .need-table tbody td:last-child::before { color: #f3c64a; }
+}
+
+/* License guides index: compact hero with a jump-to index. */
+.license-guides .hub-hero .wrap.hub-hero-grid {
+ display: grid;
+ grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+ align-items: center;
+ gap: 40px;
+ padding-block: 28px 36px;
+}
+.license-guides .hub-hero h1 { font-size: clamp(2.4rem, 4.5vw, 4rem); margin: 12px 0 14px; }
+.license-guides .hub-hero .hero-actions { margin-top: 20px; }
+.license-guides .hub-hero .hub-jump {
+ background: rgba(255,255,255,.06);
+ border: 1px solid rgba(240,193,75,.35);
+ border-radius: 26px;
+ padding: 20px;
+ box-shadow: 0 24px 60px rgba(0,0,0,.18);
+ color: #fff;
+ min-width: 0;
+}
+.license-guides .hub-jump h2 { margin: 0 0 12px; color: #fff; font-size: 1.35rem; line-height: 1.2; }
+.license-guides .hub-jump h2 em { color: #6ec1ff; font-style: italic; }
+.license-guides .hub-jump-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.license-guides .hub-jump a.hub-jump-link {
+ display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 46px;
+ padding: 6px 10px; border-radius: 12px;
+ border: 1px solid #4385d4; background: #10265c;
+ color: #fff; text-decoration: none; font-size: .92rem; font-weight: 750; line-height: 1.2;
+}
+.license-guides .hub-jump a.hub-jump-link:hover { background: #155eae; border-color: #6ec1ff; color: #fff; }
+.license-guides .hub-jump-icon {
+ display: grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px;
+ border-radius: 8px; background: #155eae; color: #fff;
+}
+.license-guides .hub-jump-icon svg { width: 17px; height: 17px; }
+.license-guides .hub-jump-link:nth-child(4n+1) .hub-jump-icon,
+.license-guides .hub-jump-link:nth-child(4n+2) .hub-jump-icon { background: #f0c14b; color: #0a1236; }
+.license-guides .hub-jump-link:last-child { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+ .license-guides .hub-hero .wrap.hub-hero-grid { grid-template-columns: minmax(0,1fr); gap: 20px; padding-block: 22px 30px; }
+}
+@media (max-width: 600px) {
+ .license-guides .hub-hero .hub-jump { padding: 14px; border-radius: 20px; }
+ .license-guides .hub-jump a.hub-jump-link { gap: 7px; padding: 6px 7px; min-height: 48px; font-size: .84rem; overflow-wrap: anywhere; }
+ .license-guides .hub-jump-icon { flex-basis: 24px; width: 24px; height: 24px; }
+}

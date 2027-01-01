@@ -1,0 +1,425 @@
+/* Wide package cards, adapted from the deals-site broker page. */
+.draft-sales.lic-style .price-grid.broker-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  margin-top: 26px;
+  align-items: stretch;
+}
+.draft-sales.lic-style .price-grid.broker-rows > article.price-card.bk-row {
+  position: relative;
+  display: grid;
+  grid-row: auto;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  grid-template-rows: auto;
+  column-gap: 34px;
+  row-gap: 0;
+  align-items: center;
+  padding: 20px 30px;
+  background: #fff;
+  color: #0a1236;
+  border: 1px solid #c5d2e4;
+  border-radius: 26px;
+  box-shadow: 0 10px 30px rgba(11,31,58,.10);
+  transform: none;
+}
+.draft-sales.lic-style .price-grid.broker-rows > article.price-card.bk-row.best {
+  border: 3px solid #d4a017;
+  box-shadow: 0 14px 36px rgba(212,160,23,.28);
+  padding: 22px 28px 18px;
+}
+.draft-sales.lic-style .broker-rows .price-card .price-badge.bk-flag {
+  position: absolute;
+  top: -15px;
+  left: 34px;
+  right: auto;
+  display: block;
+  width: max-content;
+  max-width: calc(100% - 68px);
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #d4a017;
+  color: #0a1236;
+  font-weight: 800;
+  font-size: .82rem;
+  line-height: 1.2;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  box-sizing: border-box;
+}
+.draft-sales.lic-style .broker-rows .bk-buy { min-width: 0; }
+.draft-sales.lic-style .broker-rows .price-card .bk-head {
+  margin: 0;
+  color: #0a1236;
+}
+.draft-sales.lic-style .broker-rows .price-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: #0a1236;
+}
+.draft-sales.lic-style .broker-rows .price-card p.quiet-eyebrow {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #0a1236;
+}
+.draft-sales.lic-style .broker-rows .price-card p.bk-name {
+  margin: 2px 0 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #0a1236;
+}
+.draft-sales.lic-style .broker-rows .bk-price-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 5px;
+}
+.draft-sales.lic-style .broker-rows .price-card .price {
+  margin: 0;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  font-weight: 800;
+  color: #0a1236;
+}
+.draft-sales.lic-style .broker-rows .price-card p.v6-one {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.35;
+  color: #233b56;
+}
+.draft-sales.lic-style .broker-rows .bk-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+.draft-sales.lic-style .broker-rows .price-card .bk-cta-row .draft-btn.sx-btn {
+  width: auto;
+  max-width: 100%;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 22px;
+  font-size: 1rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: center;
+}
+.draft-sales.lic-style .broker-rows .price-card .draft-btn.sx-btn.navy {
+  background: #155eae;
+  color: #fff;
+}
+.draft-sales.lic-style .broker-rows .price-card .draft-btn.sx-btn.navy:hover,
+.draft-sales.lic-style .broker-rows .price-card .draft-btn.sx-btn.navy:focus-visible {
+  background: #0f4a8c;
+}
+.draft-sales.lic-style .broker-rows .price-card p.checkout-note,
+.draft-sales.lic-style .broker-rows .price-card p.ce-evidence {
+  margin: 6px 0 0;
+  text-align: left;
+  color: #233b56;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.draft-sales.lic-style .broker-rows .price-card p.ce-evidence strong { color: #0a1236; }
+.draft-sales.lic-style .broker-rows .price-card ul.sx-list.bk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 30px;
+  border-left: 1px solid #dfe7f0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 22px;
+  align-content: center;
+}
+.draft-sales.lic-style .broker-rows .price-card ul.bk-list li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 30px;
+  border: 0;
+  font-size: .97rem;
+  line-height: 1.4;
+  color: #0a1236;
+  overflow-wrap: break-word;
+}
+.draft-sales.lic-style .broker-rows .price-card ul.bk-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e7f4ea;
+  color: #1d7a3a;
+  font-weight: 800;
+  font-size: .85rem;
+  display: grid;
+  place-items: center;
+}
+.draft-sales.lic-style .broker-rows .price-card ul.bk-list li:only-child {
+  grid-column: 1 / -1;
+  font-size: 1.05rem;
+}
+.draft-sales.lic-style .broker-rows .price-card ul.bk-list em.lic-em { white-space: normal; }
+
+@media (min-width: 861px) and (max-width: 1100px) {
+  .draft-sales.lic-style .price-grid.broker-rows > article.price-card.bk-row {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    column-gap: 20px;
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+  .draft-sales.lic-style .broker-rows .price-card ul.sx-list.bk-list { padding-left: 20px; }
+  .draft-sales.lic-style .broker-rows .price-card .bk-cta-row .draft-btn.sx-btn { white-space: normal; }
+}
+@media (max-width: 860px) {
+  .draft-sales.lic-style .price-grid.broker-rows { gap: 16px; margin-top: 16px; }
+  .draft-sales.lic-style .price-grid.broker-rows > article.price-card.bk-row,
+  .draft-sales.lic-style .price-grid.broker-rows > article.price-card.bk-row.best {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    padding: 18px;
+    border-radius: 20px;
+  }
+  .draft-sales.lic-style .broker-rows .price-card .price-badge.bk-flag {
+    position: static;
+    display: block;
+    width: auto;
+    max-width: none;
+    text-align: center;
+    margin: 0 0 12px;
+    border-radius: 12px;
+  }
+  .draft-sales.lic-style .broker-rows .bk-buy { display: contents; }
+  .draft-sales.lic-style .broker-rows .bk-head { order: 1; }
+  .draft-sales.lic-style .broker-rows .bk-price-row { order: 2; }
+  .draft-sales.lic-style .broker-rows .price-card ul.sx-list.bk-list {
+    order: 3;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+    padding: 14px 0 0;
+    border-left: 0;
+    border-top: 1px solid #dfe7f0;
+  }
+  .draft-sales.lic-style .broker-rows .bk-cta-row { order: 4; margin-top: 16px; }
+  .draft-sales.lic-style .broker-rows .bk-buy > .checkout-note { order: 5; }
+  .draft-sales.lic-style .broker-rows .bk-buy > .ce-evidence { order: 6; }
+  .draft-sales.lic-style .broker-rows .price-card .bk-cta-row .draft-btn.sx-btn {
+    width: 100%;
+    white-space: normal;
+    min-height: 48px;
+  }
+  .draft-sales.lic-style .broker-rows .price-card p.checkout-note,
+  .draft-sales.lic-style .broker-rows .price-card p.ce-evidence { text-align: center; }
+}
+
+/* Use the full section width on every page and leave room for the top labels. */
+.draft-sales.lic-style #post-options .price-grid.two.broker-rows {
+  max-width: none;
+  width: 100%;
+}
+@media (min-width: 861px) {
+  .draft-sales.lic-style.draft-sales .price-grid.broker-rows {
+    gap: 26px;
+    margin-top: 26px;
+  }
+}
+.draft-sales.lic-style.home-compact.home-compact #pricing > .wrap {
+  width: min(1180px, calc(100% - 40px));
+}
+
+/* Compact desktop cards, with consistent button edges. */
+@media (min-width: 861px) {
+  .draft-sales.lic-style.draft-sales .price-grid.broker-rows > article.price-card.bk-row,
+  .draft-sales.lic-style.draft-sales .price-grid.broker-rows > article.price-card.bk-row.best {
+    padding-top: 16px;
+    padding-bottom: 12px;
+  }
+  .draft-sales.lic-style.draft-sales .broker-rows .price-card .price-badge.bk-flag {
+    top: -12px;
+    padding: 3px 12px;
+    font-size: .76rem;
+    line-height: 18px;
+    height: 24px;
+  }
+  .draft-sales.lic-style.draft-sales .broker-rows .price-card.bk-row.best .price-badge.bk-flag {
+    top: -14px;
+  }
+  .draft-sales.lic-style .broker-rows .price-card .bk-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 10px;
+    row-gap: 0;
+  }
+  .draft-sales.lic-style .broker-rows .price-card p.quiet-eyebrow {
+    width: 100%;
+    margin: 0;
+  }
+  .draft-sales.lic-style .broker-rows .price-card p.bk-name { margin: 0; }
+  .draft-sales.lic-style .broker-rows .bk-price-row { margin-top: 3px; }
+  .draft-sales.lic-style .broker-rows .price-card .price {
+    font-size: 2.15rem;
+    line-height: 1;
+  }
+  .draft-sales.lic-style .broker-rows .bk-cta-row { margin-top: 6px; }
+  .draft-sales.lic-style .broker-rows .price-card .bk-cta-row .draft-btn.sx-btn {
+    width: 280px;
+    max-width: 100%;
+    min-height: 38px;
+    padding: 7px 16px;
+  }
+  .draft-sales.lic-style .broker-rows .price-card p.checkout-note {
+    margin-top: 4px;
+    color: #0a1236;
+  }
+  .draft-sales.lic-style .broker-rows .price-card p.ce-evidence {
+    margin-top: 3px;
+    line-height: 1.25;
+    color: #0a1236;
+  }
+  .draft-sales.lic-style .broker-rows .price-card .ce-evidence .ce-course + .ce-course {
+    margin-top: 0;
+  }
+  .draft-sales.lic-style .broker-rows .price-card ul.sx-list.bk-list { gap: 9px 22px; }
+}
+
+@media (min-width: 1101px) {
+  .draft-sales.lic-style.draft-sales .price-grid.broker-rows > article.price-card.bk-row {
+    grid-template-columns: minmax(0, 570px) minmax(0, 1fr);
+    column-gap: 26px;
+  }
+  .draft-sales.lic-style .broker-rows .bk-buy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-rows: auto auto auto auto;
+    column-gap: 12px;
+    align-items: center;
+  }
+  .draft-sales.lic-style .broker-rows .bk-head { grid-column: 1 / -1; }
+  .draft-sales.lic-style .broker-rows .bk-price-row {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 5px;
+    gap: 2px 10px;
+  }
+  .draft-sales.lic-style .broker-rows .bk-cta-row {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 5px;
+  }
+  .draft-sales.lic-style .broker-rows .bk-buy > .checkout-note,
+  .draft-sales.lic-style .broker-rows .bk-buy > .ce-evidence { grid-column: 1 / -1; }
+  .draft-sales.lic-style .broker-rows .bk-buy > .checkout-note { grid-row: 3; }
+  .draft-sales.lic-style .broker-rows .bk-buy > .ce-evidence { grid-row: 4; }
+}
+
+/* Keep every label clear of the preceding card, including on the homepage. */
+.draft-sales.lic-style .price-grid.broker-rows,
+.draft-sales.lic-style #pricing .price-grid.broker-rows,
+.draft-sales.lic-style #post-options .price-grid.broker-rows,
+.draft-sales.lic-style.home-compact.home-compact #pricing .price-grid.four.broker-rows {
+  gap: 26px !important;
+  margin-top: 26px;
+}
+
+.draft-sales.lic-style .broker-rows .price-card em.lic-em,
+.draft-sales.lic-style .broker-rows .price-card em {
+  color: #0b5fa8;
+}
+.draft-sales.lic-style .broker-rows .price-card p.checkout-note,
+.draft-sales.lic-style .broker-rows .price-card p.ce-evidence,
+.draft-sales.lic-style .broker-rows .price-card p.ce-evidence *,
+.draft-sales.lic-style .broker-rows .price-card p.v6-one {
+  color: #0a1236;
+  opacity: 1;
+}
+
+@media (min-width: 861px) {
+  .draft-sales.lic-style .broker-rows .price-card.bk-row {
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+  }
+  .draft-sales.lic-style .broker-rows .price-card.bk-row.best {
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+  }
+  .draft-sales.lic-style .broker-rows .price-card ul.sx-list.bk-list li {
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .draft-sales.lic-style .broker-rows .price-card.bk-row {
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+  .draft-sales.lic-style .broker-rows .price-card.bk-row.best {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .draft-sales.lic-style .broker-rows .price-card.bk-row.bk-row {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  }
+}
+@media (min-width: 1101px) {
+  .draft-sales.lic-style.draft-sales .price-grid.broker-rows > article.price-card.bk-row {
+    grid-template-columns: minmax(0, 578px) minmax(0, 1fr);
+    column-gap: 24px;
+  }
+  .draft-sales.lic-style .broker-rows .bk-buy {
+    grid-template-columns: minmax(0, 1fr) 268px;
+    column-gap: 10px;
+  }
+  .draft-sales.lic-style .broker-rows .price-card .bk-cta-row .draft-btn.sx-btn {
+    width: 268px;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: .95rem;
+  }
+  .draft-sales.lic-style .broker-rows .price-card ul.sx-list.bk-list {
+    padding-left: 24px;
+    gap: 8px 16px;
+  }
+}
+@media (max-width: 860px) {
+  .draft-sales.lic-style.draft-sales .price-grid.broker-rows > article.price-card.bk-row,
+  .draft-sales.lic-style.home-compact.home-compact #pricing .price-grid.four.broker-rows > article.price-card.bk-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 18px 16px !important;
+  }
+  .draft-sales.lic-style.draft-sales .price-grid.broker-rows > article.price-card.bk-row.best,
+  .draft-sales.lic-style.home-compact.home-compact #pricing .price-grid.four.broker-rows > article.price-card.bk-row.best {
+    padding: 18px 16px 14px !important;
+  }
+  .draft-sales.lic-style.draft-sales .broker-rows .price-card .price-badge.bk-flag,
+  .draft-sales.lic-style.draft-sales #pricing .price-card.bk-row .price-badge.bk-flag {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    right: auto;
+    width: max-content;
+    max-width: calc(100% - 40px);
+    margin: 0;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: .72rem;
+    line-height: 18px;
+    min-height: 24px;
+    text-align: center;
+  }
+  .draft-sales.lic-style.draft-sales .broker-rows .price-card.bk-row.best .price-badge.bk-flag,
+  .draft-sales.lic-style.draft-sales #pricing .price-card.bk-row.best .price-badge.bk-flag {
+    top: -14px;
+  }
+}

@@ -1,0 +1,147 @@
+/* Additional course pages using the shared homepage layout. */
+.home-compact.home-compact.course-pages-compact .draft-hero { padding: 32px 0 44px; }
+.home-compact.home-compact.course-pages-compact .draft-section:not(.navy) .intro,
+.home-compact.home-compact.course-pages-compact .draft-section:not(.navy) .draft-feature p,
+.home-compact.home-compact.course-pages-compact .draft-section:not(.navy) .faq-list p,
+.home-compact.home-compact.course-pages-compact .draft-section:not(.navy) .lic-fine,
+.home-compact.home-compact.course-pages-compact .draft-section:not(.navy) .shortlist-refund { color: #233b56; }
+.home-compact.home-compact.course-pages-compact .draft-feature-grid { gap: 12px; align-items: stretch; }
+.home-compact.home-compact.course-pages-compact .draft-feature { padding: 12px 16px; }
+.home-compact.home-compact.course-pages-compact .draft-feature p { line-height: 1.4; }
+.home-compact.home-compact.course-pages-compact .price-grid.broker-rows { width: 100%; max-width: none; margin-inline: 0; }
+.draft-sales.lic-style.course-pages-compact .broker-rows .price-card .ce-card-title {
+ margin: 0; color: #0a1236; font-size: 1.25rem; line-height: 1.25;
+}
+.home-compact.home-compact.course-pages-compact .draft-hero-grid.ce-hero-grid {
+ grid-template-columns: minmax(0, 1fr);
+ gap: 0;
+}
+.home-compact.home-compact.course-pages-compact .ce-hero-grid .lead { max-width: 900px; }
+.draft-sales.lic-style.course-pages-compact .ce-hero-grid .price-grid.broker-rows.ce-hero-card { margin: 24px 0 0; }
+.home-compact.home-compact.course-pages-compact .draft-hero .lead,
+.home-compact.home-compact.course-pages-compact .draft-hero-panel p { color: #edf4ff; }
+
+/* FAQ: equal rows and a full-width final item when the count is odd. */
+.home-compact.home-compact.course-pages-compact #faq .faq-list.faq-two { display: grid; align-items: stretch; }
+@media (min-width: 861px) {
+ .home-compact.home-compact.course-pages-compact #faq .faq-list.faq-two {
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+ }
+ .home-compact.home-compact.course-pages-compact #faq .faq-list.faq-two > details:last-child:nth-child(odd) {
+   grid-column: 1 / -1;
+ }
+}
+.home-compact.home-compact.course-pages-compact main img,
+.home-compact.home-compact.course-pages-compact img {
+ max-height: none;
+ height: auto;
+}
+.home-compact.home-compact.course-pages-compact .draft-section img:not(.v6-bio-photo),
+.home-compact.home-compact.course-pages-compact .draft-hero img {
+ aspect-ratio: auto;
+ object-fit: contain;
+}
+.home-compact.home-compact.course-pages-compact .v6-bio-card .v6-bio-photo {
+ height: 116px;
+ object-fit: contain;
+}
+@media (max-width: 900px) {
+ .home-compact.home-compact.course-pages-compact .draft-hero { padding: 20px 0 32px; }
+ .home-compact.home-compact.course-pages-compact .draft-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 640px) {
+ .home-compact.home-compact.course-pages-compact .v6-bio-card .v6-bio-photo { height: 100px; }
+}
+
+@media (min-width: 901px) {
+ .home-compact.home-compact.course-pages-compact .ce-hero-grid h1 { max-width: none; font-size: clamp(2rem, 3.6vw, 3rem); }
+ .home-compact.home-compact.course-pages-compact .ce-hero-grid .lead { max-width: none; }
+}
+.draft-sales.lic-style.course-pages-compact .broker-rows .price-card .ce-evidence,
+.draft-sales.lic-style.course-pages-compact .broker-rows .price-card .ce-evidence .ce-seg {
+ white-space: normal;
+ overflow-wrap: anywhere;
+ max-width: 100%;
+}
+.home-compact.home-compact.course-pages-compact .draft-section:not(.navy) .draft-eyebrow { color: #855d00; }
+.home-compact.home-compact.course-pages-compact .draft-section:not(.navy) em,
+.home-compact.home-compact.course-pages-compact .draft-section:not(.navy) .lic-em { color: #0b5fa8; }
+.home-compact.home-compact.course-pages-compact .draft-section:not(.navy) .checkout-note { color: #0a1236; }
+.home-compact.home-compact.course-pages-compact .shortlist-enroll-more,
+.home-compact.home-compact.course-pages-compact .shlomo-enroll-more { color: #0b5fa8; }
+@media (max-width: 900px) {
+ .home-compact.home-compact.course-pages-compact .hero-dual .draft-link-more { margin-bottom: 0; }
+}
+.home-compact.home-compact.course-pages-compact .v6-matrix tr.bonus th,
+.home-compact.home-compact.course-pages-compact .v6-matrix tr.bonus th .lic-em { color: #233b56; }
+.home-compact.home-compact.course-pages-compact .v6-matrix tr.bonus td.yes span[aria-hidden] { color: #176b3c; }
+/* Keep longer package-button labels fully visible. */
+.draft-sales.lic-style.course-pages-compact .broker-rows .price-card .bk-cta-row .draft-btn.sx-btn {
+ white-space: normal;
+ overflow: visible;
+ line-height: 1.2;
+ height: auto;
+}
+#options .price-grid.broker-rows .price-card .bk-name { flex-basis: 100%; }
+@media (min-width: 1101px) {
+ .draft-sales.lic-style.course-pages-compact #options .price-grid.broker-rows .bk-buy {
+   grid-template-columns: minmax(0, 1fr) 330px;
+ }
+ .draft-sales.lic-style.course-pages-compact #options .price-grid.broker-rows .price-card .bk-cta-row .draft-btn.sx-btn {
+   width: 330px;
+ }
+}
+
+/* Exam prep bundle: full-width tiles using the shared broker bundle design. */
+.home-compact.home-compact.course-pages-compact #how-it-works .v6-tiles.two {
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ width: 100%;
+ max-width: none;
+ align-items: stretch;
+}
+.home-compact.home-compact.course-pages-compact #how-it-works .v6-tile { height: 100%; }
+.home-compact.home-compact.course-pages-compact #how-it-works :is(.v6-combo, .v6-bonus) {
+ width: 100%;
+ max-width: none;
+ box-sizing: border-box;
+}
+.home-compact.home-compact.course-pages-compact #how-it-works .v6-sub { margin: 18px 0 8px; color: #0a1236; }
+.home-compact.home-compact.course-pages-compact #how-it-works .v6-ship { max-width: none; color: #0a1236; }
+.home-compact.home-compact.course-pages-compact #how-it-works .v6-combo { color: #0a1236; }
+.home-compact.home-compact.course-pages-compact #how-it-works :is(.v6-tcap p, .v6-bonus > p) {
+ color: #0a1236;
+ font-weight: 650;
+ opacity: 1;
+}
+.home-compact.home-compact.course-pages-compact #how-it-works .v6-bonus .v6-xtiles {
+ display: grid;
+ grid-template-columns: repeat(4, minmax(0, 1fr));
+ width: 100%;
+ align-items: stretch;
+}
+.home-compact.home-compact.course-pages-compact #how-it-works .v6-bonus .v6-xtiles > div {
+ display: flex;
+ flex-direction: column;
+ min-width: 0;
+ margin: 0;
+}
+.home-compact.home-compact.course-pages-compact #how-it-works .v6-bonus .v6-xtiles > div > span,
+.home-compact.home-compact.course-pages-compact #how-it-works .v6-bonus .v6-xtiles > div > span * {
+ color: #0a1236;
+ font-family: inherit;
+ font-size: 0.95rem;
+ font-weight: 650;
+ font-style: normal;
+ line-height: 1.4;
+ text-align: left;
+ white-space: normal;
+ opacity: 1;
+}
+@media (max-width: 760px) {
+ .home-compact.home-compact.course-pages-compact #how-it-works .v6-bonus .v6-xtiles {
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+ }
+ .home-compact.home-compact.course-pages-compact #how-it-works .v6-tiles.two {
+   grid-template-columns: minmax(0, 1fr);
+ }
+}

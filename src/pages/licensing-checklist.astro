@@ -14,7 +14,7 @@ const sources = [
   { id: "sales", label: "DBPR sales associate application", url: "https://www.myfloridalicense.com/CheckListDetail.asp?SID=&XACT_DEFN_ID=744&clientCode=2501&sub_id=brochure&xactCode=1010" },
   { id: "broker", label: "DBPR broker application", url: "https://www.myfloridalicense.com/CheckListDetail.asp?SID=&XACT_DEFN_ID=806&clientCode=2501&xactCode=1014" },
   { id: "fingerprints", label: "DBPR fingerprint instructions", url: "https://www2.myfloridalicense.com/fingerprinting/" },
-  { id: "exam", label: "Pearson VUE exam scheduling", url: "https://www.pearsonvue.com/us/en/fl/realestate.html" },
+  { id: "exam", label: "Pearson exam scheduling", url: "https://www.pearsonvue.com/us/en/fl/realestate.html" },
   { id: "booklet", label: "DBPR exam candidate booklet", url: "https://www2.myfloridalicense.com/servop/testing/documents/RE_sales_cibs.pdf" },
   { id: "post", label: "DBPR education and Post requirements", url: "https://www2.myfloridalicense.com/real-estate-commission/education/" },
   { id: "lookup", label: "Look up your DBPR license", url: "https://www.myfloridalicense.com/wl11.asp?SID=&mode=0" },
@@ -36,7 +36,7 @@ const salesSteps = [
   { lead: "Complete your pre-license education.", detail: "Finish the approved 63-hour sales associate course and its course exam unless an applicable exemption is accepted. Keep your completion certificate." },
   { lead: "Apply to DBPR.", detail: "Submit the application and required fee. You may apply before completing the course; required education documentation must be ready for the state exam." },
   { lead: "Submit electronic fingerprints.", detail: "After applying, follow DBPR's instructions and use a registered Livescan provider. Keep your receipt." },
-  { lead: "Schedule and pass the state exam.", detail: "After DBPR approves you to test, book with Pearson VUE. Confirm the current fee and admission requirements." },
+  { lead: "Schedule and pass the state exam.", detail: "After DBPR approves you to test, book with Pearson (formerly Pearson VUE). Confirm the current fee and admission requirements." },
   { lead: "Activate your issued license.", detail: "Arrange activation with your employing broker. Check that DBPR shows an active license before practicing." },
 ];
 const examSteps = [
@@ -57,7 +57,7 @@ const renewalSteps = [
   { lead: "Finish the course and renew separately.", detail: "Complete required Post and its course exam before your deadline. Keep the certificate, then complete the separate DBPR renewal and fee payment. Standard 14-hour CE does not replace required first-renewal Post." },
 ];
 const packages = [
-  { name: "The course", description: "Pre-license course enrollment for your license path.", sales: products.salesCourse1, broker: products.brokerCourse2 },
+  { name: "The course", description: "Pre-license course enrollment for your license path.", sales: products.salesCourse1, broker: null },
   { name: "FastPass", description: "Pre-license education with FastPass certification and exam preparation.", sales: products.salesFastPass, broker: products.brokerFastPass },
   { name: "FastPass + Post", description: "Your FastPass package plus the matching first-renewal Post course.", sales: products.salesFastPassPost, broker: products.brokerCareerLaunch },
 ];
@@ -68,7 +68,7 @@ const schema = {
   name: title,
   description,
   datePublished: "2026-11-07",
-  dateModified: "2026-11-07",
+  dateModified: "2026-11-16",
   isPartOf: { "@id": `${site.url}/#website` },
   publisher: { "@id": `${site.url}/#organization` },
 };
@@ -124,7 +124,7 @@ const schema = {
         <section class="step-section" id="sales-checklist" aria-labelledby="sales-heading">
           <header class="step-heading"><span class="step-number">01</span><div><p class="eyebrow">Your first license</p><h2 id="sales-heading">Sales associate checklist</h2></div></header>
           <ul class="task-list">
-            {salesSteps.map((step, index) => <li><label><input type="checkbox" id={`sales-step-${index}`} /><span><strong>{step.lead}</strong> {step.detail}</span></label></li>)}
+            {salesSteps.map((step, index) => <li><label><input type="checkbox" id={`sales-step-${index}`} /><span><strong>{step.lead}</strong> {index >= 1 && index <= 4 && <span class="inside-fastpass"><span aria-hidden="true">✓</span> Inside FastPass</span>}{(" "+step.detail)}</span></label></li>)}
           </ul>
           <p class="source-note">Check the details: <a href={source("sales").url}>DBPR application</a>, <a href={source("fingerprints").url}>fingerprints</a> and <a href={source("activation").url}>license activation</a>.</p>
         </section>
@@ -134,7 +134,7 @@ const schema = {
           <ul class="task-list">
             {examSteps.map((step, index) => <li><label><input type="checkbox" id={`exam-step-${index}`} /><span><strong>{step.lead}</strong> {step.detail}</span></label></li>)}
           </ul>
-          <p class="source-note"><a href={source("exam").url}>Schedule with Pearson VUE</a> · <a href={source("booklet").url}>Read the candidate booklet</a> · <a href="/exam-prep/">View exam-prep-only options</a></p>
+          <p class="source-note"><a href={source("exam").url}>Schedule with Pearson</a> · <a href={source("booklet").url}>Read the candidate booklet</a> · <a href="/exam-prep/">View exam-prep-only options</a></p>
         </section>
 
         <section class="step-section renewal-section" id="renewal-checklist" aria-labelledby="renewal-heading">
@@ -151,7 +151,7 @@ const schema = {
         <section class="step-section" id="broker-checklist" aria-labelledby="broker-heading">
           <header class="step-heading"><span class="step-number">04</span><div><p class="eyebrow">Your next license</p><h2 id="broker-heading">Upgrading to broker</h2></div></header>
           <ul class="task-list">
-            {brokerSteps.map((step, index) => <li><label><input type="checkbox" id={`broker-step-${index}`} /><span><strong>{step.lead}</strong> {step.detail}</span></label></li>)}
+            {brokerSteps.map((step, index) => <li><label><input type="checkbox" id={`broker-step-${index}`} /><span><strong>{step.lead}</strong> {index === 1 && <span class="inside-fastpass"><span aria-hidden="true">✓</span> Inside FastPass</span>}{(" "+step.detail)}</span></label></li>)}
           </ul>
           <p class="source-note"><a href={source("broker").url}>Review DBPR's broker application requirements</a> · <a href="/broker-licensing/">Compare broker course packages</a></p>
         </section>
@@ -184,7 +184,7 @@ const schema = {
           <tr><th scope="row">School tuition</th><td><strong>Course ${salePrice(products.salesCourse1)} · FastPass ${salePrice(products.salesFastPass)} · FastPass + Post ${salePrice(products.salesFastPassPost)}</strong><span>One-time enrollment. <a href="#course-options">See sales and broker choices below.</a></span></td></tr>
           <tr><th scope="row">DBPR application</th><td><strong>$62.75 on the linked sales associate RE 1 form</strong><span>Confirm the current fee in your application. Broker applicants should check RE 2; application routes and approved fee benefits can differ. <a href={source("form").url}>View RE 1.</a></span></td></tr>
           <tr><th scope="row">Electronic fingerprints</th><td><strong>Get a current provider quote</strong><span>Use the provider and submission instructions specified by <a href={source("fingerprints").url}>DBPR</a>.</span></td></tr>
-          <tr><th scope="row">State exam</th><td><strong>Confirm the fee when booking with Pearson VUE</strong><span>Plan for another fee if a retake is needed. Review the current cancellation and rescheduling rules.</span></td></tr>
+          <tr><th scope="row">State exam</th><td><strong>Confirm the fee when booking with Pearson</strong><span>Plan for another fee if a retake is needed. Review the current cancellation and rescheduling rules.</span></td></tr>
           <tr><th scope="row">First-renewal Post</th><td><strong>Sales ${salePrice(products.salesPost)} · Broker ${salePrice(products.brokerPost)}</strong><span>Buy separately only if needed. Post is included in the matching FastPass + Post package.</span></td></tr>
           <tr><th scope="row">License renewal</th><td><strong>Check your DBPR account or renewal notice</strong><span>Completing your course does not pay your state renewal fee.</span></td></tr>
           <tr><th scope="row">Starting your business</th><td><strong>Ask for itemized brokerage, association and MLS costs</strong><span>Find out what is required, optional, recurring and payable before you begin.</span></td></tr>
@@ -195,7 +195,7 @@ const schema = {
     <section class="course-section shell" id="course-options" aria-labelledby="course-heading">
       <header class="section-heading"><p class="eyebrow">Daniel Larson Training</p><h2 id="course-heading">Choose what you still need.</h2><p>Compare the included courses and terms before enrolling. Enrollment links take you directly to the course or package you choose.</p></header>
       <div class="package-grid">
-        {packages.map((plan) => <article class="package-card"><h3>{plan.name}</h3><p>{plan.description}</p><div class="package-choice"><span>Sales</span><strong>${salePrice(plan.sales)}</strong><a href={plan.sales.checkoutUrl}>Choose sales <span aria-hidden="true">→</span></a></div><div class="package-choice"><span>Broker</span><strong>${salePrice(plan.broker)}</strong><a href={plan.broker.checkoutUrl}>Choose broker <span aria-hidden="true">→</span></a></div><small>One-time enrollment</small></article>)}
+        {packages.map((plan) => <article class="package-card"><h3>{plan.name}</h3><p>{plan.description}</p><div class="package-choice"><span>Sales</span><strong>${salePrice(plan.sales)}</strong><a href={plan.sales.checkoutUrl}>Choose sales <span aria-hidden="true">→</span></a></div>{plan.broker ? <div class="package-choice"><span>Broker</span><strong>${salePrice(plan.broker)}</strong><a href={plan.broker.checkoutUrl}>Choose broker <span aria-hidden="true">→</span></a></div> : <div class="package-choice"><span>Broker</span><strong>FastPass</strong><a href="/broker-licensing/">See broker packages <span aria-hidden="true">→</span></a></div>}<small>One-time enrollment</small></article>)}
       </div>
       <p class="compare-links"><a href="/">What's in the sales packages?</a><a href="/broker-licensing/">What's in the broker packages?</a></p>
       <div class="post-options"><div><p class="eyebrow">Already licensed?</p><h3>Post on its own.</h3><p>Check your first-renewal requirement and whether you already have Post before buying.</p></div><a href={products.salesPost.checkoutUrl}><span>45-hour Sales Post</span><strong>${salePrice(products.salesPost)}</strong><small><span aria-hidden="true">→</span></small></a><a href={products.brokerPost.checkoutUrl}><span>60-hour Broker Post</span><strong>${salePrice(products.brokerPost)}</strong><small><span aria-hidden="true">→</span></small></a></div>
@@ -203,7 +203,7 @@ const schema = {
     </section>
 
     <section class="sources-section shell" id="official-sources" aria-labelledby="sources-heading">
-      <div><p class="eyebrow">Keep the official instructions close</p><h2 id="sources-heading">Sources &amp; useful links</h2><p>Requirements and published fees reviewed November 7, 2026. Use DBPR and Pearson VUE for your current application, exam and license record.</p></div>
+      <div><p class="eyebrow">Keep the official instructions close</p><h2 id="sources-heading">Sources &amp; useful links</h2><p>Requirements and published fees reviewed November 7, 2026. Use DBPR and Pearson for your current application, exam and license record.</p></div>
       <ul>{sources.map((item) => <li><a href={item.url}>{item.label} <span aria-hidden="true">↗</span></a></li>)}</ul>
       <p class="print-url">Real Estate FastPass · realestatefastpass.com/licensing-checklist/ · {site.phoneDisplay}</p>
     </section>
@@ -218,7 +218,7 @@ const schema = {
 </script>
 
 <style>
-  .licensing-checklist { --check-blue: #155fc4; --check-ink: #132840; --check-muted: #52667b; color: var(--check-ink); }
+  .licensing-checklist { --check-blue: #155fc4; --check-ink: #132840; --check-muted: #132840; color: var(--check-ink); }
   .licensing-checklist h1, .licensing-checklist h2, .licensing-checklist h3, .licensing-checklist p { margin: 0; }
   .licensing-checklist a { text-underline-offset: .22em; }
   .licensing-checklist section[id] { scroll-margin-top: 155px; }
@@ -228,7 +228,7 @@ const schema = {
   .checklist-hero .eyebrow { color: #a4caff; }
   h1 { font-size: clamp(2.8rem, 5.2vw, 4.7rem); line-height: 1.04; letter-spacing: -.055em; margin-top: 18px !important; }
   h1 span { color: #9cc4ff; }
-  .hero-description { color: #d2dfef; max-width: 560px; font-size: 1.1rem; line-height: 1.75; margin-top: 24px !important; }
+  .hero-description { color: #ffffff; max-width: 560px; font-size: 1.1rem; line-height: 1.75; margin-top: 24px !important; }
   .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
   .checklist-button { display: inline-flex; gap: 14px; justify-content: center; align-items: center; border: 1px solid transparent; border-radius: 9px; padding: 13px 18px; font-size: .88rem; font-weight: 800; cursor: pointer; text-decoration: none; line-height: 1.4; }
   .checklist-button[hidden] { display: none; }
@@ -236,15 +236,15 @@ const schema = {
   .primary:hover { background: #155fc4; }
   .light { background: transparent; color: white; border-color: #6382a9; }
   .light:hover { background: #18375b; }
-  .hero-footnote { margin-top: 15px !important; color: #b6c8df; font-size: .78rem; }
+  .hero-footnote { margin-top: 15px !important; color: #ffffff; font-size: .78rem; }
   .roadmap { border: 1px solid #416386; border-radius: 20px; padding: 32px; background: #132b46; }
   .roadmap-label { color: #bad4f4; font-size: .8rem; font-weight: 700; }
   .roadmap ol { list-style: none; padding: 0; margin: 26px 0; display: grid; gap: 24px; }
   .roadmap li { display: flex; gap: 16px; align-items: flex-start; }
   .roadmap li > span { display: grid; place-items: center; border: 1px solid #749bc8; border-radius: 50%; width: 33px; height: 33px; flex: 0 0 33px; color: #c9e0ff; font-weight: 700; }
   .roadmap strong { display: block; font-size: 1rem; }
-  .roadmap small { display: block; color: #bfd0e4; font-size: .8rem; margin-top: 4px; }
-  .roadmap > p:last-child { border-top: 1px solid #385373; padding-top: 20px; color: #c3d2e5; font-size: .84rem; }
+  .roadmap small { display: block; color: #ffffff; font-size: .8rem; margin-top: 4px; }
+  .roadmap > p:last-child { border-top: 1px solid #385373; padding-top: 20px; color: #ffffff; font-size: .84rem; }
   .stage-section { padding-top: 60px; padding-bottom: 60px; }
   .section-heading { max-width: 740px; margin-bottom: 28px; }
   .section-heading h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -.035em; line-height: 1.15; margin-top: 9px; }
@@ -252,7 +252,7 @@ const schema = {
   .stage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .stage-card { display: flex; gap: 12px; align-items: flex-start; padding: 20px 17px; border: 1px solid #d9e3ee; border-radius: 12px; background: #f7faff; text-decoration: none; }
   .stage-card:hover { border-color: #83ace0; background: #edf4ff; }
-  .stage-number { font-size: .7rem; color: #4773a9; padding-top: 3px; font-weight: 800; }
+  .stage-number { font-size: .7rem; color: #155fc4; padding-top: 3px; font-weight: 800; }
   .stage-card strong { display: block; font-size: .88rem; line-height: 1.4; }
   .stage-card small { display: block; font-size: .75rem; line-height: 1.5; color: var(--check-muted); margin-top: 5px; }
   .stage-arrow { color: #2168c7; margin-left: auto; }
@@ -265,8 +265,8 @@ const schema = {
   .task-list label { display: flex; align-items: flex-start; gap: 14px; cursor: pointer; font-size: .94rem; line-height: 1.65; color: var(--check-muted); }
   .task-list strong { color: var(--check-ink); }
   .task-list input { margin: 4px 0 0; flex: 0 0 20px; width: 20px; height: 20px; accent-color: var(--check-blue); cursor: pointer; }
-  .task-list input:checked + span { color: #526b58; }
-  .source-note { margin-top: 23px !important; font-size: .77rem; line-height: 1.8; color: #4d6380; }
+  .task-list input:checked + span { color: #123f2b; }
+  .source-note { margin-top: 23px !important; font-size: .77rem; line-height: 1.8; color: #132840; }
   .source-note a { color: #1a5da9; }
   .hours-strip { display: flex; gap: 28px; margin: 0 0 26px 60px; }
   .hours-strip div { border-left: 3px solid #94b9ef; padding-left: 13px; }
@@ -378,5 +378,10 @@ const schema = {
     .sources-section ul { columns: 2; margin-top: 16px; }
     .sources-section li { font-size: 8pt; }
     .print-url { display: block; border-top: 1px solid #aaa; padding-top: 10px; }
+  }
+  .inside-fastpass { display: inline-block; margin: 0 5px 0 2px; padding: 1px 9px; border-radius: 999px; background: #0a1236; color: var(--gold-2, #f3c64a); font-size: .72rem; font-weight: 800; letter-spacing: .02em; line-height: 1.6; vertical-align: 1px; white-space: nowrap; }
+  .licensing-checklist :global(.checklist-signup p) { color: #132840; }
+  @media print {
+    .inside-fastpass { background: white; color: #111; border: 1px solid #111; }
   }
 </style>

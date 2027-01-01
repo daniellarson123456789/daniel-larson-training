@@ -2,26 +2,41 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import TrustpilotReviews from "../components/TrustpilotReviews.astro";
 import CheckoutNote from "../components/CheckoutNote.astro";
-import PracticeQuestion from "../components/PracticeQuestion.astro";
+import { dbprCourses, dbprId, dbprLine, dbprTitle } from "../data/ceRecord";
+import SampleCarousel from "../components/SampleCarousel.astro";
 import PracticeQuestionScript from "../components/PracticeQuestionScript.astro";
 import { products, salePrice } from "../data/products";
 import { courseOffer } from "../lib/courseOffer";
-import { homeTeaserQuestions } from "../data/sampleQuestions";
 import { site } from "../data/site";
 import { faqPage } from "../lib/seo";
 import "../styles/draft-sales.css";
+import "../styles/fastpass-v6.css";
+import "../styles/home-compact.css";
+import "../styles/wide-packages.css";
+import { salesBuyerFaqs } from "../data/buyerFaqs";
+const pageBuyerFaqs = salesBuyerFaqs.filter((f) => f.q !== "Will completing the FastPass exams satisfy Florida's pre-licensing education requirements and qualify me to take the state exam at Pearson?");
 
-const pageTitle = "Florida Real Estate License Course | Real Estate FastPass";
-const pageDescription = `Get your Florida real estate license fast with FastPass: self-paced, no lesson clock, and three exams built to closely match the Pearson state exam. Pass all three and you’re certified to take it. Course 1 $${salePrice(products.salesCourse1)}, FastPass $${salePrice(products.salesFastPass)}, or FastPass + Post $${salePrice(products.salesFastPassPost)}. One-year access and direct support.`;
-const pricingAnswer = `Course 1 is $${salePrice(products.salesCourse1)}. FastPass is $${salePrice(products.salesFastPass)}. The Full Package, FastPass + Post, is $${salePrice(products.salesFastPassPost)}. Each price is a one-time enrollment payment; state application, fingerprinting, and state-exam fees are separate.`;
-const booksAnswer = "No. All course content is included online. FastPass and the Full Package, FastPass + Post, also include the FastPass Workbook to read online or download as a PDF. Want a printed workbook? Just ask and we'll send one free through Amazon.";
+const pageTitle = "Florida Real Estate School: Online Florida Real Estate Course + Exam Prep | Real Estate FastPass";
+const pageDescription = `Real Estate FastPass, a Daniel Larson Training school, is a Florida real estate school offering an online Florida real estate course: the state-required 63-hour pre-license course, self-paced, with exam prep built in. FastPass $${salePrice(products.salesFastPass)}, Course 1 $${salePrice(products.salesCourse1)}, or FastPass + Post $${salePrice(products.salesFastPassPost)}.`;
+// Dec 18, 2026: on-the-fence questions from keyword research ("is florida real estate school legit", "online vs in person").
+// Shown at the top of the homepage FAQ and added to the same FAQPage JSON-LD.
+const onlineSchoolFaqs = [
+  { q: "Is an online Florida real estate school legit?", a: "Yes. Real Estate FastPass is a Daniel Larson Training school, Florida-licensed school #ZH1002860. Our 63-hour Sales Pre-License course (Course 1) is DBPR-approved as DBPR course #0025287, and finishing it is what qualifies you to take the Florida state exam." },
+  { q: "Online, Zoom, or in-person: which is better?", a: "All three cover the same state-required 63 hours, so the difference is how and when you study. An online course lets you go at your own pace, on your own schedule. FastPass is self-paced with no lesson clock or page timers, so you can move straight to the FastPass exams when you’re ready and finish fast." },
+];
+const booksAnswer = "You don't need one. All course content is included online, and FastPass and FastPass PLUS Post include the FastPass Workbook as a PDF. Want printed copies? Just ask and we'll send them free through Amazon.";
 
 const schema = [
   {
     "@type": "Course",
     "@id": "https://realestatefastpass.com/#course1",
     "name": "Florida 63-Hour Sales Associate Pre-License Course (Course 1)",
-    "description": `Florida 63-hour Sales Associate pre-license education from $${salePrice(products.salesCourse1)}. FastPass adds course certification and exam preparation, audio/video instruction, and 500+ questions and explanations. All packages include one-year access and direct instructor support. Want a printed workbook? Just ask and we'll send one free through Amazon.`,
+    "alternateName": ["Sales FastPass", "Florida real estate license course online", "Florida pre-license course + exam prep", "Florida 63-hour pre-license course", "Florida Sales Associate pre-license course", dbprTitle("0025287")],
+    "courseCode": dbprCourses.salesPre,
+    "identifier": dbprId(dbprCourses.salesPre),
+    "educationalLevel": "Pre-license",
+    "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "Self-paced" },
+    "description": `Sales FastPass ($${salePrice(products.salesFastPass)}) is the Florida 63-hour Sales Associate pre-license course (Course 1) with exam prep built in: three FastPass certification exams in place of the traditional course final, audio/video instruction, and sample questions and answers with explanations. Course 1 with the traditional final and FastPass + Post-Licensing are also offered. All packages include one-year access and direct instructor support. Want a printed workbook? Just ask and we'll send one free through Amazon.`,
     "provider": { "@id": "https://realestatefastpass.com/#organization" },
     "inLanguage": "en-US",
     "offers": [
@@ -42,13 +57,15 @@ const schema = [
     "inLanguage": "en-US"
   },
   faqPage("https://realestatefastpass.com/#faq", [
-    { name: "How much do the Sales licensing packages cost?", text: pricingAnswer },
-    { name: "What is included in the FastPass package?", text: `FastPass is $${salePrice(products.salesFastPass)}. The package includes the DBPR-approved 63-hour Course 1, three FastPass certification exams, Exam Math Basics, 500+ practice questions and explanations, audio ebook review, the FastPass Workbook online and as a PDF, one year of access, and direct support.` },
+    ...onlineSchoolFaqs.map((f) => ({ name: f.q, text: f.a })),
+    ...pageBuyerFaqs.map((f) => ({ name: f.q, text: f.a })),
+    { name: "What is included in the FastPass package?", text: `FastPass is $${salePrice(products.salesFastPass)}. The package includes the DBPR-approved 63-hour Course 1, three FastPass certification exams, Exam Math Basics, sample questions and answers with explanations, audio ebook review, the FastPass Workbook online and as a PDF, one year of access, and direct support.` },
     { name: "How is FastPass different?", text: "FastPass for the Florida Sales Associate license is three certification exams built to closely match the content on the Pearson state exam, used in place of the traditional Course 1 final. Pass all three and you’re certified to take the Florida state exam, so course certification and state-exam prep happen at the same time. Course 1 with the traditional final uses a standard course final instead. FastPass is self-paced, so you take the exams when you’re ready, and you still take the Florida state licensing exam separately." },
+    { name: "What is the 63-hour pre-license course?", text: "It’s Course 1, the Florida Sales Associate pre-license course approved by DBPR. Earning your Course 1 certificate is what qualifies you to take the Florida state exam. FastPass is the complete path most students choose: Course 1 with exam prep and three FastPass certification exams built in. Course 1 is also offered with the traditional final, or as FastPass + Post." },
     { name: "What’s the fastest way to get my Florida real estate license?", text: "The fastest way to get your Florida real estate license with Real Estate FastPass is to work through FastPass at your own pace instead of on a lesson clock. FastPass pairs the self-paced 63-hour Course 1 with three certification exams built to closely match the content on the Pearson state exam, and once you pass all three, you’re certified to take the Florida state exam. There are no page timers or forced lesson stops, so students who already know the material can go straight to the FastPass exams, and the course, workbook, and audio review are there for anything they want to brush up on." },
     { name: "Do I have to sit through 63 hours of timed videos?", text: "No. FastPass for the Florida Sales Associate license is self-paced, with no timed videos, lesson clock, or page timers. Take the three FastPass exams, built to closely match the content on the Pearson state exam, when you’re ready, and once you pass all three, you’re certified to take the Florida state exam. Course 1, the audio review, and the workbook are there for anything you want to review." },
     { name: "Can I just take the FastPass exams when I’m ready?", text: "Yes. FastPass for the Florida Sales Associate license is self-paced, with no lesson clock or page timers, so you can take the three FastPass exams whenever you’re ready. Many students go straight into the exams and use Course 1, the workbook, and the audio review to fill in whatever they still need. Passing all three certifies you to take the Florida state exam, which you still take separately." },
-    { name: "Does FastPass replace the Florida state licensing exam?", text: "No. The Florida state licensing exam is a separate exam administered by Pearson Professional Assessments (formerly Pearson VUE). FastPass is preparation and part of the course-certification path; you still take the state exam separately." },
+    { name: "Does FastPass replace the Florida state licensing exam?", text: "No. The Florida state licensing exam is a separate exam administered by Pearson Professional Assessments. FastPass is preparation and part of the course-certification path; you still take the state exam separately." },
     { name: "How long do I have access?", text: "Course bundles include one year of online access." },
     { name: "Can I contact the school directly?", text: "Yes. Text or email us at 239.471.8500 or daniel@daniellarsontraining.com about the course, exam preparation, or your licensing steps." },
     { name: "Can I get a printed workbook?", text: booksAnswer },
@@ -62,101 +79,206 @@ const schema = [
   canonicalPath="/"
   schema={schema}
 >
-  <div class="draft-sales">
+  <div class="draft-sales lic-style home-compact">
 
     <section class="draft-hero">
-      <div class="wrap draft-hero-grid">
+      <div class="wrap draft-hero-grid hero-dual">
         <div class="draft-hero-intro">
-          <p class="draft-kicker">
-            <span class="draft-brand">{site.name}</span>
-            <span class="draft-school">{site.tagline}</span>
-          </p>
-          <h1>Get your Florida real estate license <em class="fast">Fast</em> with FastPass.</h1>
-          <p class="lead">Self-paced Course 1, with no lesson clock, and three FastPass exams built to closely match the content on the Pearson state exam. Pass all three and you’re certified to take the state exam, so you get certified while you prep for it.</p>
-          <a class="draft-link-more" href="#whats-included">See what’s included <span aria-hidden="true">→</span></a>
+          <h1>Florida Real Estate School: get licensed <em class="fast">Fast</em> online.</h1>
+          <p class="lic-q">What’s the best way to get a Florida real estate license?</p>
+          <p class="lead">Take the state-required <em class="lic-em">63-hour pre-license course</em> with <em class="lic-em">exam prep built in</em>: 1,350+ practice questions and <em class="lic-em">three FastPass exams</em> built to match the Pearson state exam.</p>
+          <a class="draft-link-more" href="#whats-included">See how it works <span aria-hidden="true">→</span></a>
         </div>
         <aside class="draft-hero-panel">
-          <div class="draft-hero-price">${salePrice(products.salesFastPass)}<span>Most popular · one-time enrollment</span></div>
-          <h2>The complete licensing path.</h2>
-          <p>Course 1, FastPass certification exams that mirror the state exam, the workbook, audio review, math basics, and 500 sample questions, plus direct support.</p>
-          <a class="draft-btn primary" data-plan={products.salesFastPass.id} data-placement="hero_panel" href={products.salesFastPass.checkoutUrl} target="_top">Start FastPass — ${salePrice(products.salesFastPass)}</a>
+          <h2>The complete <em>licensing path.</em></h2>
+          <p>The workbook, <em>FastPass Start</em>, and your three <em>FastPass</em> exams. Add <em>PLUS Post</em> to include your 45-hour Sales Post-Licensing.</p>
+          <div class="hero-panel-actions">
+            <a class="draft-btn outline" data-plan={products.salesFastPass.id} data-placement="hero_panel" href={products.salesFastPass.checkoutUrl} target="_top">FastPass — ${salePrice(products.salesFastPass)}</a>
+            <a class="draft-btn primary" data-plan={products.salesFastPassPost.id} data-placement="hero_panel" href={products.salesFastPassPost.checkoutUrl} target="_top">FastPass PLUS Post — ${salePrice(products.salesFastPassPost)}</a>
+          </div>
           <CheckoutNote />
+          <p class="ce-evidence"><Fragment set:html={dbprLine(["0025287", "0025288"])} /></p>
         </aside>
       </div>
     </section>
 
-    <section class="draft-section" id="whats-included">
+
+
+    <section class="fp-trust" id="fp-trust" aria-label="Why students choose Real Estate FastPass">
       <div class="wrap">
-        <p class="draft-eyebrow">What you get</p>
-        <h2>What you get with FastPass</h2>
-        <p class="intro">Here’s what’s included — the complete FastPass bundle.</p>
-        <ol class="draft-bundle">
-          <li id="include-course-1">
-            <span class="num">1</span>
-            <div>
-              <h3>Course 1 (DBPR-approved 63-hour)</h3>
-              <p>The required Florida Sales Associate pre-license course.</p>
-            </div>
+        <ul class="fp-trust-badges">
+          <li>
+            <span class="fp-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <strong>Florida&#8209;licensed school</strong>
+            <span>School #ZH1002860</span>
           </li>
-          <li id="include-fastpass-start">
-            <span class="num">2</span>
-            <div>
-              <h3>FastPass Start</h3>
-              <p>A clear starting point so you know how to move through the course and certification path.</p>
-            </div>
+          <li>
+            <span class="fp-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4M4 10h16M9 14.5l2 2 4-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <strong>1 year of access</strong>
+            <span>On every course</span>
           </li>
-          <li id="include-workbook">
-            <span class="num">3</span>
-            <div>
-              <h3>FastPass Workbook (online + PDF)</h3>
-              <p>Read it in your course or download the PDF to study offline. Want a printed workbook? Just ask and we&apos;ll send one free through Amazon.</p>
-            </div>
+          <li>
+            <span class="fp-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 3v5h5M9.5 13h7M9.5 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <strong>Certified by passing Pearson&#8209;style exams</strong>
+            <span>Certificate ready instantly</span>
           </li>
-          <li id="include-certification">
-            <span class="num">4</span>
-            <div>
-              <h3>FastPass Certification (three certification exams)</h3>
-              <p>Three FastPass certification exams that mirror the state exam, in place of the traditional course final. Certification and exam prep happen together.</p>
-            </div>
+          <li>
+            <span class="fp-trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9.2V13l2.6 1.8M9 3.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <strong>No lesson or page timers</strong>
+            <span>Reported to DBPR in minutes for post and CE</span>
           </li>
-          <li id="include-audio">
-            <span class="num">5</span>
-            <div>
-              <h3>Audio Ebook Review</h3>
-              <p>Listen through the review when you can’t sit down with the workbook.</p>
-            </div>
-          </li>
-          <li id="include-math">
-            <span class="num">6</span>
-            <div>
-              <h3>Exam Math Basics</h3>
-              <p>The math you’ll need for the course and the state exam, explained clearly.</p>
-            </div>
-          </li>
-          <li id="include-sample-questions">
-            <span class="num">7</span>
-            <div>
-              <h3>500 Sample Q&amp;A with explanations</h3>
-              <p>Practice questions with answers and explanations, so you can see why an answer is right.</p>
-            </div>
-          </li>
-          <li id="include-access">
-            <span class="num">8</span>
-            <div>
-              <h3>One year of access</h3>
-              <p>Your FastPass enrollment includes one year of online access.</p>
-            </div>
-          </li>
-          <li id="include-support">
-            <span class="num">9</span>
-            <div>
-              <h3>Direct support</h3>
-              <p>Text or email us when you get stuck. There is no call center.</p>
-            </div>
-          </li>
-        </ol>
+        </ul>
       </div>
     </section>
+    <section class="draft-section" id="pricing">
+      <div class="wrap">
+        <p class="draft-eyebrow">Pricing</p>
+        <h2>Choose your <em>Sales licensing</em> package</h2>
+        <p class="intro"><em class="lic-em">FastPass</em> is the complete path most students choose.</p>
+        <div class="price-grid four broker-rows">
+                    <article class="price-card sx-card bk-row">
+            <div class="bk-buy">
+              <div class="bk-head">
+                <h3>Course 1 + Traditional Final</h3>
+              </div>
+              <div class="bk-price-row"><div class="price">${salePrice(products.salesCourse1)}</div></div>
+              <div class="bk-cta-row"><a class="draft-btn sx-btn navy" data-plan={products.salesCourse1.id} data-placement="pricing_card" href={products.salesCourse1.checkoutUrl} target="_top">Enroll — ${salePrice(products.salesCourse1)}</a></div>
+              <CheckoutNote />
+              <p class="ce-evidence"><Fragment set:html={dbprLine(["0025287"])} /></p>
+            </div>
+            <ul class="sx-list bk-list">
+                <li>State-required 63-hour <em class="lic-em">Course 1</em></li>
+                <li>Self-paced online</li>
+                <li>Finished with the traditional course final exam</li>
+                <li>1 year of access</li>
+              </ul>
+          </article>
+                    <article class="price-card popular sx-card bk-row best">
+            <span class="price-badge sx-flag bk-flag">MOST POPULAR</span>
+            <div class="bk-buy">
+              <div class="bk-head">
+                <h3><em class="lic-em">FastPass</em></h3>
+                <p class="v6-lead bk-name">Get certified and ready for the state exam.</p>
+              </div>
+              <div class="bk-price-row"><div class="price">${salePrice(products.salesFastPass)}</div><p class="v6-one">One-time · one year of access</p></div>
+              <div class="bk-cta-row"><a class="draft-btn sx-btn primary" data-plan={products.salesFastPass.id} data-placement="pricing_card" href={products.salesFastPass.checkoutUrl} target="_top">Start FastPass — ${salePrice(products.salesFastPass)}</a></div>
+              <CheckoutNote />
+              <p class="ce-evidence"><Fragment set:html={dbprLine(["0025287"])} /></p>
+            </div>
+            <ul class="sx-list bk-list">
+              <li><em class="lic-em">FastPass Workbook</em>—online and PDF, printed free on request</li>
+              <li><em class="lic-em">FastPass Start</em>—your starting point</li>
+              <li><em class="lic-em">FastPass</em>—three certification exams</li>
+              <li>Bonus extras and 1,350+ practice questions</li>
+            </ul>
+          </article>
+                    <article class="price-card sx-card bk-row">
+            <span class="price-badge sx-flag bk-flag">BEST VALUE</span>
+            <div class="bk-buy">
+              <div class="bk-head">
+                <h3><em class="lic-em">FastPass PLUS Post</em></h3>
+                <p class="v6-lead bk-name">Everything through your first renewal.</p>
+              </div>
+              <div class="bk-price-row"><div class="price">${salePrice(products.salesFastPassPost)}</div><p class="v6-one">One-time · one checkout</p></div>
+              <div class="bk-cta-row"><a class="draft-btn sx-btn navy" data-plan={products.salesFastPassPost.id} data-placement="pricing_card" href={products.salesFastPassPost.checkoutUrl} target="_top">Start PLUS Post — ${salePrice(products.salesFastPassPost)}</a></div>
+              <CheckoutNote />
+              <p class="ce-evidence"><Fragment set:html={dbprLine(["0025287", "0025288"])} /></p>
+            </div>
+            <ul class="sx-list bk-list">
+              <li>Everything in <em class="lic-em">FastPass</em>, bonus included</li>
+              <li>45-hour <em class="lic-em">Sales Post-Licensing</em>—required before your first renewal</li>
+              <li>Enrolled at the same checkout—Post is ${products.salesFastPassPost.price - products.salesFastPass.price} here, ${salePrice(products.salesPost)} on its own</li>
+            </ul>
+          </article>
+                    <article class="price-card quiet sx-card bk-row">
+            <div class="bk-buy">
+              <div class="bk-head">
+                <p class="quiet-eyebrow">Already certified to test?</p>
+            <h3><em class="lic-em">Sales Exam Prep</em></h3>
+              </div>
+              <div class="bk-price-row"><div class="price">${salePrice(products.salesExamPrep)}</div></div>
+              <div class="bk-cta-row"><a class="draft-btn sx-btn outline" data-placement="pricing_card_quiet" href="/exam-prep/">See exam prep <span aria-hidden="true">→</span></a></div>
+            </div>
+            <ul class="sx-list bk-list">
+                <li>For students who finished <em class="lic-em">Course 1</em></li>
+                <li>The workbook</li>
+                <li><em class="lic-em">FastPass Exam Prep</em></li>
+                <li>1 year of access</li>
+              </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="draft-section soft" id="whats-included">
+      <div class="wrap">
+        <p class="draft-eyebrow">How it works</p>
+        <h2>What’s in your <em>bundle</em></h2>
+        <p class="intro">These are the same tiles you’ll see in your student portal. Start with 1.</p>
+        <div class="v6-tiles v6-tiles-buy">
+          <article class="v6-tile" id="include-workbook">
+            <img src="/course-tiles/sales-workbook.jpg" alt="FastPass Workbook" width="600" height="328" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>1 · Study here</h3><p>Your <em class="lic-em">FastPass Workbook</em>, online or PDF. Printed copy ships free.</p></div>
+          </article>
+          <article class="v6-tile" id="include-fastpass-start">
+            <img src="/course-tiles/sales-start.jpg" alt="Start Here — FastPass Start" width="600" height="330" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>2 · Start today</h3><p><em class="lic-em">FastPass Start</em> walks you through getting set up.</p></div>
+          </article>
+          <article class="v6-tile" id="include-certification">
+            <img src="/course-tiles/sales-fastpass.jpg" alt="FastPass Certification" width="600" height="330" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>3 · Certified to test</h3><p>Pass 3 <em class="lic-em">FastPass</em> exams. Print your certificate instantly.</p></div>
+          </article>
+        </div>
+        <p class="v6-combo wide v6-combo-gold v6-combo-buy"><span><strong>Study. Pass FastPass. Take the state exam.</strong></span><a class="v6-xbuy v6-tbuy" data-plan={products.salesFastPass.id} data-placement="tile_card" href={products.salesFastPass.checkoutUrl} target="_top">Get FastPass — ${salePrice(products.salesFastPass)} <span aria-hidden="true">→</span></a></p>
+        <div class="v6-bonus wide v6-bonus-short" id="include-bonus">
+          <strong>Bonus, included free</strong>
+          <div class="v6-xtiles">
+            <div><img src="/course-tiles/sales-course1.jpg" alt="Course 1 Sales Licensing" width="600" height="330" loading="lazy" decoding="async" /><span><em class="lic-em">Course 1</em>—the complete 63-hour lessons</span></div>
+            <div><img src="/course-tiles/sales-audio.jpg" alt="Audio Review" width="600" height="331" loading="lazy" decoding="async" /><span><em class="lic-em">Audio Ebook Review</em></span></div>
+            <div><img src="/course-tiles/sales-math.jpg" alt="Exam Math" width="600" height="330" loading="lazy" decoding="async" /><span><em class="lic-em">Exam Math Basics</em></span></div>
+            <div><img src="/course-tiles/sales-sample.jpg" alt="500 Sample Q&amp;A" width="600" height="330" loading="lazy" decoding="async" /><span>500 Sample Q+A, with answers</span></div>
+            <div><img src="/course-tiles/sales-post.jpg" alt="Sales Post-Licensing" width="600" height="330" loading="lazy" decoding="async" /><span><em class="lic-em">Sales Post-Licensing</em> — <strong>PLUS Post only</strong></span><a class="v6-xbuy" data-plan={products.salesFastPassPost.id} data-placement="bonus_tile" href={products.salesFastPassPost.checkoutUrl} target="_top">Get PLUS Post — ${salePrice(products.salesFastPassPost)} <span aria-hidden="true">→</span></a></div>
+          </div>
+        </div>
+        <p class="v6-ship"><strong>Printed books:</strong> everything is included online. Prefer print? <a href="sms:+12394718500">Text</a> or <a href="mailto:daniel@daniellarsontraining.com">email</a> your name, shipping address and course, and we’ll send your books free.</p>
+      </div>
+    </section>
+
+    <section class="draft-section lic-answer" id="how-to-get-licensed">
+      <div class="wrap">
+        <p class="draft-eyebrow">How you get licensed</p>
+        <h2>Your steps to a <em>Florida real estate license</em></h2>
+        <p class="intro">Here’s how you get licensed, and which course in your bundle covers each step.</p>
+        <p class="scroll-hint v6-scroll-hint">Swipe to see every step <span aria-hidden="true">→</span></p>
+        <div class="compare-wrap v6-matrix-wrap" tabindex="0" role="region" aria-label="Sales licensing steps and the course that covers each, scrolls sideways on small screens">
+          <table class="compare-table v6-matrix">
+            <caption class="compare-sr">Sales licensing steps and the course that covers each</caption>
+            <thead><tr><th scope="col">Course in your bundle</th><th scope="col">Apply</th><th scope="col">Fingerprints</th><th scope="col">Study</th><th scope="col" class="best">State Exam Certification</th><th scope="col" class="renew">License Renewal<small>Post-Licensing</small></th></tr></thead>
+            <tbody>
+            <tr class="core"><th scope="row"><span class="v6-nm">1&nbsp;·&nbsp;<em class="lic-em">FastPass Workbook</em></span><span class="v6-ft">Fast Track</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="core"><th scope="row"><span class="v6-nm">2&nbsp;·&nbsp;<em class="lic-em">FastPass Start</em></span></th><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="core"><th scope="row"><span class="v6-nm">3&nbsp;·&nbsp;<em class="lic-em">FastPass</em></span><span class="v6-ft">Fast Track</span><a class="v6-rowbuy" data-plan={products.salesFastPass.id} data-placement="grid_row" href={products.salesFastPass.checkoutUrl} target="_top">Get FastPass — ${salePrice(products.salesFastPass)} <span aria-hidden="true">→</span></a></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="yes best"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="group"><th scope="rowgroup" colspan="6"><span>All other content is bonus</span></th></tr>
+            <tr class="bonus"><th scope="row"><em class="lic-em">Course 1</em><span class="v6-lf">Long-Form</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="bonus"><th scope="row"><em class="lic-em">Audio Review</em><span class="v6-lf">Long-Form</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="bonus"><th scope="row"><em class="lic-em">Exam Math</em><span class="v6-lf">Long-Form</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="bonus"><th scope="row">500 Sample Q&amp;A<span class="v6-lf">Long-Form</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="group post"><th scope="rowgroup" colspan="6"><span>Included with PLUS Post</span></th></tr>
+            <tr class="post"><th scope="row"><em class="lic-em">Sales Post-Licensing (45 hours)</em><span class="v6-pp">PLUS Post</span><small class="v6-pp-note">Only if you bought PLUS Post</small><a class="v6-rowbuy pp" data-plan={products.salesFastPassPost.id} data-placement="grid_row" href={products.salesFastPassPost.checkoutUrl} target="_top">Get PLUS Post — ${salePrice(products.salesFastPassPost)} <span aria-hidden="true">→</span></a></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered with PLUS Post</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lic-fine">DBPR’s standard requirements include being at least 18, holding a high school diploma or equivalent, and having a U.S. Social Security number. <a href="/license-guides/how-to-get-florida-real-estate-license/">Full guide: how to get a Florida real estate license <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <SampleCarousel />
+
+    <div class="wrap">
+      <p class="exam-prep-line">Already finished Course 1 elsewhere? <a href="/exam-prep/">Exam prep only — ${salePrice(products.salesExamPrep)}</a></p>
+    </div>
+
+    <TrustpilotReviews context="school" />
 
     <section class="draft-section navy" id="why-daniel">
       <div class="wrap why-grid">
@@ -174,70 +296,36 @@ const schema = [
       </div>
     </section>
 
-    <section class="draft-section soft" id="pricing">
+    <section class="draft-section" id="after-licensing" aria-labelledby="after-licensing-title">
       <div class="wrap">
-        <p class="draft-eyebrow">Pricing</p>
-        <h2>Choose your Sales licensing package</h2>
-        <p class="intro">Three options. FastPass is the complete path most students choose.</p>
-        <div class="price-grid">
-          <article class="price-card">
-            <h3>Course 1 + Traditional Final</h3>
-            <div class="price">${salePrice(products.salesCourse1)}</div>
-            <p class="note">FastPass gets you certified and ready for the state exam at the same time, for just $80 more.</p>
-            <a class="draft-btn navy" data-plan={products.salesCourse1.id} data-placement="pricing_card" href={products.salesCourse1.checkoutUrl} target="_top">Enroll — ${salePrice(products.salesCourse1)}</a>
-            <CheckoutNote />
-          </article>
-          <article class="price-card popular">
-            <span class="price-badge">MOST POPULAR</span>
-            <h3>FastPass</h3>
-            <div class="price">${salePrice(products.salesFastPass)}</div>
-            <p class="note">The full FastPass bundle: Course 1, certification exams that mirror the state exam, workbook, audio review, math basics, and 500 sample questions. Certification and exam prep happen together. Want a printed workbook? Just ask and we&apos;ll send one free through Amazon.</p>
-            <a class="draft-btn primary" data-plan={products.salesFastPass.id} data-placement="pricing_card" href={products.salesFastPass.checkoutUrl} target="_top">Start FastPass — ${salePrice(products.salesFastPass)}</a>
-            <CheckoutNote />
-          </article>
-          <article class="price-card">
-            <h3>FastPass + Post</h3>
-            <div class="price">${salePrice(products.salesFastPassPost)}</div>
-            <p class="note">Best value: your required Post-Licensing course is included at a bundle price, ready for when you&apos;re licensed, before your first renewal.</p>
-            <a class="draft-btn navy" data-plan={products.salesFastPassPost.id} data-placement="pricing_card" href={products.salesFastPassPost.checkoutUrl} target="_top">Enroll — ${salePrice(products.salesFastPassPost)}</a>
-            <CheckoutNote />
-          </article>
+        <p class="draft-eyebrow">After you’re licensed</p>
+        <h2 id="after-licensing-title">Already <em>licensed?</em></h2>
+        <p class="intro">Real Estate FastPass also covers what comes after the license. Florida licensees take Post-Licensing before the first renewal and 14 hours of continuing education for each renewal after that. Both are online and self-paced with no page timers, and we report your completion to DBPR.</p>
+        <div class="draft-feature-grid">
+          <article class="draft-feature"><h3>Post-Licensing (first renewal)</h3><p>45 hours for sales associates and 60 hours for brokers, required before your first license renewal. <a href="/post-licensing/">See Post-Licensing</a></p></article>
+          <article class="draft-feature"><h3>14-hour continuing education</h3><p>3 hours Core Law, 3 hours Ethics and Business Practices, and 8 hours specialty education for every renewal after the first. ${salePrice(products.ce14)}. <a href="/14ce/">See 14-hour CE</a></p></article>
+          <article class="draft-feature"><h3>Broker license</h3><p>The 72-hour broker pre-license course with exam prep built in, for licensees who qualify for the broker exam. <a href="/broker-licensing/">See the broker course</a></p></article>
+          <article class="draft-feature"><h3>Broker Post-Licensing</h3><p>Skip your first 14-hour CE: get your broker license, and the 60-hour Broker Post-Licensing counts instead. ${salePrice(products.brokerPost)}. <a href="/post-licensing/#broker-post">See Broker Post-Licensing</a></p></article>
         </div>
+        <p class="lic-fine">Not sure which one you need? <a href="/license-guides/post-licensing-vs-ce/">Post-Licensing or CE: which do I need?</a> · <a href="/license-guides/how-to-choose-a-florida-online-real-estate-school/">How to choose a Florida online real estate school</a></p>
+        <p class="lic-fine">Licensed in another state? <a href="/mutual-recognition/">See Florida mutual recognition.</a></p>
       </div>
     </section>
-
-    <TrustpilotReviews context="school" />
-
-    <section class="draft-section" id="sample-questions">
-      <div class="wrap">
-        <p class="draft-eyebrow">Try it</p>
-        <h2>Sample questions</h2>
-        <p class="intro">Three real practice questions from the course. Choose an answer or reveal it — no account required.</p>
-        <div class="teaser-grid">
-          {homeTeaserQuestions.map((item) => <PracticeQuestion item={item} />)}
-        </div>
-        <div class="teaser-cta">
-          <a class="draft-btn primary" href="/sample-questions/">Try more sample questions</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="wrap">
-      <p class="exam-prep-line">Already finished Course 1 elsewhere? <a href="/exam-prep/">Exam prep only — $130</a></p>
-    </div>
 
     <section class="draft-section soft" id="faq">
       <div class="wrap">
         <p class="draft-eyebrow">Questions</p>
         <h2>Florida Real Estate Licensing FAQ</h2>
-        <div class="faq-list">
-          <details><summary>How much do the Sales licensing packages cost?</summary><p>{pricingAnswer}</p></details>
-          <details><summary>What is included in the FastPass package?</summary><p>FastPass is ${salePrice(products.salesFastPass)}. The package includes the DBPR-approved 63-hour Course 1, three FastPass certification exams, Exam Math Basics, 500+ practice questions and explanations, audio ebook review, the FastPass Workbook online and as a PDF, one year of access, and direct support.</p></details>
+        <div class="faq-list faq-two">
+          {onlineSchoolFaqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+          {pageBuyerFaqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+          <details><summary>What is included in the FastPass package?</summary><p>FastPass is ${salePrice(products.salesFastPass)}. The package includes the DBPR-approved 63-hour Course 1, three FastPass certification exams, Exam Math Basics, sample questions and answers with explanations, audio ebook review, the FastPass Workbook online and as a PDF, one year of access, and direct support.</p></details>
           <details><summary>How is FastPass different?</summary><p>FastPass for the Florida Sales Associate license is three certification exams built to closely match the content on the Pearson state exam, used in place of the traditional Course 1 final. Pass all three and you’re certified to take the Florida state exam, so course certification and state-exam prep happen at the same time. Course 1 with the traditional final uses a standard course final instead. FastPass is self-paced, so you take the exams when you’re ready, and you still take the Florida state licensing exam separately.</p></details>
+          <details><summary>What is the 63-hour pre-license course?</summary><p>It’s Course 1, the Florida Sales Associate pre-license course approved by DBPR. Earning your Course 1 certificate is what qualifies you to take the Florida state exam. FastPass is the complete path most students choose: Course 1 with exam prep and three FastPass certification exams built in. Course 1 is also offered with the traditional final, or as FastPass + Post.</p></details>
           <details><summary>What’s the fastest way to get my Florida real estate license?</summary><p>The fastest way to get your Florida real estate license with Real Estate FastPass is to work through FastPass at your own pace instead of on a lesson clock. FastPass pairs the self-paced 63-hour Course 1 with three certification exams built to closely match the content on the Pearson state exam, and once you pass all three, you’re certified to take the Florida state exam. There are no page timers or forced lesson stops, so students who already know the material can go straight to the FastPass exams, and the course, workbook, and audio review are there for anything they want to brush up on.</p></details>
           <details><summary>Do I have to sit through 63 hours of timed videos?</summary><p>No. FastPass for the Florida Sales Associate license is self-paced, with no timed videos, lesson clock, or page timers. Take the three FastPass exams, built to closely match the content on the Pearson state exam, when you’re ready, and once you pass all three, you’re certified to take the Florida state exam. Course 1, the audio review, and the workbook are there for anything you want to review.</p></details>
           <details><summary>Can I just take the FastPass exams when I’m ready?</summary><p>Yes. FastPass for the Florida Sales Associate license is self-paced, with no lesson clock or page timers, so you can take the three FastPass exams whenever you’re ready. Many students go straight into the exams and use Course 1, the workbook, and the audio review to fill in whatever they still need. Passing all three certifies you to take the Florida state exam, which you still take separately.</p></details>
-          <details><summary>Does FastPass replace the Florida state licensing exam?</summary><p>No. The Florida state licensing exam is a separate exam administered by <a href="https://www.pearsonvue.com/us/en/fl/dbpr.html" rel="noopener" target="_blank">Pearson Professional Assessments</a> (formerly Pearson VUE). FastPass is preparation and part of the course-certification path; you still take the state exam separately.</p></details>
+          <details><summary>Does FastPass replace the Florida state licensing exam?</summary><p>No. The Florida state licensing exam is a separate exam administered by <a href="https://www.pearsonvue.com/us/en/fl/dbpr.html" rel="noopener" target="_blank">Pearson Professional Assessments</a>. FastPass is preparation and part of the course-certification path; you still take the state exam separately.</p></details>
           <details><summary>How long do I have access?</summary><p>Course bundles include one year of online access.</p></details>
           <details><summary>Can I contact the school directly?</summary><p>Yes. Text or email us at <a href="sms:+12394718500">239.471.8500</a> or <a href="mailto:daniel@daniellarsontraining.com">daniel@daniellarsontraining.com</a> about the course, exam preparation, or your licensing steps.</p></details>
           <details><summary>Can I get a printed workbook?</summary><p>{booksAnswer}</p></details>
@@ -247,11 +335,17 @@ const schema = [
 
     <section class="draft-section navy final-cta">
       <div class="wrap">
-        <h2>Ready to get your Florida real estate license?</h2>
-        <span class="checkout-cta">
-          <a class="draft-btn primary" data-plan={products.salesFastPass.id} data-placement="final_cta" href={products.salesFastPass.checkoutUrl} target="_top">Start FastPass — ${salePrice(products.salesFastPass)}</a>
-          <CheckoutNote />
-        </span>
+        <h2>Ready to get your <em>Florida real estate license?</em></h2>
+        <div class="draft-hero-actions" style="justify-content:center;">
+          <span class="checkout-cta">
+            <a class="draft-btn primary" data-plan={products.salesFastPass.id} data-placement="final_cta" href={products.salesFastPass.checkoutUrl} target="_top">FastPass — ${salePrice(products.salesFastPass)}</a>
+            <CheckoutNote />
+          </span>
+          <span class="checkout-cta">
+            <a class="draft-btn primary" style="background:#fff;color:#0a1236;" data-plan={products.salesFastPassPost.id} data-placement="final_cta" href={products.salesFastPassPost.checkoutUrl} target="_top">FastPass PLUS Post — ${salePrice(products.salesFastPassPost)}</a>
+            <CheckoutNote />
+          </span>
+        </div>
       </div>
     </section>
 

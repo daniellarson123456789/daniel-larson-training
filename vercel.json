@@ -1,9 +1,5 @@
 {
-  "git": {
-    "deploymentEnabled": {
-      "main": false
-    }
-  },
+  "trailingSlash": true,
   "redirects": [
     {
       "source": "/:path*",
@@ -35,6 +31,196 @@
     {
       "source": "/post/how-to-get-your-florida-real-estate-license-in-2025-a-step-by-step-guide/",
       "destination": "/license-guides/how-to-get-florida-real-estate-license/",
+      "permanent": true
+    },
+    {
+      "source": "/post/steps-to-getting-your-florida-real-estate-license",
+      "destination": "/license-guides/getting-licensed/",
+      "permanent": true
+    },
+    {
+      "source": "/post/steps-to-getting-your-florida-real-estate-license/",
+      "destination": "/license-guides/getting-licensed/",
+      "permanent": true
+    },
+    {
+      "source": "/post/real-estate-license-steps-florida-your-guide-to-getting-licensed",
+      "destination": "/license-guides/getting-licensed/",
+      "permanent": true
+    },
+    {
+      "source": "/post/real-estate-license-steps-florida-your-guide-to-getting-licensed/",
+      "destination": "/license-guides/getting-licensed/",
+      "permanent": true
+    },
+    {
+      "source": "/post/florida-real-estate-licensing-rules-demystified",
+      "destination": "/license-guides/getting-licensed/",
+      "permanent": true
+    },
+    {
+      "source": "/post/florida-real-estate-licensing-rules-demystified/",
+      "destination": "/license-guides/getting-licensed/",
+      "permanent": true
+    },
+    {
+      "source": "/post/your-ultimate-real-estate-license-checklist-key-florida-real-estate-license-requirements",
+      "destination": "/licensing-checklist/",
+      "permanent": true
+    },
+    {
+      "source": "/post/your-ultimate-real-estate-license-checklist-key-florida-real-estate-license-requirements/",
+      "destination": "/licensing-checklist/",
+      "permanent": true
+    },
+    {
+      "source": "/post/unlocking-success-the-online-pre-licensing-benefits-for-florida-real-estate",
+      "destination": "/florida-sales-associate-exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/unlocking-success-the-online-pre-licensing-benefits-for-florida-real-estate/",
+      "destination": "/florida-sales-associate-exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/florida-real-estate-exam-question-types-a-clear-guide-to-passing-with-confidence",
+      "destination": "/sample-questions/",
+      "permanent": true
+    },
+    {
+      "source": "/post/florida-real-estate-exam-question-types-a-clear-guide-to-passing-with-confidence/",
+      "destination": "/sample-questions/",
+      "permanent": true
+    },
+    {
+      "source": "/post/explore-effective-florida-real-estate-test-practice-tips",
+      "destination": "/sample-questions/",
+      "permanent": true
+    },
+    {
+      "source": "/post/explore-effective-florida-real-estate-test-practice-tips/",
+      "destination": "/sample-questions/",
+      "permanent": true
+    },
+    {
+      "source": "/post/florida-real-estate-exam-questions-answered-common-exam-questions-review",
+      "destination": "/sample-questions/",
+      "permanent": true
+    },
+    {
+      "source": "/post/florida-real-estate-exam-questions-answered-common-exam-questions-review/",
+      "destination": "/sample-questions/",
+      "permanent": true
+    },
+    {
+      "source": "/post/common-questions-florida-real-estate-your-guide-to-the-exam",
+      "destination": "/license-guides/course-and-state-exam/",
+      "permanent": true
+    },
+    {
+      "source": "/post/common-questions-florida-real-estate-your-guide-to-the-exam/",
+      "destination": "/license-guides/course-and-state-exam/",
+      "permanent": true
+    },
+    {
+      "source": "/post/stop-the-math-freak-out",
+      "destination": "/license-guides/florida-real-estate-math/",
+      "permanent": true
+    },
+    {
+      "source": "/post/stop-the-math-freak-out/",
+      "destination": "/license-guides/florida-real-estate-math/",
+      "permanent": true
+    },
+    {
+      "source": "/post/real-estate-exam-difficulty-how-tough-is-the-florida-real-estate-exam",
+      "destination": "/license-guides/florida-real-estate-exam-pass-rates/",
+      "permanent": true
+    },
+    {
+      "source": "/post/real-estate-exam-difficulty-how-tough-is-the-florida-real-estate-exam/",
+      "destination": "/license-guides/florida-real-estate-exam-pass-rates/",
+      "permanent": true
+    },
+    {
+      "source": "/post/assessing-the-florida-real-estate-exam-difficulty-what-you-need-to-know",
+      "destination": "/license-guides/florida-real-estate-exam-pass-rates/",
+      "permanent": true
+    },
+    {
+      "source": "/post/assessing-the-florida-real-estate-exam-difficulty-what-you-need-to-know/",
+      "destination": "/license-guides/florida-real-estate-exam-pass-rates/",
+      "permanent": true
+    },
+    {
+      "source": "/post/convenient-real-estate-exam-prep-audio-your-key-to-passing-fast",
+      "destination": "/exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/convenient-real-estate-exam-prep-audio-your-key-to-passing-fast/",
+      "destination": "/exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/download-real-estate-exam-prep-audio-files-for-faster-learning",
+      "destination": "/exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/download-real-estate-exam-prep-audio-files-for-faster-learning/",
+      "destination": "/exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/audio-study-guides-real-estate-using-audio-downloads-for-real-estate-exam-prep",
+      "destination": "/exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/audio-study-guides-real-estate-using-audio-downloads-for-real-estate-exam-prep/",
+      "destination": "/exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/real-estate-exam-prep-with-audio-guides-for-real-estate-exams",
+      "destination": "/exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/real-estate-exam-prep-with-audio-guides-for-real-estate-exams/",
+      "destination": "/exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/effective-study-methods-for-florida-exam-the-best-ways-to-study-for-the-florida-real-estate-exam",
+      "destination": "/exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/effective-study-methods-for-florida-exam-the-best-ways-to-study-for-the-florida-real-estate-exam/",
+      "destination": "/exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/top-strategies-to-study-for-the-florida-real-estate-exam-study-tips-florida-real-estate",
+      "destination": "/exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/top-strategies-to-study-for-the-florida-real-estate-exam-study-tips-florida-real-estate/",
+      "destination": "/exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/best-real-estate-study-tips-for-the-florida-real-estate-exam",
+      "destination": "/exam-prep/",
+      "permanent": true
+    },
+    {
+      "source": "/post/best-real-estate-study-tips-for-the-florida-real-estate-exam/",
+      "destination": "/exam-prep/",
       "permanent": true
     },
     {
@@ -213,6 +399,16 @@
       "permanent": true
     },
     {
+      "source": "/partner-launchpad",
+      "destination": "/broker-connection/",
+      "permanent": true
+    },
+    {
+      "source": "/partner-launchpad/",
+      "destination": "/broker-connection/",
+      "permanent": true
+    },
+    {
       "source": "/find-a-broker",
       "destination": "/broker-connection/",
       "permanent": true
@@ -336,8 +532,316 @@
       "statusCode": 301
     },
     {
+      "source": "/exam-prep",
+      "destination": "https://realestatefastpass.com/exam-prep/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/exam-prep/",
+      "destination": "https://realestatefastpass.com/exam-prep/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/florida-sales-associate-exam-prep",
+      "destination": "https://realestatefastpass.com/florida-sales-associate-exam-prep/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/florida-sales-associate-exam-prep/",
+      "destination": "https://realestatefastpass.com/florida-sales-associate-exam-prep/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/florida-broker-exam-prep",
+      "destination": "https://realestatefastpass.com/florida-broker-exam-prep/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/florida-broker-exam-prep/",
+      "destination": "https://realestatefastpass.com/florida-broker-exam-prep/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/broker-licensing",
+      "destination": "https://realestatefastpass.com/broker-licensing/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/broker-licensing/",
+      "destination": "https://realestatefastpass.com/broker-licensing/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "https://realestatefastpass.com/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/about/",
+      "destination": "https://realestatefastpass.com/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/14ce",
+      "destination": "https://realestatefastpass.com/14ce/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/14ce/",
+      "destination": "https://realestatefastpass.com/14ce/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/sample-questions",
+      "destination": "https://realestatefastpass.com/sample-questions/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/sample-questions/",
+      "destination": "https://realestatefastpass.com/sample-questions/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/broker-connection",
+      "destination": "https://realestatefastpass.com/broker-connection/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/broker-connection/",
+      "destination": "https://realestatefastpass.com/broker-connection/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "https://realestatefastpass.com/refund-policy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/refund-policy/",
+      "destination": "https://realestatefastpass.com/refund-policy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/licensing-checklist",
+      "destination": "https://realestatefastpass.com/licensing-checklist/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/licensing-checklist/",
+      "destination": "https://realestatefastpass.com/licensing-checklist/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/course-portal",
+      "destination": "https://realestatefastpass.com/course-portal/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/course-portal/",
+      "destination": "https://realestatefastpass.com/course-portal/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/email-signup-privacy",
+      "destination": "https://realestatefastpass.com/email-signup-privacy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/email-signup-privacy/",
+      "destination": "https://realestatefastpass.com/email-signup-privacy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://realestatefastpass.com/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "https://realestatefastpass.com/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/llms-full.txt",
+      "destination": "https://realestatefastpass.com/llms-full.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "https://realestatefastpass.com/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
-      "destination": "https://realestatefastpass.com/:path*",
+      "destination": "https://realestatefastpass.com/license-guides/",
       "has": [
         {
           "type": "host",
@@ -380,8 +884,316 @@
       "statusCode": 301
     },
     {
+      "source": "/exam-prep",
+      "destination": "https://realestatefastpass.com/exam-prep/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/exam-prep/",
+      "destination": "https://realestatefastpass.com/exam-prep/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/florida-sales-associate-exam-prep",
+      "destination": "https://realestatefastpass.com/florida-sales-associate-exam-prep/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/florida-sales-associate-exam-prep/",
+      "destination": "https://realestatefastpass.com/florida-sales-associate-exam-prep/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/florida-broker-exam-prep",
+      "destination": "https://realestatefastpass.com/florida-broker-exam-prep/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/florida-broker-exam-prep/",
+      "destination": "https://realestatefastpass.com/florida-broker-exam-prep/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/broker-licensing",
+      "destination": "https://realestatefastpass.com/broker-licensing/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/broker-licensing/",
+      "destination": "https://realestatefastpass.com/broker-licensing/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "https://realestatefastpass.com/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/about/",
+      "destination": "https://realestatefastpass.com/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/14ce",
+      "destination": "https://realestatefastpass.com/14ce/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/14ce/",
+      "destination": "https://realestatefastpass.com/14ce/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/sample-questions",
+      "destination": "https://realestatefastpass.com/sample-questions/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/sample-questions/",
+      "destination": "https://realestatefastpass.com/sample-questions/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/broker-connection",
+      "destination": "https://realestatefastpass.com/broker-connection/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/broker-connection/",
+      "destination": "https://realestatefastpass.com/broker-connection/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "https://realestatefastpass.com/refund-policy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/refund-policy/",
+      "destination": "https://realestatefastpass.com/refund-policy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/licensing-checklist",
+      "destination": "https://realestatefastpass.com/licensing-checklist/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/licensing-checklist/",
+      "destination": "https://realestatefastpass.com/licensing-checklist/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/course-portal",
+      "destination": "https://realestatefastpass.com/course-portal/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/course-portal/",
+      "destination": "https://realestatefastpass.com/course-portal/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/email-signup-privacy",
+      "destination": "https://realestatefastpass.com/email-signup-privacy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/email-signup-privacy/",
+      "destination": "https://realestatefastpass.com/email-signup-privacy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://realestatefastpass.com/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "https://realestatefastpass.com/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/llms-full.txt",
+      "destination": "https://realestatefastpass.com/llms-full.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "https://realestatefastpass.com/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.flrealestatelicenseguide.com"
+        }
+      ],
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
-      "destination": "https://realestatefastpass.com/:path*",
+      "destination": "https://realestatefastpass.com/license-guides/",
       "has": [
         {
           "type": "host",

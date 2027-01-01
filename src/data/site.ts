@@ -16,6 +16,16 @@ export const site = {
   logoPath: "/fastpass-logo.webp",
   defaultOgImage: "/og/default-v2.png",
   trustpilotUrl: "https://www.trustpilot.com/review/daniellarsontraining.com",
+  // Brand profiles used as schema sameAs.
+  socialProfiles: [
+    "https://www.instagram.com/realestatefastpass/",
+    "https://www.tiktok.com/@realestatefastpass",
+    "https://www.youtube.com/@realestatefastpass",
+    "https://www.reddit.com/user/RealEstateFastPass/",
+    "https://www.facebook.com/realestatefastpass/",
+  ],
+  // Daniel Larson personal profile. Used only on the Person node, never on the Organization.
+  instructorSocialProfiles: ["https://www.facebook.com/dan.larson.7169"],
   // Mailing address only — not a physical campus.
   mailingAddress: {
     streetAddress: "2655 Airport Rd N #61236",
@@ -33,6 +43,7 @@ export const navigation = [
   { label: "14-Hour CE", href: "/14ce/" },
   { label: "Exam Prep", href: "/exam-prep/" },
   { label: "Sample Questions", href: "/sample-questions/" },
+  { label: "Reciprocity", href: "/mutual-recognition/" },
   { label: "About", href: "/about/" },
   { label: "Guides", href: "/license-guides/" },
   { label: "Find a Broker", href: "/broker-connection/" },

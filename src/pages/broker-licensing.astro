@@ -6,23 +6,48 @@ import { products, salePrice } from "../data/products";
 import { courseOffer } from "../lib/courseOffer";
 import { site } from "../data/site";
 import { faqPage } from "../lib/seo";
+import { dbprCourses, dbprId, dbprLine, dbprTitle } from "../data/ceRecord";
 import "../styles/draft-sales.css";
+import "../styles/fastpass-v6.css";
+import "../styles/home-compact.css";
+import "../styles/wide-packages.css";
+import { brokerBuyerFaqs } from "../data/buyerFaqs";
+const pageBuyerFaqs = brokerBuyerFaqs.filter((f) => f.q !== "Will completing the FastPass exams satisfy Florida's pre-licensing education requirements and qualify me to take the state exam at Pearson?");
 
-const pageTitle = "Florida Broker License Course | Real Estate FastPass";
-const pageDescription = `Florida 72-hour Course 2 $${salePrice(products.brokerCourse2)}; Broker FastPass $${salePrice(products.brokerFastPass)}; Full Package $${salePrice(products.brokerCareerLaunch)}. Broker FastPass is self-paced, with no lesson clock, and three exams built to closely match the Pearson broker exam; pass all three and you’re certified to take it. One-year access and direct support.`;
+const pageTitle = "Florida 72-Hour Broker Pre-License Course Online + Exam Prep | Real Estate FastPass";
+const postSavings = products.brokerCareerLaunch.price - products.brokerFastPass.price;
+const pageDescription = `Get your Florida broker license with Broker FastPass: the state-required 72-hour broker pre-license course, online and self-paced, with Broker Exam Prep and three FastPass certification exams built in. Broker FastPass $${salePrice(products.brokerFastPass)} or Broker FastPass PLUS Post $${salePrice(products.brokerCareerLaunch)}. Printed book shipped free, one-year access and direct support.`;
+
+const extraFaqs = [
+  { q: "What is included in the Broker FastPass package?", a: `Broker FastPass is $${salePrice(products.brokerFastPass)} and comes in four parts, in order. Start Here gets you set up with the book—the PDF right away, the printed FastPass Workbook shipped free. Broker Exam Prep is your main study tool. Three FastPass certification exams get you certified to take the state exam. Bonus extras—the complete 72-hour Course 2 lessons, Audio Ebook Review, 500 sample questions with answers and Exam Math Basics—support FastPass. One year of access and direct support are included.` },
+  { q: "How is Broker FastPass different?", a: "Broker FastPass for the Florida broker license is three certification exams built to closely match the content on the Pearson broker exam, used in place of the traditional Course 2 final. Pass all three and you’re certified to take the Florida broker exam, so course certification and state-exam prep happen at the same time. Broker FastPass is self-paced, so you take the exams when you’re ready, and you still take the Florida broker licensing exam separately." },
+  { q: "What is the 72-hour broker pre-license course?", a: "It’s Course 2, the Florida Broker pre-license course approved by DBPR. Earning your Course 2 certificate is what qualifies you to take the Florida broker exam. Broker FastPass is how we offer it: Course 2 with Broker Exam Prep and three Broker FastPass certification exams built in. Broker FastPass PLUS Post adds the required 60-hour Broker Post-Licensing course." },
+  { q: "What’s the fastest way to get my Florida broker license?", a: "The fastest way to get your Florida broker license with Real Estate FastPass is to work through Broker FastPass at your own pace instead of on a lesson clock. Broker FastPass pairs the self-paced 72-hour Course 2 with three certification exams built to closely match the content on the Pearson broker exam, and once you pass all three, you’re certified to take the Florida broker exam. There are no page timers or forced lesson stops, so students who already know the material can go straight to Broker Exam Prep and the Broker FastPass exams, and the Course 2 lessons and the workbook are there for anything they want to brush up on." },
+  { q: "Do I have to sit through 72 hours of timed videos?", a: "No. Broker FastPass for the Florida broker license is self-paced, with no timed videos, lesson clock, or page timers. Take the three Broker FastPass exams, built to closely match the content on the Pearson broker exam, when you’re ready, and once you pass all three, you’re certified to take the Florida broker exam. The Course 2 lessons, the audio review and the workbook are there for anything you want to review." },
+  { q: "Can I go straight to the Broker FastPass exams?", a: "Yes. Broker FastPass for the Florida broker license is self-paced, with no lesson clock or page timers, so you can take the three Broker FastPass exams whenever you’re ready. Broker Exam Prep, the Course 2 lessons and the workbook are there for whatever you want to review. Passing all three certifies you to take the Florida broker exam, which you still take separately." },
+  { q: "Does FastPass replace the Florida broker licensing exam?", a: "No. The Florida broker licensing exam is a separate exam administered through Pearson Professional Assessments. FastPass is preparation and part of the Course 2 certification path—you still take the state exam separately.", html: `No. The Florida broker licensing exam is a separate exam administered through <a href="https://www.pearsonvue.com/us/en/fl/dbpr.html" rel="noopener" target="_blank">Pearson Professional Assessments</a>. FastPass is preparation and part of the Course 2 certification path—you still take the state exam separately.` },
+  { q: "What is Broker FastPass PLUS Post?", a: `Broker FastPass PLUS Post is $${salePrice(products.brokerCareerLaunch)}. It includes everything in Broker FastPass, bonus included, plus the 60-hour Broker Post-Licensing course required before your first renewal—enrolled at the same checkout. Post is $${postSavings} here and $${salePrice(products.brokerPost)} on its own. Printed books ship free.` },
+  { q: "Do broker students get the books?", a: "Yes. You get the book as a PDF right away. After you enroll, send us your name, course and mailing address—the course walks you through it—and we ship your printed books free." },
+  { q: "How long do I have access?", a: "Broker course bundles include one year of online access." },
+  { q: "Can I contact the school directly?", a: "Yes. Text or email us at 239.471.8500 or daniel@daniellarsontraining.com about broker licensing, exam preparation, post-licensing, or your next licensing step.", html: `Yes. Text or email us at <a href="sms:+12394718500">239.471.8500</a> or <a href="mailto:daniel@daniellarsontraining.com">daniel@daniellarsontraining.com</a> about broker licensing, exam preparation, post-licensing, or your next licensing step.` },
+];
 
 const schema = [
   {
     "@type": "Course",
     "@id": "https://realestatefastpass.com/broker-licensing/#course2",
     "name": "Florida 72-Hour Broker Pre-License Course (Course 2)",
-    "description": `${pageDescription} FastPass includes certification exams, 500+ questions and explanations, audio/video instruction, and a digital workbook. Every licensing package includes one-year access and direct instructor support. Broker students always get the Course 2 textbook and the FastPass workbook. Want a printed copy? Just ask and we'll send one free through Amazon.`,
+    "alternateName": ["Broker FastPass", "Florida broker pre-license course online", "Florida broker pre-license course + exam prep", "Florida 72-hour broker course", "Florida broker license course", dbprTitle("0028960")],
+    "educationalLevel": "Pre-license",
+    "courseCode": dbprCourses.brokerPre,
+    "identifier": dbprId(dbprCourses.brokerPre),
+    "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "Self-paced" },
+    "description": `${pageDescription} Broker FastPass is laid out in four parts: Start Here (setup and the book), Broker Exam Prep, three FastPass certification exams, and bonus extras—the complete Course 2 lessons, Audio Ebook Review, 500 sample questions with answers and Exam Math Basics. Students get the book as a PDF right away, and after enrolling they send their name, course and mailing address so the printed books can ship free.`,
     "provider": { "@id": "https://realestatefastpass.com/#organization" },
     "inLanguage": "en-US",
     "offers": [
-      courseOffer(products.brokerCourse2, "Broker Course 2 + Traditional Final"),
-      courseOffer(products.brokerFastPass, "Broker Course 2 + FastPass"),
-      courseOffer(products.brokerCareerLaunch, "Full Package: Broker FastPass + 60-Hour Post-Licensing"),
+      courseOffer(products.brokerFastPass, "Broker FastPass"),
+      courseOffer(products.brokerCareerLaunch, "Broker FastPass PLUS Post"),
     ]
   },
   {
@@ -37,17 +62,8 @@ const schema = [
     "inLanguage": "en-US"
   },
   faqPage("https://realestatefastpass.com/broker-licensing/#faq", [
-    { name: "How much is the Florida 72-hour broker course?", text: `Course 2 is $${salePrice(products.brokerCourse2)}. Includes the complete DBPR-approved 72-hour course, traditional final, and Exam Math Basics. One-time enrollment includes one year of access and direct instructor support. State application, fingerprinting, and state-exam fees are separate.` },
-    { name: "What is included in the Broker FastPass package?", text: `Broker FastPass is $${salePrice(products.brokerFastPass)}. The package includes the DBPR-approved 72-hour Broker Course 2, three FastPass certification exams, Exam Math Basics, 500+ practice questions and explanations, audio ebook review, the FastPass Workbook online and as a PDF, one year of access, and direct support.` },
-    { name: "How is Broker FastPass different?", text: "Broker FastPass for the Florida broker license is three certification exams built to closely match the content on the Pearson broker exam, used in place of the traditional Course 2 final. Pass all three and you’re certified to take the Florida broker exam, so course certification and state-exam prep happen at the same time. Course 2 with the traditional final uses a standard course final instead. Broker FastPass is self-paced, so you take the exams when you’re ready, and you still take the Florida broker licensing exam separately." },
-    { name: "What’s the fastest way to get my Florida broker license?", text: "The fastest way to get your Florida broker license with Real Estate FastPass is to work through Broker FastPass at your own pace instead of on a lesson clock. Broker FastPass pairs the self-paced 72-hour Course 2 with three certification exams built to closely match the content on the Pearson broker exam, and once you pass all three, you’re certified to take the Florida broker exam. There are no page timers or forced lesson stops, so students who already know the material can go straight to the Broker FastPass exams, and Course 2, the textbook, and the workbook are there for anything they want to brush up on." },
-    { name: "Do I have to sit through 72 hours of timed videos?", text: "No. Broker FastPass for the Florida broker license is self-paced, with no timed videos, lesson clock, or page timers. Take the three Broker FastPass exams, built to closely match the content on the Pearson broker exam, when you’re ready, and once you pass all three, you’re certified to take the Florida broker exam. Course 2, the audio review, the textbook, and the workbook are there for anything you want to review." },
-    { name: "Can I go straight to the Broker FastPass exams?", text: "Yes. Broker FastPass for the Florida broker license is self-paced, with no lesson clock or page timers, so you can take the three Broker FastPass exams whenever you’re ready. Course 2, the textbook, and the workbook are there for whatever you want to review. Passing all three certifies you to take the Florida broker exam, which you still take separately." },
-    { name: "Does FastPass replace the Florida broker licensing exam?", text: "No. The Florida broker licensing exam is a separate exam administered through Pearson Professional Assessments (formerly Pearson VUE). FastPass is preparation and part of the Course 2 certification path; you still take the state exam separately." },
-    { name: "What is the Full Package with FastPass + Post?", text: `The Full Package is $${salePrice(products.brokerCareerLaunch)}. Includes Course 2, Broker FastPass, and your required 60-hour Broker Post-Licensing course. Broker students always get the Course 2 textbook and the FastPass workbook. Want a printed copy? Just ask and we'll send one free through Amazon.` },
-    { name: "Do broker students get the textbooks?", text: "Broker students always get the Course 2 textbook and the FastPass workbook, to read online or download as a PDF. Want a printed copy? Just ask and we'll send one free through Amazon." },
-    { name: "How long do I have access?", text: "Broker course bundles include one year of online access." },
-    { name: "Can I contact the school directly?", text: "Yes. Text or email us at 239.471.8500 or daniel@daniellarsontraining.com about broker licensing, exam preparation, post-licensing, or your next licensing step." },
+    ...pageBuyerFaqs.map((f) => ({ name: f.q, text: f.a })),
+    ...extraFaqs.map((f) => ({ name: f.q, text: f.a })),
   ]),
 ];
 ---
@@ -58,131 +74,167 @@ const schema = [
   canonicalPath="/broker-licensing/"
   schema={schema}
 >
-  <div class="draft-sales">
+  <div class="draft-sales lic-style home-compact">
 
     <section class="draft-hero">
-      <div class="wrap draft-hero-grid">
+      <div class="wrap draft-hero-grid hero-dual">
         <div class="draft-hero-intro">
-          <p class="draft-kicker">
-            <span class="draft-brand">{site.name}</span>
-            <span class="draft-school">{site.tagline}</span>
-          </p>
-          <h1>Get your Florida broker license with FastPass.</h1>
-          <p class="lead">Self-paced Course 2, with no lesson clock, and three Broker FastPass exams built to closely match the content on the Pearson broker exam. Pass all three and you’re certified to take the state exam, so you get certified while you prep for it.</p>
-          <a class="draft-link-more" href="#whats-included">See what’s included <span aria-hidden="true">→</span></a>
+          <h1>Florida 72-Hour Broker Pre-License Course Online + Exam Prep</h1>
+          <p class="lic-q">What’s the best way to get a Florida broker license?</p>
+          <p class="lead"><em class="lic-em">Broker FastPass</em> is your DBPR-approved 72-hour broker course, fully online and self-paced with 1 year of access, laid out in order: get set up, study with <em class="lic-em">Broker Exam Prep</em>, then pass three <em class="lic-em">FastPass</em> exams built to match the Pearson broker exam. Those exams are your course final—pass all three and you’re certified to test.</p>
+          <div class="v6-who"><span>For licensed sales associates</span><span>Self-paced, no lesson clock</span><span>1,350+ practice questions</span><span>Printed book shipped free</span><span>Text Daniel directly</span></div>
+          <a class="draft-link-more" href="#whats-included">See how it works <span aria-hidden="true">→</span></a>
         </div>
         <aside class="draft-hero-panel">
-          <div class="draft-hero-price">${salePrice(products.brokerFastPass)}<span>Most popular · one-time enrollment</span></div>
-          <h2>The complete broker licensing path.</h2>
-          <p>Course 2, FastPass certification exams that mirror the state exam, the Course 2 textbook and FastPass workbook, plus direct support.</p>
-          <a class="draft-btn primary" data-plan={products.brokerFastPass.id} data-placement="hero_panel" href={products.brokerFastPass.checkoutUrl} target="_top">Start Broker FastPass — ${salePrice(products.brokerFastPass)}</a>
+          <h2>The complete <em>broker licensing path.</em></h2>
+          <p>Get set up, study with <em>Broker Exam Prep</em>, then get certified to test with three <em>FastPass</em> exams. Add <em>PLUS Post</em> to include your 60-hour Broker Post-Licensing.</p>
+          <div class="hero-panel-actions">
+            <a class="draft-btn outline" data-plan={products.brokerFastPass.id} data-placement="hero_panel" href={products.brokerFastPass.checkoutUrl} target="_top">Broker FastPass — ${salePrice(products.brokerFastPass)}</a>
+            <a class="draft-btn primary" data-plan={products.brokerCareerLaunch.id} data-placement="hero_panel" href={products.brokerCareerLaunch.checkoutUrl} target="_top">Broker FastPass PLUS Post — ${salePrice(products.brokerCareerLaunch)}</a>
+          </div>
           <CheckoutNote />
+          <p class="ce-evidence"><Fragment set:html={dbprLine(["0028960", "0031262"])} /></p>
         </aside>
       </div>
     </section>
 
-    <section class="draft-section" id="whats-included">
+
+    <section class="draft-section" id="pricing">
       <div class="wrap">
-        <p class="draft-eyebrow">What you get</p>
-        <h2>What you get with Broker FastPass</h2>
-        <p class="intro">Here’s what’s included — the complete Broker FastPass bundle.</p>
-        <ol class="draft-bundle">
-          <li id="include-course-2">
-            <span class="num">1</span>
-            <div>
-              <h3>Course 2 (DBPR-approved 72-hour)</h3>
-              <p>The required Florida broker pre-license course.</p>
+        <p class="draft-eyebrow">Pricing</p>
+        <h2>Choose your <em>broker licensing</em> package</h2>
+        <p class="intro">Both packages include the full <em class="lic-em">Broker FastPass</em> course. One adds Post-Licensing.</p>
+        <div class="price-grid three-quiet broker-rows">
+                    <article class="price-card sx-card bk-row">
+            <div class="bk-buy">
+              <div class="bk-head">
+                <h3><em class="lic-em">Broker FastPass</em></h3>
+                <p class="v6-lead bk-name">Get certified and ready for the state exam.</p>
+              </div>
+              <div class="bk-price-row"><div class="price">${salePrice(products.brokerFastPass)}</div><p class="v6-one">One-time · one year of access</p></div>
+              <div class="bk-cta-row"><a class="draft-btn sx-btn navy" data-plan={products.brokerFastPass.id} data-placement="pricing_card" href={products.brokerFastPass.checkoutUrl} target="_top">Start Broker FastPass — ${salePrice(products.brokerFastPass)}</a></div>
+              <CheckoutNote />
+              <p class="ce-evidence"><Fragment set:html={dbprLine(["0028960"])} /></p>
             </div>
-          </li>
-          <li id="include-textbook">
-            <span class="num">2</span>
-            <div>
-              <h3>Course 2 textbook</h3>
-              <p>Broker students always get the Course 2 textbook, to read online or download as a PDF. Want a printed copy? Just ask and we&apos;ll send one free through Amazon.</p>
+            <ul class="sx-list bk-list">
+              <li>Start here—setup steps and the book, printed copy shipped free</li>
+              <li><em class="lic-em">Broker Exam Prep</em>—Daniel’s walk-through</li>
+              <li><em class="lic-em">FastPass</em>—three certification exams</li>
+              <li>Bonus extras and 1,350+ practice questions</li>
+            </ul>
+          </article>
+                    <article class="price-card popular sx-card bk-row best">
+            <span class="price-badge sx-flag bk-flag">BEST VALUE</span>
+            <div class="bk-buy">
+              <div class="bk-head">
+                <h3><em class="lic-em">Broker FastPass PLUS Post</em></h3>
+                <p class="v6-lead bk-name">Everything through your first renewal.</p>
+              </div>
+              <div class="bk-price-row"><div class="price">${salePrice(products.brokerCareerLaunch)}</div><p class="v6-one">One-time · one checkout</p></div>
+              <div class="bk-cta-row"><a class="draft-btn sx-btn primary" data-plan={products.brokerCareerLaunch.id} data-placement="pricing_card" href={products.brokerCareerLaunch.checkoutUrl} target="_top">Start PLUS Post — ${salePrice(products.brokerCareerLaunch)}</a></div>
+              <CheckoutNote />
+              <p class="ce-evidence"><Fragment set:html={dbprLine(["0028960", "0031262"])} /></p>
             </div>
-          </li>
-          <li id="include-workbook">
-            <span class="num">3</span>
-            <div>
-              <h3>FastPass Workbook (online + PDF)</h3>
-              <p>The FastPass workbook is included to read online or download as a PDF. Want a printed copy? Just ask and we&apos;ll send one free through Amazon.</p>
+            <ul class="sx-list bk-list">
+              <li>Everything in <em class="lic-em">Broker FastPass</em>, bonus included</li>
+              <li>60-hour <em class="lic-em">Broker Post-Licensing</em>—required before your first renewal</li>
+              <li>Enrolled at the same checkout—Post is ${postSavings} here, ${salePrice(products.brokerPost)} on its own</li>
+              <li>Printed books, shipped free</li>
+            </ul>
+          </article>
+                    <article class="price-card quiet sx-card bk-row">
+            <div class="bk-buy">
+              <div class="bk-head">
+                <p class="quiet-eyebrow">Already certified to test?</p>
+            <h3><em class="lic-em">Broker FastPass Exam Prep</em></h3>
+              </div>
+              <div class="bk-price-row"><div class="price">${salePrice(products.brokerExamPrep)}</div></div>
+              <div class="bk-cta-row"><a class="draft-btn sx-btn outline" data-placement="pricing_card_quiet" href="/exam-prep/">See exam prep <span aria-hidden="true">→</span></a></div>
             </div>
-          </li>
-          <li id="include-certification">
-            <span class="num">4</span>
-            <div>
-              <h3>FastPass Certification (three certification exams)</h3>
-              <p>Three FastPass certification exams that mirror the state exam, in place of the traditional course final. Certification and exam prep happen together.</p>
-            </div>
-          </li>
-          <li id="include-audio">
-            <span class="num">5</span>
-            <div>
-              <h3>Audio Ebook Review</h3>
-              <p>Listen through the review when you can’t sit down with the workbook.</p>
-            </div>
-          </li>
-          <li id="include-math">
-            <span class="num">6</span>
-            <div>
-              <h3>Exam Math Basics</h3>
-              <p>The math you’ll need for the course and the state exam, explained clearly.</p>
-            </div>
-          </li>
-          <li id="include-sample-questions">
-            <span class="num">7</span>
-            <div>
-              <h3>500 Sample Q&amp;A with explanations</h3>
-              <p>Practice questions with answers and explanations, so you can see why an answer is right.</p>
-            </div>
-          </li>
-          <li id="include-access">
-            <span class="num">8</span>
-            <div>
-              <h3>One year of access</h3>
-              <p>Broker FastPass includes one year of online access.</p>
-            </div>
-          </li>
-          <li id="include-support">
-            <span class="num">9</span>
-            <div>
-              <h3>Direct support</h3>
-              <p>Text or email us when you get stuck. There is no call center.</p>
-            </div>
-          </li>
-        </ol>
+            <ul class="sx-list bk-list">
+                <li>For students who finished <em class="lic-em">Course 2</em></li>
+                <li>Get ready for the broker exam</li>
+                <li>Without retaking the course</li>
+                <li>1 year of access</li>
+              </ul>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="draft-section soft" id="pricing">
+    <section class="draft-section v6-bio v6-bio-card" id="about-daniel">
       <div class="wrap">
-        <p class="draft-eyebrow">Pricing</p>
-        <h2>Choose your broker licensing package</h2>
-        <p class="intro">Three options. Broker FastPass is the complete path most students choose.</p>
-        <div class="price-grid">
-          <article class="price-card">
-            <h3>Course 2 + Traditional Final</h3>
-            <div class="price">${salePrice(products.brokerCourse2)}</div>
-            <p class="note">FastPass gets you certified and ready for the state exam at the same time, for just $80 more.</p>
-            <a class="draft-btn navy" data-plan={products.brokerCourse2.id} data-placement="pricing_card" href={products.brokerCourse2.checkoutUrl} target="_top">Enroll — ${salePrice(products.brokerCourse2)}</a>
-            <CheckoutNote />
+        <div class="v6-bio-inner">
+          <img class="v6-bio-photo" src="/daniel-larson-suit.webp" alt="Daniel Larson" width="720" height="1080" loading="lazy" decoding="async" />
+          <div>
+            <h2>Built by a <em>licensed broker</em></h2>
+            <p class="v6-bio-angle">Written by a broker, based on his own licensing and exam experience.</p>
+            <p>Daniel Larson owns Daniel Larson Training (Est. 2020), is a licensed Florida broker, wrote the course books and holds the school license. He built the <em class="lic-em">FastPass</em> system, and students text or email him directly.</p>
+            <a class="v6-bio-more" href="/about/">More about Daniel <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="draft-section soft" id="whats-included">
+      <div class="wrap">
+        <p class="draft-eyebrow">How it works</p>
+        <h2>What’s in your <em>bundle</em></h2>
+        <p class="intro">These are the same tiles you’ll see in your student portal. Start with 1.</p>
+        <div class="v6-tiles v6-tiles-buy">
+          <article class="v6-tile" id="include-start">
+            <img src="/course-tiles/1-start.png" alt="Start Here — 1 Get set up" width="600" height="331" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>1 · Start today</h3><p>Apply, print, done. Workbook ships free.</p></div>
           </article>
-          <article class="price-card popular">
-            <span class="price-badge">MOST POPULAR</span>
-            <h3>Broker FastPass</h3>
-            <div class="price">${salePrice(products.brokerFastPass)}</div>
-            <p class="note">The full Broker FastPass bundle: Course 2, certification exams that mirror the state exam, the Course 2 textbook and FastPass workbook, audio review, math basics, and 500 sample questions. Certification and exam prep happen together. Want a printed copy? Just ask and we&apos;ll send one free through Amazon.</p>
-            <a class="draft-btn primary" data-plan={products.brokerFastPass.id} data-placement="pricing_card" href={products.brokerFastPass.checkoutUrl} target="_top">Start Broker FastPass — ${salePrice(products.brokerFastPass)}</a>
-            <CheckoutNote />
+          <article class="v6-tile" id="include-exam-prep">
+            <img src="/course-tiles/2-prep.png" alt="State Exam Prep — 2 Study here" width="600" height="331" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>2 · Study here</h3><p>Daniel walks you through the broker exam.</p></div>
           </article>
-          <article class="price-card">
-            <h3>Full Package</h3>
-            <div class="price">${salePrice(products.brokerCareerLaunch)}</div>
-            <p class="note">Best value: your required Post-Licensing course is included at a bundle price, ready for when you&apos;re licensed, before your first renewal.</p>
-            <a class="draft-btn navy" data-plan={products.brokerCareerLaunch.id} data-placement="pricing_card" href={products.brokerCareerLaunch.checkoutUrl} target="_top">Enroll — ${salePrice(products.brokerCareerLaunch)}</a>
-            <CheckoutNote />
+          <article class="v6-tile" id="include-certification">
+            <img src="/course-tiles/3-fastpass.png" alt="FastPass Broker Licensing — 3 State Exam Certification" width="600" height="332" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>3 · Certified to test</h3><p>Pass 3 <em class="lic-em">FastPass</em> exams. Print your certificate instantly.</p></div>
           </article>
         </div>
+        <p class="v6-combo wide v6-combo-gold v6-combo-buy"><span><strong>Study. Pass FastPass. Take the state exam.</strong></span><a class="v6-xbuy v6-tbuy" data-plan={products.brokerFastPass.id} data-placement="tile_card" href={products.brokerFastPass.checkoutUrl} target="_top">Get Broker FastPass — ${salePrice(products.brokerFastPass)} <span aria-hidden="true">→</span></a></p>
+        <div class="v6-bonus wide v6-bonus-short" id="include-bonus">
+          <strong>Bonus, included free</strong>
+          <div class="v6-xtiles">
+            <div><img src="/course-tiles/x-course2.png" alt="Course 2 Broker Licensing" width="400" height="220" loading="lazy" decoding="async" /><span>The complete 72-hour lessons</span></div>
+            <div><img src="/course-tiles/x-audio.png" alt="Audio Review" width="400" height="221" loading="lazy" decoding="async" /><span><em class="lic-em">Audio Ebook Review</em></span></div>
+            <div><img src="/course-tiles/x-sample.png" alt="500 Sample Q&amp;A" width="400" height="220" loading="lazy" decoding="async" /><span>500 sample questions with answers</span></div>
+            <div><img src="/course-tiles/x-math.png" alt="Exam Math" width="400" height="220" loading="lazy" decoding="async" /><span><em class="lic-em">Exam Math Basics</em></span></div>
+            <div><img src="/course-tiles/x-post.png" alt="Broker Post-Licensing" width="400" height="220" loading="lazy" decoding="async" /><span><em class="lic-em">Broker Post-Licensing</em> — <strong>PLUS Post only</strong></span><a class="v6-xbuy" data-plan={products.brokerCareerLaunch.id} data-placement="bonus_tile" href={products.brokerCareerLaunch.checkoutUrl} target="_top">Get PLUS Post — ${salePrice(products.brokerCareerLaunch)} <span aria-hidden="true">→</span></a></div>
+          </div>
+        </div>
+        <p class="v6-ship"><strong>Printed books:</strong> after you enroll, send us your name, course and mailing address—the course walks you through it—and we ship your books free.</p>
+      </div>
+    </section>
+
+    <section class="draft-section lic-answer" id="how-to-get-licensed">
+      <div class="wrap">
+        <p class="draft-eyebrow">How you get licensed</p>
+        <h2>Your steps to a <em>Florida broker license</em></h2>
+        <p class="intro">Here’s how you get licensed, and which course in your bundle covers each step.</p>
+        <p class="scroll-hint v6-scroll-hint">Swipe to see every step <span aria-hidden="true">→</span></p>
+        <div class="compare-wrap v6-matrix-wrap" tabindex="0" role="region" aria-label="Broker licensing steps and the course that covers each, scrolls sideways on small screens">
+          <table class="compare-table v6-matrix">
+            <caption class="compare-sr">Broker licensing steps and the course that covers each</caption>
+            <thead><tr><th scope="col">Course in your bundle</th><th scope="col">Apply</th><th scope="col">Fingerprints</th><th scope="col">Study</th><th scope="col" class="best">State Exam Certification</th><th scope="col" class="renew">License Renewal<small>Post-Licensing</small></th></tr></thead>
+            <tbody>
+            <tr class="core"><th scope="row"><span class="v6-nm">1&nbsp;·&nbsp;<em class="lic-em">Start Here</em></span></th><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="core"><th scope="row"><span class="v6-nm">2&nbsp;·&nbsp;<em class="lic-em">Broker Exam Prep</em></span><span class="v6-ft">Fast Track</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="core"><th scope="row"><span class="v6-nm">3&nbsp;·&nbsp;<em class="lic-em">FastPass</em></span><span class="v6-ft">Fast Track</span><a class="v6-rowbuy" data-plan={products.brokerFastPass.id} data-placement="grid_row" href={products.brokerFastPass.checkoutUrl} target="_top">Get Broker FastPass — ${salePrice(products.brokerFastPass)} <span aria-hidden="true">→</span></a></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes best"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="group"><th scope="rowgroup" colspan="6"><span>All other content is bonus</span></th></tr>
+            <tr class="bonus"><th scope="row"><em class="lic-em">Course 2</em><span class="v6-lf">Long-Form</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="bonus"><th scope="row"><em class="lic-em">Audio Review</em><span class="v6-lf">Long-Form</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="bonus"><th scope="row">500 Sample Q&amp;A<span class="v6-lf">Long-Form</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="bonus"><th scope="row"><em class="lic-em">Exam Math</em><span class="v6-lf">Long-Form</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="group post"><th scope="rowgroup" colspan="6"><span>Included with PLUS Post</span></th></tr>
+            <tr class="post"><th scope="row"><em class="lic-em">Broker Post-Licensing (60 hours)</em><span class="v6-pp">PLUS Post</span><small class="v6-pp-note">Only if you bought PLUS Post</small><a class="v6-rowbuy pp" data-plan={products.brokerCareerLaunch.id} data-placement="grid_row" href={products.brokerCareerLaunch.checkoutUrl} target="_top">Get PLUS Post — ${salePrice(products.brokerCareerLaunch)} <span aria-hidden="true">→</span></a></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash"><span class="compare-sr">Not this course</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered with PLUS Post</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lic-fine">The usual path is an active sales associate license for at least 24 months within the preceding five years—DBPR makes the eligibility decision. If you held a Florida sales associate license in the preceding five years, finish the applicable <a href="/post-licensing/">sales Post-Licensing</a> before broker licensure. <a href="/license-guides/florida-broker-license-requirements/">Full guide: Florida broker license requirements <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -192,29 +244,26 @@ const schema = [
       <div class="wrap">
         <p class="draft-eyebrow">Questions</p>
         <h2>Florida Broker Licensing FAQ</h2>
-        <div class="faq-list">
-          <details><summary>How much is the Florida 72-hour broker course?</summary><p>Course 2 is <strong>${salePrice(products.brokerCourse2)}</strong>. Includes the complete DBPR-approved 72-hour course, traditional final, and Exam Math Basics. One-time enrollment includes one year of access and direct instructor support. State application, fingerprinting, and state-exam fees are separate.</p></details>
-          <details><summary>What is included in the Broker FastPass package?</summary><p>Broker FastPass is <strong>${salePrice(products.brokerFastPass)}</strong>. The package includes the DBPR-approved 72-hour Broker Course 2, three FastPass certification exams, Exam Math Basics, 500+ practice questions and explanations, audio ebook review, the FastPass Workbook online and as a PDF, one year of access, and direct support.</p></details>
-          <details><summary>How is Broker FastPass different?</summary><p>Broker FastPass for the Florida broker license is three certification exams built to closely match the content on the Pearson broker exam, used in place of the traditional Course 2 final. Pass all three and you’re certified to take the Florida broker exam, so course certification and state-exam prep happen at the same time. Course 2 with the traditional final uses a standard course final instead. Broker FastPass is self-paced, so you take the exams when you’re ready, and you still take the Florida broker licensing exam separately.</p></details>
-          <details><summary>What’s the fastest way to get my Florida broker license?</summary><p>The fastest way to get your Florida broker license with Real Estate FastPass is to work through Broker FastPass at your own pace instead of on a lesson clock. Broker FastPass pairs the self-paced 72-hour Course 2 with three certification exams built to closely match the content on the Pearson broker exam, and once you pass all three, you’re certified to take the Florida broker exam. There are no page timers or forced lesson stops, so students who already know the material can go straight to the Broker FastPass exams, and Course 2, the textbook, and the workbook are there for anything they want to brush up on.</p></details>
-          <details><summary>Do I have to sit through 72 hours of timed videos?</summary><p>No. Broker FastPass for the Florida broker license is self-paced, with no timed videos, lesson clock, or page timers. Take the three Broker FastPass exams, built to closely match the content on the Pearson broker exam, when you’re ready, and once you pass all three, you’re certified to take the Florida broker exam. Course 2, the audio review, the textbook, and the workbook are there for anything you want to review.</p></details>
-          <details><summary>Can I go straight to the Broker FastPass exams?</summary><p>Yes. Broker FastPass for the Florida broker license is self-paced, with no lesson clock or page timers, so you can take the three Broker FastPass exams whenever you’re ready. Course 2, the textbook, and the workbook are there for whatever you want to review. Passing all three certifies you to take the Florida broker exam, which you still take separately.</p></details>
-          <details><summary>Does FastPass replace the Florida broker licensing exam?</summary><p>No. The Florida broker licensing exam is a separate exam administered through <a href="https://www.pearsonvue.com/us/en/fl/dbpr.html" rel="noopener" target="_blank">Pearson Professional Assessments</a> (formerly Pearson VUE). FastPass is preparation and part of the Course 2 certification path; you still take the state exam separately.</p></details>
-          <details><summary>What is the Full Package with FastPass + Post?</summary><p>The Full Package is <strong>${salePrice(products.brokerCareerLaunch)}</strong>. Includes Course 2, Broker FastPass, and your required 60-hour Broker Post-Licensing course. Broker students always get the Course 2 textbook and the FastPass workbook. Want a printed copy? Just ask and we&apos;ll send one free through Amazon.</p></details>
-          <details><summary>Do broker students get the textbooks?</summary><p>Broker students always get the Course 2 textbook and the FastPass workbook, to read online or download as a PDF. Want a printed copy? Just ask and we&apos;ll send one free through Amazon.</p></details>
-          <details><summary>How long do I have access?</summary><p>Broker course bundles include one year of online access.</p></details>
-          <details><summary>Can I contact the school directly?</summary><p>Yes. Text or email us at <a href="sms:+12394718500">239.471.8500</a> or <a href="mailto:daniel@daniellarsontraining.com">daniel@daniellarsontraining.com</a> about broker licensing, exam preparation, post-licensing, or your next licensing step.</p></details>
+        <div class="faq-list faq-two">
+          {pageBuyerFaqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+          {extraFaqs.map((f) => (<details><summary>{f.q}</summary>{f.html ? <p set:html={f.html} /> : <p>{f.a}</p>}</details>))}
         </div>
       </div>
     </section>
 
     <section class="draft-section navy final-cta">
       <div class="wrap">
-        <h2>Ready to get your Florida broker license?</h2>
-        <span class="checkout-cta">
-          <a class="draft-btn primary" data-plan={products.brokerFastPass.id} data-placement="final_cta" href={products.brokerFastPass.checkoutUrl} target="_top">Start Broker FastPass — ${salePrice(products.brokerFastPass)}</a>
-          <CheckoutNote />
-        </span>
+        <h2>Ready to get your <em>Florida broker license?</em></h2>
+        <div class="draft-hero-actions" style="justify-content:center;">
+          <span class="checkout-cta">
+            <a class="draft-btn primary" data-plan={products.brokerFastPass.id} data-placement="final_cta" href={products.brokerFastPass.checkoutUrl} target="_top">Broker FastPass — ${salePrice(products.brokerFastPass)}</a>
+            <CheckoutNote />
+          </span>
+          <span class="checkout-cta">
+            <a class="draft-btn primary" style="background:#fff;color:#0a1236;" data-plan={products.brokerCareerLaunch.id} data-placement="final_cta" href={products.brokerCareerLaunch.checkoutUrl} target="_top">Broker FastPass PLUS Post — ${salePrice(products.brokerCareerLaunch)}</a>
+            <CheckoutNote />
+          </span>
+        </div>
       </div>
     </section>
   </div>
