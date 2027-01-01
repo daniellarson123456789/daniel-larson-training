@@ -1,0 +1,71 @@
+.tp-section.tp-compact#trustpilot-reviews .tp-heading { margin-bottom: 16px; }
+.tp-section.tp-compact#trustpilot-reviews .tp-eyebrow { margin-bottom: 4px; }
+.tp-section.tp-compact#trustpilot-reviews .tp-heading h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.15; }
+.tp-section.tp-compact#trustpilot-reviews .tp-intro { margin-top: 6px; line-height: 1.4; }
+.tp-section.tp-compact#trustpilot-reviews .tp-grid { gap: 12px; }
+.tp-section.tp-compact#trustpilot-reviews .tp-card { padding: 14px 16px; }
+.tp-section.tp-compact#trustpilot-reviews .tp-topic { margin: 0 0 8px; min-height: 0; color: #0a1236; }
+.tp-section.tp-compact#trustpilot-reviews .tp-card blockquote { margin: 8px 0 4px; }
+.tp-section.tp-compact#trustpilot-reviews .tp-card blockquote p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-wrap: wrap;
+}
+.tp-section.tp-compact#trustpilot-reviews .tp-card.tp-collapsible blockquote p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+.tp-section.tp-compact#trustpilot-reviews .tp-card.tp-collapsible.tp-expanded blockquote p {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+  overflow: visible;
+}
+.tp-section.tp-compact#trustpilot-reviews .tp-card .tp-toggle {
+  align-self: flex-start;
+  margin: 2px 0 0;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #155eae;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.tp-section.tp-compact#trustpilot-reviews .tp-card .tp-toggle[hidden] { display: none; }
+.tp-section.tp-compact#trustpilot-reviews .tp-card .tp-toggle:focus-visible { outline: 2px solid #155eae; outline-offset: 3px; }
+.tp-section.tp-compact#trustpilot-reviews .tp-attribution { margin-top: auto; padding-top: 10px; gap: 3px; }
+.tp-section.tp-compact#trustpilot-reviews .tp-attribution time { color: #334663; }
+.tp-section.tp-compact#trustpilot-reviews .tp-attribution a { margin-top: 3px; }
+.tp-section.tp-compact#trustpilot-reviews .tp-actions { margin-top: 16px; gap: 16px; }
+@media (min-width: 1001px) {
+.tp-section.tp-compact#trustpilot-reviews .tp-topic { min-height: 2.8em; }
+.tp-section.tp-compact#trustpilot-reviews .tp-card blockquote { min-height: 96px; }
+.tp-section.tp-compact#trustpilot-reviews .tp-card .tp-toggle[hidden] { display: block; visibility: hidden; }
+}
+.tp-section.tp-compact#trustpilot-reviews .tp-card blockquote p {
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  text-wrap: wrap;
+}
+.tp-section.tp-compact#trustpilot-reviews .tp-heading {
+  margin-bottom: 16px !important;
+  max-width: none !important;
+}
+.tp-section.tp-compact#trustpilot-reviews { padding-top: 24px; padding-bottom: 24px; }
+.tp-section.tp-compact#trustpilot-reviews .tp-grid { align-items: stretch; grid-auto-rows: 1fr; }
+.tp-section.tp-compact#trustpilot-reviews .tp-card { height: 100%; box-sizing: border-box; }
+.tp-section.tp-compact#trustpilot-reviews .tp-intro,
+.tp-section.tp-compact#trustpilot-reviews .tp-invitation span { color: #233b56; }
+@media (max-width: 760px) {
+ .tp-section.tp-compact#trustpilot-reviews { padding-top: 17px; padding-bottom: 17px; }
+}

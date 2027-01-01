@@ -19,7 +19,9 @@ const paths = {
     applicationUrl: "https://www2.myfloridalicense.com/re/documents/DBPR_RE_1_Sales_Associate_Application.pdf",
     course: "Course 1",
     label: "Sales FastPass",
-    compareUrl: "/#compare",
+    // Dec 18, 2026 (Daniel): "Explore" buttons open the FastPass page, not checkout.
+    exploreUrl: "/florida-sales-associate-exam-prep/",
+    compareUrl: "/#pricing",
     otherGuide: "/license-guides/florida-broker-license-requirements/#costs",
     otherLabel: "broker licensing costs",
   },
@@ -29,7 +31,8 @@ const paths = {
     applicationUrl: "https://www2.myfloridalicense.com/re/documents/DBPR_RE_2_Broker_Application.pdf",
     course: "Course 2",
     label: "Broker FastPass",
-    compareUrl: "/broker-licensing/#compare",
+    exploreUrl: "/florida-broker-exam-prep/",
+    compareUrl: "/broker-licensing/#pricing",
     otherGuide: "/license-guides/how-to-get-florida-real-estate-license/#costs",
     otherLabel: "sales associate licensing costs",
   },
@@ -58,7 +61,7 @@ export function renderLicensingBudget(path: LicensingPath) {
         <caption>${config.label} initial licensing costs in US dollars</caption>
         <thead><tr><th scope="col">Expense</th><th scope="col">Price</th></tr></thead>
         <tbody>
-          <tr><th scope="row">${config.label}<small>Paid to Daniel Larson Training</small></th>${amountCells(product.price)}</tr>
+          <tr><th scope="row">${config.label}<small>Paid to Real Estate FastPass</small></th>${amountCells(product.price)}</tr>
           <tr><th scope="row"><a href="${config.applicationUrl}">State application</a><small>Paid to DBPR</small></th>${amountCells(config.application)}</tr>
           <tr><th scope="row"><a href="${feeSources.exam.url}">State licensing exam</a><small>One attempt, paid to Pearson</small></th>${amountCells(feeSources.exam.amount)}</tr>
         </tbody>
@@ -67,7 +70,7 @@ export function renderLicensingBudget(path: LicensingPath) {
     </div>
     <div class="budget-fingerprints"><strong>Add your fingerprinting fee.</strong> <a href="${feeSources.fingerprints}">DBPR confirms that the charge varies by provider</a>. Add your provider’s quote to the subtotal above to complete your budget.</div>
     <p class="budget-scope">Includes the standard application fee and one state-exam attempt. Another exam attempt costs ${money(feeSources.exam.amount)}. Later renewal fees, Post-Licensing, and brokerage, business, or association expenses are separate. A FastPass + Post package includes the applicable first-renewal education.</p>
-    <div class="actions"><a class="button primary" data-plan="${escapeHtml(product.id)}" data-placement="licensing_budget" href="${escapeHtml(product.checkoutUrl)}">Explore ${config.label}</a><a class="button outline" href="${config.compareUrl}">Compare school packages</a></div>
+    <div class="actions"><a class="button primary" data-plan="${escapeHtml(product.id)}" data-placement="licensing_budget" href="${config.exploreUrl}">Explore ${config.label}</a><a class="button outline" href="${config.compareUrl}">Compare school packages</a></div>
     <p class="source-credit">State fee sources checked October 13, 2026. Confirm the fees when applying and scheduling. Looking for <a href="${config.otherGuide}">${config.otherLabel}</a>?</p>
   </section>`;
 }

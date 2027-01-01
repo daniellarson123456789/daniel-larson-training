@@ -1,0 +1,76 @@
+---
+import PracticeQuestion from "./PracticeQuestion.astro";
+import { sampleQuestions } from "../data/sampleQuestions";
+
+const youtubeChannel = "https://www.youtube.com/@realestatefastpass";
+// Sales-associate-level Course 1 questions for the homepage.
+const carouselIds = ["01.08", "11.46", "03.37", "11.07", "01.28", "01.03", "03.30", "09.16"];
+const questions = carouselIds.map((id) => {
+  const q = sampleQuestions.find((item) => item.id === id);
+  if (!q) throw new Error(`Missing carousel question ${id}`);
+  return q;
+});
+---
+<section class="draft-section sq-car-section" id="sample-questions">
+  <div class="wrap">
+    <details class="sq-fold" id="sample-questions-fold">
+      <summary class="sq-bar">
+        <span class="sq-bar-text">
+          <span class="sq-bar-eyebrow">Try it</span>
+          <h2>Try free sample questions</h2>
+          <span class="sq-bar-sub">{questions.length} practice questions from the course. No account required.</span>
+        </span>
+        <span class="sq-bar-cta"><span class="sq-open-label">Open</span><span class="sq-close-label">Close</span><svg class="sq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </summary>
+      <div class="sq-fold-body">
+      <p class="intro sq-intro">Pick an answer or reveal it. Swipe sideways for more.</p>
+    <div class="sq-car" data-sq-car>
+      <button class="sq-nav sq-prev" type="button" aria-label="Previous questions" data-dir="-1" hidden>‹</button>
+      <ul class="sq-track sq-qtrack" tabindex="0" aria-label={`${questions.length} sample questions. Scroll sideways for more.`}>
+        {questions.map((item) => (
+          <li class="sq-slide">
+            <PracticeQuestion item={item} />
+            {item.videoId && (
+              <a class="sq-watch" href={`https://www.youtube.com/watch?v=${item.videoId}`} target="_blank" rel="noopener">Watch the explanation <span aria-hidden="true">→</span><span class="compare-sr"> for question {item.id} on YouTube</span></a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <button class="sq-nav sq-next" type="button" aria-label="Next questions" data-dir="1" hidden>›</button>
+    </div>
+      </div>
+    </details>
+    <div class="sq-links">
+      <a class="sq-link" href="/sample-questions/">All free sample questions <span aria-hidden="true">→</span></a>
+      <a class="sq-link" href={youtubeChannel} target="_blank" rel="noopener"><svg class="sq-yt" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg> Watch more on YouTube <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <script is:inline>
+    document.querySelectorAll("[data-sq-car]").forEach(function (car) {
+      var track = car.querySelector(".sq-track");
+      var btns = car.querySelectorAll(".sq-nav");
+      function step() { return track.clientWidth * 0.9; }
+      function update() {
+        var max = track.scrollWidth - track.clientWidth - 2;
+        btns[0].disabled = track.scrollLeft <= 2;
+        btns[1].disabled = track.scrollLeft >= max;
+      }
+      btns.forEach(function (b) {
+        b.hidden = false;
+        b.addEventListener("click", function () { track.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: "smooth" }); });
+      });
+      track.addEventListener("scroll", update, { passive: true });
+      track.addEventListener("keydown", function (e) {
+        if (e.target !== track) return;
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          track.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * step(), behavior: "smooth" });
+        }
+      });
+      window.addEventListener("resize", update);
+      var fold = car.closest("details");
+      if (fold) fold.addEventListener("toggle", update);
+      update();
+    });
+  </script>
+</section>

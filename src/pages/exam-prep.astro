@@ -7,31 +7,38 @@ import { site } from "../data/site";
 import { products, salePrice } from "../data/products";
 import { courseOffer } from "../lib/courseOffer";
 import "../styles/draft-sales.css";
+import "../styles/fastpass-v6.css";
+import "../styles/home-compact.css";
+import "../styles/wide-packages.css";
+import "../styles/course-pages-compact.css";
+
+const pageDescription = `Florida state exam prep for students already certified to test. Sales Exam Prep $${salePrice(products.salesExamPrep)}, Broker FastPass Exam Prep $${salePrice(products.brokerExamPrep)}: the book with the printed workbook shipped free, Daniel's exam walk-through, three FastPass practice exams and 1,350+ practice questions.`;
 
 const schema = [
   {
     "@type": "Course",
     "@id": `${site.url}/exam-prep/#sales`,
-    name: "Sales Exam Prep + FastPass Only",
-    description: "Florida Sales Associate exam preparation for students taking or already finished with their required pre-license course. Exam preparation only; does not include the required pre-license course or completion certificate.",
+    name: "Sales Exam Prep",
+    description: "Florida Sales Associate state exam preparation for students who already finished Course 1. Includes the book with the printed FastPass Workbook shipped free, Daniel's sales exam walk-through, three FastPass practice exams with explanations, bonus extras and 1,350+ practice questions. Exam preparation only—does not issue a Course 1 completion certificate.",
     provider: { "@id": `${site.url}/#organization` },
     inLanguage: "en-US",
-    offers: courseOffer(products.salesExamPrep, "Sales Exam Prep + FastPass Only"),
+    offers: courseOffer(products.salesExamPrep, "Sales Exam Prep"),
   },
   {
     "@type": "Course",
     "@id": `${site.url}/exam-prep/#broker`,
-    name: "Broker Exam Prep + FastPass Only",
-    description: "Florida Broker exam preparation for students taking or already finished with their required broker pre-license course. Exam preparation only; does not include the required pre-license course or completion certificate.",
+    name: "Broker FastPass Exam Prep",
+    description: "Florida Broker state exam preparation for students who already finished Course 2. Includes the book with the printed FastPass Workbook shipped free, Daniel's broker exam walk-through, three FastPass practice exams with explanations, bonus extras and 1,350+ practice questions. Exam preparation only—does not issue a Course 2 completion certificate.",
     provider: { "@id": `${site.url}/#organization` },
     inLanguage: "en-US",
-    offers: courseOffer(products.brokerExamPrep, "Broker Exam Prep + FastPass Only"),
+    offers: courseOffer(products.brokerExamPrep, "Broker FastPass Exam Prep"),
   },
   {
     "@type": "WebPage",
     "@id": `${site.url}/exam-prep/#webpage`,
     url: `${site.url}/exam-prep/`,
     name: "Florida Real Estate Exam Prep | Real Estate FastPass",
+    description: pageDescription,
     isPartOf: { "@id": `${site.url}/#website` },
     publisher: { "@id": `${site.url}/#organization` },
     inLanguage: "en-US",
@@ -41,88 +48,162 @@ const schema = [
 
 <SiteLayout
   title="Florida Real Estate Exam Prep | Real Estate FastPass"
-  description="Florida Sales Associate and Broker exam preparation for students taking or already finished with their pre-license course. FastPass, practice questions, audio review, math help, and direct instructor support."
+  description={pageDescription}
   canonicalPath="/exam-prep/"
   schema={schema}
 >
-  <div class="draft-sales">
-    <div class="exam-only-banner"><p>Already finished Course 1 or Course 2 elsewhere? This page is exam prep only — $130. It is not a FastPass licensing package.</p></div>
+  <div class="draft-sales lic-style home-compact course-pages-compact">
 
     <section class="draft-hero">
       <div class="wrap draft-hero-grid hero-dual">
         <div class="draft-hero-intro">
-          <p class="draft-kicker">
-            <span class="draft-brand">{site.name}</span>
-            <span class="draft-school">{site.tagline}</span>
-          </p>
-          <h1 class="h1-balance">Exam prep only, for students who took the course elsewhere.</h1>
-          <p class="lead">Taking Course 1 or Course 2 with another school — or already have your completion certificate? Add focused prep for the Florida state exam.</p>
-          <a class="draft-link-more" href="#options">See your options <span aria-hidden="true">→</span></a>
+          <h1>You’re already certified to test. Now pass the state exam.</h1>
+          <p class="lead">For students who finished <em class="lic-em">Course 1</em> or <em class="lic-em">Course 2</em>—at any school—and want to walk into the Pearson (formerly Pearson VUE) exam ready. Maybe you’ve taken it once already. Maybe you know you’re not ready. We’ve got you covered!</p>
+          <div class="v6-who"><span>Already finished Course 1 or Course 2</span><span>1,350+ practice questions</span><span>Printed workbook shipped free</span><span>Text Daniel directly</span></div>
+          <a class="draft-link-more" href="#how-it-works">See how it works <span aria-hidden="true">→</span></a>
         </div>
         <aside class="draft-hero-panel">
-          <h2>Focus on the state exam.</h2>
-          <p>Practice exams and review built to get you through the state test.</p>
+          <h2>Focus on the <em>state exam.</em></h2>
+          <p>The book, Daniel’s exam walk-through and three <em>FastPass</em> practice exams built on the Pearson exam you’re taking.</p>
           <div class="hero-panel-actions">
             <a class="draft-btn outline" data-plan={products.salesExamPrep.id} data-placement="hero_panel" href={products.salesExamPrep.checkoutUrl} target="_top">Sales Exam Prep — ${salePrice(products.salesExamPrep)}</a>
-            <a class="draft-btn primary" data-plan={products.brokerExamPrep.id} data-placement="hero_panel" href={products.brokerExamPrep.checkoutUrl} target="_top">Broker Exam Prep — ${salePrice(products.brokerExamPrep)}</a>
+            <a class="draft-btn primary" data-plan={products.brokerExamPrep.id} data-placement="hero_panel" href={products.brokerExamPrep.checkoutUrl} target="_top">Broker FastPass Exam Prep — ${salePrice(products.brokerExamPrep)}</a>
           </div>
           <CheckoutNote />
         </aside>
       </div>
     </section>
 
-    <section class="draft-section soft" id="options">
+
+    <section class="draft-section" id="options">
       <div class="wrap">
-        <p class="draft-eyebrow">Choose the right exam prep</p>
-        <h2>Choose the prep that matches your Florida licensing exam.</h2>
-        <p class="intro">Standalone prep is ${products.salesExamPrep.price} for Sales and ${products.brokerExamPrep.price} for Broker. If you still need the required licensing course itself, go to the <a href="/">Sales</a> or <a href="/broker-licensing/">Broker</a> pages. Those packages are separate from exam prep only.</p>
-        <div class="price-grid two">
-          <article class="price-card popular">
-            <span class="price-badge">Sales Associate</span>
-            <h3>Sales Exam Prep</h3>
-            <div class="price">${products.salesExamPrep.price}</div>
-            <p class="note">FastPass exam-prep system, 500 sample Q&amp;A, audio eBook review, FastPass Workbook (online + PDF), exam math basics, and direct instructor support.</p>
-            <a class="draft-btn primary" data-plan={products.salesExamPrep.id} data-placement="package_card" href={products.salesExamPrep.checkoutUrl} target="_top">Enroll in Sales Exam Prep — ${products.salesExamPrep.price}</a>
-            <CheckoutNote />
+        <p class="draft-eyebrow">Choose your exam</p>
+        <h2>Same system for both—<em>built on the Pearson exam</em></h2>
+        <p class="intro">Pick the exam you’re taking.</p>
+        <div class="price-grid two broker-rows">
+          <article class="price-card sx-card bk-row">
+          <div class="bk-buy">
+          <div class="bk-head">
+          <h3><em class="lic-em">Sales Exam Prep</em></h3>
+          <p class="v6-lead bk-name">Finished <em class="lic-em">Course 1</em>? Prep for the sales exam.</p>
+          </div>
+          <div class="bk-price-row"><div class="price">${salePrice(products.salesExamPrep)}</div><p class="v6-one">For the sales associate exam · one-time</p></div>
+          <div class="bk-cta-row"><a class="draft-btn sx-btn navy" data-plan={products.salesExamPrep.id} data-placement="package_card" href={products.salesExamPrep.checkoutUrl} target="_top">Start Sales Exam Prep — ${salePrice(products.salesExamPrep)}</a></div>
+          <CheckoutNote />
+          </div>
+          <ul class="sx-list bk-list">
+          <li>The book—printed workbook shipped free</li>
+          <li>Exam prep—Daniel’s sales exam walk-through</li>
+          <li><em class="lic-em">FastPass</em>—three practice exams, explained</li>
+          <li>Bonus extras and 1,350+ practice questions</li>
+          </ul>
           </article>
-          <article class="price-card">
-            <span class="price-badge">Broker</span>
-            <h3>Broker Exam Prep</h3>
-            <div class="price">${products.brokerExamPrep.price}</div>
-            <p class="note">Broker FastPass exam-prep system, broker-focused practice and explanations, audio review, Broker FastPass Workbook (online + PDF), exam math review, and direct instructor support.</p>
-            <a class="draft-btn navy" data-plan={products.brokerExamPrep.id} data-placement="package_card" href={products.brokerExamPrep.checkoutUrl} target="_top">Enroll in Broker Exam Prep — ${products.brokerExamPrep.price}</a>
-            <CheckoutNote />
+          <article class="price-card sx-card bk-row">
+          <div class="bk-buy">
+          <div class="bk-head">
+          <h3><em class="lic-em">Broker FastPass Exam Prep</em></h3>
+          <p class="v6-lead bk-name">Finished <em class="lic-em">Course 2</em>? Prep for the broker exam.</p>
+          </div>
+          <div class="bk-price-row"><div class="price">${salePrice(products.brokerExamPrep)}</div><p class="v6-one">For the broker exam · one-time</p></div>
+          <div class="bk-cta-row"><a class="draft-btn sx-btn navy" data-plan={products.brokerExamPrep.id} data-placement="package_card" href={products.brokerExamPrep.checkoutUrl} target="_top">Start Broker FastPass Exam Prep — ${salePrice(products.brokerExamPrep)}</a></div>
+          <CheckoutNote />
+          </div>
+          <ul class="sx-list bk-list">
+          <li>The book—printed workbook shipped free</li>
+          <li>Exam prep—Daniel’s broker exam walk-through</li>
+          <li><em class="lic-em">FastPass</em>—three practice exams, explained</li>
+          <li>Bonus extras and 1,350+ practice questions</li>
+          </ul>
           </article>
+        </div>
+        <p class="v6-ship"><strong>Printed workbook:</strong> after you enroll, send us your name, course and mailing address—the course walks you through it—and we ship it free.</p>
+        <p class="v6-ship">Not certified to test yet? Start with <a href="/"><em class="lic-em">FastPass</em> for sales</a> or <a href="/broker-licensing/"><em class="lic-em">Broker FastPass</em></a>.</p>
+      </div>
+    </section>
+
+    <section class="draft-section soft" id="how-it-works">
+      <div class="wrap">
+        <p class="draft-eyebrow">How it works</p>
+        <h2>What’s in your <em>bundle</em></h2>
+        <p class="intro">Minus certification, since you already have it.</p>
+        <p class="v6-combo wide"><strong>The fast track:</strong> the <em class="lic-em">FastPass Workbook</em>, then <em class="lic-em">FastPass Exam Prep</em>.</p>
+        <p class="v6-ship">Exam prep only doesn’t issue a <em class="lic-em">Course 1</em> or <em class="lic-em">Course 2</em> certificate. You already have that—this gets you ready for the state exam.</p>
+        <h3 class="v6-sub">In your student portal: <em class="lic-em">Sales Exam Prep</em></h3>
+        <p class="v6-ship" style="margin-top:0">These are the same tiles you’ll see in your student portal. Start with 1.</p>
+        <div class="v6-tiles two v6-tiles-buy" style="margin-top:12px">
+          <article class="v6-tile">
+            <img src="/course-tiles/sales-workbook.jpg" alt="FastPass Workbook" width="600" height="328" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>1 · <em class="lic-em">FastPass Workbook</em></h3><p>Your book—the PDF right away, the printed workbook shipped free.</p></div>
+          </article>
+          <article class="v6-tile">
+            <img src="/course-tiles/sales-examprep.jpg" alt="FastPass Exam Prep" width="600" height="330" loading="lazy" decoding="async" />
+            <div class="v6-tcap"><h3>2 · <em class="lic-em">FastPass Exam Prep</em></h3><p>Three <em class="lic-em">FastPass</em> practice exams built to match the Pearson exam, with an explanation for every answer.</p></div>
+          </article>
+        </div>
+        <div class="v6-bonus wide">
+          <strong>Bonus</strong>
+          <p>Optional extras that support <em class="lic-em">FastPass</em>—use them when a question sends you back for more.</p>
+          <div class="v6-xtiles">
+            <div><img src="/course-tiles/sales-audio.jpg" alt="Audio Review" width="600" height="331" loading="lazy" decoding="async" /><span><em class="lic-em">Audio Ebook Review</em></span></div>
+            <div><img src="/course-tiles/sales-sample.jpg" alt="500 Sample Q&amp;A" width="600" height="330" loading="lazy" decoding="async" /><span>500 Sample Q+A, with answers</span></div>
+            <div><img src="/course-tiles/sales-math.jpg" alt="Exam Math" width="600" height="330" loading="lazy" decoding="async" /><span><em class="lic-em">Exam Math Basics</em></span></div>
+            <div><img src="/course-tiles/sales-course1.jpg" alt="Course 1 Sales Licensing" width="600" height="330" loading="lazy" decoding="async" /><span><em class="lic-em">Course 1</em> lessons</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="draft-section">
+    <section class="draft-section lic-answer" id="how-to-get-ready">
       <div class="wrap">
-        <p class="draft-eyebrow">What you are buying</p>
-        <h2>State-exam preparation alongside or after your licensing course.</h2>
-        <div class="draft-feature-grid">
-          <article class="draft-feature"><h3>Exam-style questions</h3><p>Use realistic questions and explanations to identify weak areas and sharpen recall.</p></article>
-          <article class="draft-feature"><h3>Review without rereading</h3><p>Use audio review when listening is more useful than opening the course materials again.</p></article>
-          <article class="draft-feature"><h3>Exam math basics</h3><p>Review the calculations and setup that commonly slow students down on test day.</p></article>
-          <article class="draft-feature"><h3>A real person if you get stuck</h3><p>Text or call us for exam-prep questions, study direction, or next-step guidance.</p></article>
+        <p class="draft-eyebrow">How you get ready</p>
+        <h2>Your steps to <em>the state exam</em></h2>
+        <p class="intro">Here’s how you get ready, and which course in your bundle covers each step.</p>
+        <p class="scroll-hint v6-scroll-hint">Swipe to see every step <span aria-hidden="true">→</span></p>
+        <div class="compare-wrap v6-matrix-wrap" tabindex="0" role="region" aria-label="Exam prep steps and the course that covers each, scrolls sideways on small screens">
+          <table class="compare-table v6-matrix three">
+            <caption class="compare-sr">Exam prep steps and the course that covers each</caption>
+            <thead><tr><th scope="col">Course in your bundle</th><th scope="col">Study</th><th scope="col" class="best">Practice</th></tr></thead>
+            <tbody>
+            <tr class="core"><th scope="row"><span class="v6-nm">1&nbsp;·&nbsp;<em class="lic-em">FastPass Workbook</em></span><span class="v6-ft">Fast Track</span></th><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="core"><th scope="row"><span class="v6-nm">2&nbsp;·&nbsp;<em class="lic-em">FastPass Exam Prep</em></span><span class="v6-ft">Fast Track</span></th><td class="dash"><span class="compare-sr">Not this course</span></td><td class="yes best"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td></tr>
+            <tr class="group"><th scope="rowgroup" colspan="3"><span>All other content is bonus</span></th></tr>
+            <tr class="bonus"><th scope="row"><em class="lic-em">Audio Review</em><span class="v6-lf">Long-Form</span></th><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="bonus"><th scope="row">500 Sample Q&amp;A<span class="v6-lf">Long-Form</span></th><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="bonus"><th scope="row"><em class="lic-em">Exam Math</em><span class="v6-lf">Long-Form</span></th><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td></tr>
+            <tr class="bonus"><th scope="row"><em class="lic-em">Course 1</em><span class="v6-lf">Long-Form</span></th><td class="yes"><span aria-hidden="true">✓</span><span class="compare-sr">Covered</span></td><td class="dash best"><span class="compare-sr">Not this course</span></td></tr>
+            </tbody>
+          </table>
         </div>
-        <p class="draft-extra" style="margin-top:28px;">Your school certifies course completion. Exam Prep Only helps you prepare. The Florida licensing exam is a separate state exam administered by Pearson Professional Assessments (formerly Pearson VUE). Exam Prep Only does not issue a Course 1 or Course 2 completion certificate.</p>
+        <p class="lic-fine">This grid shows the <em class="lic-em">Sales Exam Prep</em> courses, and <em class="lic-em">Broker FastPass Exam Prep</em> follows the same steps. Taking it again? Book your next attempt with Pearson the same way. If your application or exam eligibility may have lapsed, check your status with DBPR before you book.</p>
       </div>
     </section>
 
     <TrustpilotReviews />
 
+    <section class="draft-section v6-bio v6-bio-card" id="about-daniel">
+      <div class="wrap">
+        <div class="v6-bio-inner">
+          <img class="v6-bio-photo" src="/daniel-larson-suit.webp" alt="Daniel Larson" width="720" height="1080" loading="lazy" decoding="async" />
+          <div>
+            <h2>Built by a <em>licensed broker</em></h2>
+            <p class="v6-bio-angle">Written by a broker, based on his own licensing and exam experience.</p>
+            <p>Daniel Larson owns Daniel Larson Training (Est. 2020), is a licensed Florida broker, wrote the course books and holds the school license. He built the <em class="lic-em">FastPass</em> system, and students text or email him directly at <a href="sms:+12394718500">239.471.8500</a> or <a href="mailto:daniel@daniellarsontraining.com">daniel@daniellarsontraining.com</a>.</p>
+            <a class="v6-bio-more" href="/about/">More about Daniel <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="draft-section navy final-cta">
       <div class="wrap">
-        <h2>Studying now? Get ready for the state exam.</h2>
+        <h2>Ready for the <em>state exam?</em></h2>
         <div class="draft-hero-actions" style="justify-content:center;">
           <span class="checkout-cta">
-            <a class="draft-btn primary" data-plan={products.salesExamPrep.id} data-placement="final_cta" href={products.salesExamPrep.checkoutUrl} target="_top">Sales Exam Prep</a>
+            <a class="draft-btn primary" data-plan={products.salesExamPrep.id} data-placement="final_cta" href={products.salesExamPrep.checkoutUrl} target="_top">Sales Exam Prep — ${salePrice(products.salesExamPrep)}</a>
             <CheckoutNote />
           </span>
           <span class="checkout-cta">
-            <a class="draft-btn primary" style="background:#fff;color:#0a1236;" data-plan={products.brokerExamPrep.id} data-placement="final_cta" href={products.brokerExamPrep.checkoutUrl} target="_top">Broker Exam Prep</a>
+            <a class="draft-btn primary" style="background:#fff;color:#0a1236;" data-plan={products.brokerExamPrep.id} data-placement="final_cta" href={products.brokerExamPrep.checkoutUrl} target="_top">Broker FastPass Exam Prep — ${salePrice(products.brokerExamPrep)}</a>
             <CheckoutNote />
           </span>
         </div>

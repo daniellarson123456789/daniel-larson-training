@@ -158,6 +158,15 @@ select {
   line-height: 1.15;
 }
 
+.brand-lic {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #155eae;
+  white-space: nowrap;
+  line-height: 1.15;
+}
+
 .portal-button {
   display: inline-flex;
   align-items: center;
@@ -205,7 +214,8 @@ select {
 
 @media (max-width: 1100px) and (min-width: 901px) {
   .nav-link {
-    padding: 10px 8px;
+    padding: 10px 6px;
+    font-size: 0.9rem;
   }
 }
 
@@ -683,6 +693,13 @@ select {
   width: 100%;
 }
 
+.footer-link-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
 .footer-contact {
   gap: 6px;
 }
@@ -870,6 +887,10 @@ select {
     letter-spacing: 0.08em;
   }
 
+  .brand-lic {
+    font-size: 11px;
+  }
+
   .foundation-hero {
     padding: 58px 0 68px;
   }
@@ -910,6 +931,10 @@ select {
   .footer-link-grid {
     grid-template-columns: 1fr;
     row-gap: 7px;
+  }
+
+  .footer-link-col {
+    gap: 7px;
   }
 
   .site-footer {
@@ -956,3 +981,6 @@ select {
   flex-direction: column;
   align-items: center;
 }
+
+.fp-identity { color: #0a1236; font-weight: 800; }
+.fp-footer-id { color: #f3c64a; font-weight: 700; }
